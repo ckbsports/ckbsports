@@ -1,56 +1,52 @@
-name: Update NFL stats and deploy games
+name: Update NFL stats
 on:
   workflow_dispatch:
   schedule:
     - cron: '17 11 * * *'
 permissions:
   contents: write
-  pages: write
-  id-token: write
 concurrency:
-  group: ckbsports-stats-and-pages
+  group: ckbsports-stats-main
   cancel-in-progress: false
 jobs:
   update:
     runs-on: ubuntu-latest
-    outputs:
-      feed_status: ${{ steps.update.outputs.status }}
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - name: Test updater
-        run: python -m unittest discover -s scripts -p 'test_*.py'
-      - name: Fetch, validate and freeze daily data
-        id: update
+      - name: Update and save statistics with safe retries
+        shell: bash
         run: |
-          python scripts/update_stats.py --status-file /tmp/ckb-status
-          echo "status=$(cat /tmp/ckb-status)" >> "$GITHUB_OUTPUT"
-      - name: Save snapshot history
-        run: |
+          set -euo pipefail
           git config user.name 'ckbsports-stats[bot]'
           git config user.email 'ckbsports-stats[bot]@users.noreply.github.com'
-          git add public/data/stats.json
-          if ! git diff --cached --quiet; then
-            git commit -m 'Refresh NFL data and daily assignments'
-            git push
-          fi
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: public
-  deploy:
-    needs: update
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/deploy-pages@v4
-        id: deployment
-      - name: Flag source failure after fallback deployment
-        if: needs.update.outputs.feed_status == 'failed'
-        run: |
-          echo '::error::NFL data update failed. Last known good data was deployed instead.'
+          for attempt in 1 2 3 4 5; do
+            echo "Update attempt $attempt"
+            # Only this disposable CI checkout is reset. Recompute from the
+            # newest committed database rather than overwriting its history.
+            git fetch origin main
+            git reset --hard origin/main
+            python -m unittest discover -s scripts -p 'test_*.py'
+            python scripts/update_stats.py --status-file /tmp/ckb-status
+            git add public/data/stats.json
+            if ! git diff --cached --quiet; then
+              git commit -m 'Refresh NFL data and daily assignments'
+            fi
+            if git push origin HEAD:main; then
+              if [[ "$(cat /tmp/ckb-status)" != 'ok' ]]; then
+                echo '::error::NFL source update failed; last known good statistics retained and fallback assignments saved.'
+                exit 1
+              fi
+              echo 'Statistics saved. Cloudflare Git integration handles deployment.'
+              exit 0
+            fi
+            echo '::warning::Push failed; retrying from latest main without force pushing.'
+            sleep "$((attempt * 3))"
+          done
+          echo '::error::Unable to save statistics after five attempts.'
           exit 1
