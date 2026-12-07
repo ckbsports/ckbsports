@@ -1,0 +1,56 @@
+name: Update NFL stats and deploy games
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 11 * * *'
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: ckbsports-stats-and-pages
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    outputs:
+      feed_status: ${{ steps.update.outputs.status }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test updater
+        run: python -m unittest discover -s scripts -p 'test_*.py'
+      - name: Fetch, validate and freeze daily data
+        id: update
+        run: |
+          python scripts/update_stats.py --status-file /tmp/ckb-status
+          echo "status=$(cat /tmp/ckb-status)" >> "$GITHUB_OUTPUT"
+      - name: Save snapshot history
+        run: |
+          git config user.name 'ckbsports-stats[bot]'
+          git config user.email 'ckbsports-stats[bot]@users.noreply.github.com'
+          git add public/data/stats.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh NFL data and daily assignments'
+            git push
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
+      - name: Flag source failure after fallback deployment
+        if: needs.update.outputs.feed_status == 'failed'
+        run: |
+          echo '::error::NFL data update failed. Last known good data was deployed instead.'
+          exit 1
