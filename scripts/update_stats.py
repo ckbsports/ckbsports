@@ -9,15 +9,15 @@ TEAMS=set('ARI ATL BAL BUF CAR CHI CIN CLE DAL DEN DET GB HOU IND JAX KC LAC LAR
 ALIASES={'LA':'LAR','JAC':'JAX','WAS':'WSH','OAK':'LV','SD':'LAC','STL':'LAR'}
 SOURCE='nflverse regular-season player statistics (CC BY 4.0)'
 
-def get_feed(season):
-    url=f'https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_reg_{season}.csv'
+def get_feed(season,summary="reg"):
+    url=f'https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_{summary}_{season}.csv'
     req=urllib.request.Request(url,headers={'User-Agent':'CKBSPORTS stats updater/1.0'})
     with urllib.request.urlopen(req,timeout=60) as r:
         raw=r.read(25_000_001)
     if len(raw)>25_000_000: raise ValueError('Unexpected feed size')
     return raw.decode('utf-8-sig')
 
-def parse_feed(text,season):
+def parse_feed(text,season,full=False):
     reader=csv.DictReader(io.StringIO(text)); fields=set(reader.fieldnames or [])
     required={'player_id','player_display_name','position','season',*METRICS.values()}
     if not required<=fields or not {'team','recent_team'}&fields: raise ValueError('Unexpected source schema')
@@ -36,12 +36,51 @@ def parse_feed(text,season):
         yards=int(float(raw))
         if yards<=0: continue
         if yards>10000 or not name or len(name)>100 or team not in TEAMS: raise ValueError('Invalid eligible player')
-        groups[pos].append({'name':name,'team':team,'yards':yards,'id':ident})
+        player={'name':name,'team':team,'yards':yards,'id':ident}
+        games=r.get('games') or r.get('games_played') or ''
+        if re.fullmatch(r'\d+(?:\.0+)?',games) and 1<=float(games)<=18: player['games']=int(float(games))
+        groups[pos].append(player)
+    if full: return groups
     pools={}
     for p,n in LIMITS.items():
         a=sorted(groups[p],key=lambda x:(-x['yards'],x['id']))[:n]
         if len(a)!=n or len({x['name'] for x in a})!=n: raise ValueError(f'Incomplete or ambiguous {p} pool')
         pools[p]=a
+    return pools
+
+
+def add_weekly_counts(pools,text,season):
+    reader=csv.DictReader(io.StringIO(text))
+    if not {'player_id','season','season_type','week'}<=set(reader.fieldnames or []): raise ValueError('Unexpected weekly source schema')
+    weeks={}
+    for row in reader:
+        if row['season']==str(season) and row['season_type']=='REG' and row['week'].isdigit():
+            weeks.setdefault(row['player_id'],set()).add(int(row['week']))
+    for players in pools.values():
+        for p in players:
+            n=len(weeks.get(p['id'],()))
+            if not p.get('games') and 1<=n<=18: p['games']=n
+    return pools
+
+def add_ratings(pools,previous=None,overrides=None):
+    """Freeze a transparent production proxy, not a definitive talent ranking."""
+    overrides=overrides or {}
+    for pos,players in pools.items():
+        old=(previous or {}).get(pos,[])
+        old_by_id={p['id']:p for p in old}
+        top=max(p['yards'] for p in players) or 1
+        old_top=max((p['yards'] for p in old),default=1) or 1
+        rate_top=max((p['yards']/max(4,p['games']) for p in players if p.get('games')),default=1) or 1
+        for p in players:
+            metrics=[(.35 if p.get('games',18)<7 and p['id'] in old_by_id else .55, p['yards']/top)]
+            if p.get('games'): metrics.append((.20,p['yards']/max(4,p['games'])/rate_top))
+            prev=old_by_id.get(p['id'])
+            if prev: metrics.append((.45 if p.get('games',18)<7 else .25,prev['yards']/old_top))
+            score=round(100*sum(w*v for w,v in metrics)/sum(w for w,v in metrics),4)
+            override=overrides.get(p['id'])
+            if isinstance(override,(int,float)) and not isinstance(override,bool) and 0<=override<=100: score=override
+            p['rating']=score
+            if prev: p['previous_yards']=prev['yards']
     return pools
 
 def publish(bundle,today,feed=None,loader=get_feed):
@@ -55,6 +94,17 @@ def publish(bundle,today,feed=None,loader=get_feed):
     error=None
     try:
         pools=parse_feed(feed if feed is not None else loader(season),season)
+        previous=None
+        if feed is None and any(not p.get('games') for a in pools.values() for p in a):
+            try: add_weekly_counts(pools,loader(season,'week'),season)
+            except Exception as exc: print(f'Weekly appearances unavailable; using available totals: {exc}',file=sys.stderr)
+        if feed is None:
+            try: previous=parse_feed(loader(season-1),season-1,full=True)
+            except Exception as exc: print(f'Previous-season data unavailable; using current production: {exc}',file=sys.stderr)
+        overrides_path=ROOT/'scripts/tier_overrides.json'
+        overrides=json.loads(overrides_path.read_text()) if overrides_path.exists() else {}
+        if not isinstance(overrides,dict): raise ValueError('Invalid tier overrides')
+        add_ratings(pools,previous,overrides)
         old=snapshots[prior]
         if old['season']==season:
             for pos in LIMITS:
