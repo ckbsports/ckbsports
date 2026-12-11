@@ -1,0 +1,20 @@
+{
+  // Merge with any existing Worker configuration, retaining custom domains,
+  // existing bindings and any existing scheduled triggers.
+  "name": "ckbsports",
+  "compatibility_date": "2026-12-01",
+  "main": "./community-worker.mjs",
+  "assets": {
+    "directory": "../public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/community"]
+  },
+  "d1_databases": [
+    {
+      "binding": "COMMUNITY_DB",
+      "database_name": "ckbsports-community",
+      "database_id": "d9b03e33-4927-4ebf-872a-fe040dfe90a1"
+    }
+  ],
+  "triggers": { "crons": ["15 6 * * *"] }
+}
