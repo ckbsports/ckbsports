@@ -1,0 +1,45 @@
+name: Update expanded NFL game stats
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '47 11 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: ckbsports-stats-main
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Refresh and safely publish expanded data
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'ckbsports-stats[bot]'
+          git config user.email 'ckbsports-stats[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            # Only the disposable Actions checkout is reset, never the user's computer.
+            git reset --hard origin/main
+            python -m unittest discover -s scripts -p 'test_expanded_stats.py'
+            python scripts/update_expanded_stats.py
+            python scripts/build_game_stats.py
+            git add public/data/expanded public/data/game-stats.js
+            if ! git diff --cached --quiet; then
+              git commit -m 'Refresh expanded NFL game stats'
+            fi
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep "$((attempt * 3))"
+          done
+          echo 'Unable to publish expanded NFL statistics after five attempts.' >&2
+          exit 1
