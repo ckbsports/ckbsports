@@ -2,7 +2,7 @@
 (()=>{'use strict';
 const dayNow=()=>new Date(Date.now()-18000000).toISOString().slice(0,10),pref='ckb-community-enabled-v1';
 const cache=new Map();
-function enabled(){try{return localStorage.getItem(pref)!=='off'}catch{return false}}
+function enabled(){try{return localStorage.getItem(pref)==='on'}catch{return false}}
 function getId(){try{let id=localStorage.getItem('ckb-community-id-v1');if(!/^[a-f0-9-]{36}$/.test(id||'')){id=crypto.randomUUID();localStorage.setItem('ckb-community-id-v1',id)}return id}catch{return null}}
 async function fingerprint(v){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(v))))).map(x=>x.toString(16).padStart(2,'0')).join('')}
 function add(parent,tag,txt,cls){const e=document.createElement(tag);e.textContent=txt;if(cls)e.className=cls;parent.append(e);return e}
