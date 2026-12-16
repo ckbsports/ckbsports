@@ -156,10 +156,10 @@ body.dark #settings.nr-menu{--menu-icon:#cdb4db}
     <div class="progress"><div class="bar" id="timerbar"></div></div>
     <div class="entrywrap" id="entrywrap"><input id="entry" disabled autocomplete="off" spellcheck="false" placeholder="Type a player name" aria-label="Type a player name"></div>
     <div class="searchstatus" id="feedback"></div>
-    <div class="livehint">Press Enter to submit. A unique last name counts.</div>
+    <div class="livehint">Enter your first correct answer to start the timer. A unique last name counts.</div>
     <div class="cards" id="cards"></div>
     <div class="actionrow">
-      <button class="primary" id="start" disabled>Start challenge</button>
+      <button class="primary hidden" id="start" disabled hidden aria-hidden="true">Start challenge</button>
       <button class="secondary" id="finish" disabled>End attempt</button>
     </div>
   </section>
@@ -191,6 +191,6 @@ body.dark #settings.nr-menu{--menu-icon:#cdb4db}
   <footer>ckbsports.app · <a href="privacy.html">Privacy</a> · <a href="credits.html">Credits</a> · <span id="nextReset"></span></footer>
 </main>
 
-<dialog id="helpDialog"><div class="dialog-inner"><h3>How to play</h3><p>Name every player who fits the challenge before time runs out.</p><ul><li>You have 60 seconds.</li><li>Press Enter to submit a guess.</li><li>Enter a full name, reversed full name, or unique first or last name.</li><li>Last names count when they uniquely match a correct answer.</li><li>Incorrect guesses cost no points. One scored attempt per day per browser. The countdown continues if you leave or reload. Teammate challenges use same-game appearances; season ranges refer to NFL seasons.</li></ul><div class="actionrow" style="margin-top:12px"><button class="primary" id="closeHelp">Got it</button></div></div></dialog>
+<dialog id="helpDialog"><div class="dialog-inner"><h3>How to play</h3><p>Name every player who fits the challenge before time runs out.</p><ul><li>Your first correct answer starts the 60-second timer. Incorrect guesses before that do not start it.</li><li>Press Enter to submit a guess.</li><li>Enter a full name, reversed full name, or unique first or last name.</li><li>Last names count when they uniquely match a correct answer.</li><li>Incorrect guesses cost no points. One scored attempt per day per browser. The countdown continues if you leave or reload. Teammate challenges use same-game appearances; season ranges refer to NFL seasons.</li></ul><div class="actionrow" style="margin-top:12px"><button class="primary" id="closeHelp">Got it</button></div></div></dialog>
 
-<script src="name-rush.js?v=settings2" defer></script></body></html>
+<script src="name-rush.js?v=firstcorrect1" defer></script></body></html>
