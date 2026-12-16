@@ -25,6 +25,8 @@ function show(body,p,d){
 
  /* CKB SBC isolated renderer hook v1 */
  if(p.game==='start-bench-cut'&&typeof p.renderResults==='function'){p.renderResults(body,p,d);return}
+ /* CKB OHTG renderer hook v1 */
+ if(p.game==='one-has-to-go'&&typeof p.renderResults==='function'){p.renderResults(body,p,d);return}
  if(!count){add(body,'div','Be the first to compare your result.','ckb-community-empty');return}
  const num=(n)=>Number.isFinite(Number(n))?Number(n):0;
  const metric=(parent,label,value)=>{const cell=add(parent,'div','','ckb-community-metric');add(cell,'small',label);add(cell,'strong',value);return cell};
