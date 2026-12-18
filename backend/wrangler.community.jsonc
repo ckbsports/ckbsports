@@ -7,7 +7,7 @@
   "assets": {
     "directory": "../public",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/community", "/api/name-rush-community"]
+    "run_worker_first": ["/api/community", "/api/name-rush-community", "/api/top-10-community"]
   },
   "d1_databases": [
     {

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NFL Top 10 – Daily Football Trivia | CKBsports</title><meta name="description" content="Name the top ten NFL players in a new daily ranking. Play free, uncover historical records and compare your score with the community."><link rel="canonical" href="https://ckbsports.app/top-10.html"><link rel="icon" href="favicon.ico"><script src="analytics.js" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--bg:#f3efe4;--panel:#fcfaf3;--alt:#eee9dd;--ink:#302e28;--muted:#777166;--line:#d9d3c5;--brand:#766493;--blue:#4f73ce;--green:#4f9776;--greenbg:#dfede3;--red:#bb5d56;--shadow:0 5px 18px #2c241008}
+body.dark{color-scheme:dark;--bg:#191c21;--panel:#252932;--alt:#20242c;--ink:#f5f3ed;--muted:#a9aeb9;--line:#3a414c;--brand:#b3a4e7;--blue:#97b3ff;--green:#8acfaa;--greenbg:#263e32;--red:#ef9b91;--shadow:none}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:16px Outfit,system-ui,sans-serif}
+body{min-height:100vh;min-height:100dvh}
+html:has(body.dark){background:#191c21;color-scheme:dark}
+button,input,select{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px}button:hover{border-color:var(--blue)}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+main{max-width:970px;margin:auto;padding:8px 18px 26px}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;min-height:80px;gap:8px;position:relative}
+.brand{text-align:center;white-space:nowrap}.brandname{font-size:12px;font-weight:800;letter-spacing:.19em;color:var(--brand);display:flex;align-items:center;justify-content:center;gap:4px}.dots{display:inline-flex;gap:3px}.dots i{width:6px;height:6px;border-radius:50%;background:#bfaed6}.dots i+i{background:#a7c9c5}h1{margin:0;font-size:50px;font-weight:900;letter-spacing:-.055em;line-height:1.08}h1 span{color:var(--blue)}
+.icons{display:flex;gap:5px;justify-self:end}.icon{width:40px;height:40px;display:grid;place-items:center;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:11px}.icon svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.icon:hover{border-color:var(--blue)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:23px;box-shadow:var(--shadow);padding:19px 21px 20px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:12px;font-weight:700}.topline span:first-child{letter-spacing:.12em;text-transform:uppercase}
+select{max-width:190px;color:var(--ink);background:var(--alt);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:13px}
+.category{text-align:center;margin:12px 0 17px}.eyebrow{color:var(--muted);text-transform:uppercase;font-size:11px;letter-spacing:.2em;font-weight:800}h2{margin:4px 0;font-size:clamp(29px,5vw,45px);line-height:1.05;letter-spacing:-.035em;font-weight:850}.category p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.progress-head{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:15px;margin-bottom:5px}.progress-head .num{font-size:19px}.bar{height:9px;background:var(--line);border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--green);transition:width .25s ease;border-radius:10px}.progress-head .quiet{font-size:13px;color:var(--muted);font-weight:600}
+form{display:flex;gap:7px;margin-top:14px}input{width:100%;min-width:0;background:var(--panel);color:var(--ink);border:2px solid var(--line);border-radius:13px;padding:12px 15px;font-size:20px;font-weight:600;outline:none}input:focus{border-color:var(--blue)}input.good{border-color:var(--green)}input.bad{border-color:var(--red)}.submit{padding:0 17px;font-weight:750;background:var(--ink);color:var(--panel);border-color:var(--ink);white-space:nowrap}#feedback{color:var(--muted);font-size:13px;font-weight:600;min-height:30px;padding:5px 2px}
+.board{display:grid;grid-template-rows:repeat(5,1fr);grid-auto-flow:column;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 11px}
+.slot{display:grid;grid-template-columns:30px 49px minmax(0,1fr) auto;align-items:center;min-height:70px;gap:8px;background:var(--alt);border:1px solid var(--line);border-radius:12px;padding:5px 9px 5px 7px;overflow:hidden}.rank{font-weight:850;font-size:24px;color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}.art{width:49px;height:54px;position:relative;display:grid;place-items:center;overflow:hidden}.art img{width:100%;height:100%;object-fit:contain;display:block}.art .team-fallback{font-size:13px;font-weight:800;color:var(--muted);position:absolute;inset:0;display:grid;place-items:center}.art img:not([hidden])+.team-fallback{display:none}.unknown{font-size:20px;letter-spacing:.12em;color:var(--muted);font-weight:700}.team{display:block;font-size:11px;font-weight:650;color:var(--muted);letter-spacing:.04em}.found{background:var(--greenbg);border-color:color-mix(in srgb,var(--green) 55%,var(--line))}.found .rank{color:var(--green)}.missed{border-color:color-mix(in srgb,var(--red) 45%,var(--line))}.name{font-size:16px;font-weight:800;line-height:1.09;overflow-wrap:anywhere}.value{font-size:16px;font-weight:850;font-variant-numeric:tabular-nums;text-align:right}.value small{display:block;font-size:10px;color:var(--muted);font-weight:650}.resultboard .slot{min-height:89px}.guesspct{display:block;font-weight:600;font-size:10px;color:var(--muted);white-space:nowrap}.statusicon{font-size:15px;font-weight:800;color:var(--green)}.missed .statusicon{color:var(--red)}.actions{display:flex;justify-content:center;gap:8px;margin-top:14px;flex-wrap:wrap}.actions button{padding:9px 17px;font-weight:700}.linkbtn{color:var(--muted);background:transparent}.primary{background:var(--greenbg);border-color:var(--green)}.fineprint{margin:12px 0 0;text-align:center;color:var(--muted);font-size:11px}
+[hidden]{display:none!important}dialog{width:min(92vw,420px);border-radius:18px;border:1px solid var(--line);color:var(--ink);background:var(--panel);padding:21px;box-shadow:0 20px 70px #0003}dialog::backdrop{background:#0006}dialog h3{margin:0 0 10px;font-size:23px}dialog p,dialog li{line-height:1.45;color:var(--muted);font-size:15px}dialog button{padding:9px 12px;font-weight:700}dialog ul{padding-left:20px}.settingsrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0}.settingsrow button{min-width:85px}dialog .actions{justify-content:flex-end}
+.summary{text-align:center}.score{font-size:65px;font-weight:900;line-height:1;letter-spacing:-.05em;margin:5px 0}.score small{font-size:33px;color:var(--muted);font-weight:700}.pill{display:inline-block;background:var(--greenbg);color:var(--green);border-radius:99px;padding:6px 13px;font-weight:850;font-size:14px;letter-spacing:.06em;text-transform:uppercase}.summary h2{font-size:21px;margin:12px 0 5px}.summary p{color:var(--muted);margin:4px 0 12px;font-size:13px}.community{display:grid;grid-template-columns: .9fr 1.1fr;gap:10px;margin:14px 0}.community>section{border:1px solid var(--line);background:var(--alt);border-radius:16px;padding:13px}.community h3{font-size:14px;margin:0 0 6px}.percentile{text-align:center;font-size:44px;line-height:1.1;font-weight:900;color:var(--brand)}.commcaption{text-align:center;color:var(--muted);font-size:12px}.metrics{display:grid;grid-template-columns:1fr 1fr;margin-top:12px;gap:6px}.metrics div{border:1px solid var(--line);background:var(--panel);border-radius:10px;text-align:center;padding:7px 3px;font-size:11px;color:var(--muted)}.metrics strong{display:block;font-size:20px;color:var(--ink);letter-spacing:-.03em}.hist{display:flex;align-items:flex-end;gap:4px;height:92px;margin-top:14px}.histitem{flex:1;min-width:0;text-align:center;font-size:10px;color:var(--muted)}.histitem i{display:block;background:var(--line);border-radius:3px 3px 0 0;min-height:2px;margin-bottom:3px}.histitem.current i{background:var(--green)}.histitem.current{font-weight:800;color:var(--green)}.resulttop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:13px 0 8px;font-weight:800}.resulttop small{font-size:12px;color:var(--muted);font-weight:600}
+@media(max-width:590px){main{padding:6px 9px 18px}header{min-height:70px}.icon{width:33px;height:35px}.icon svg{width:20px;height:20px}.icons{gap:3px}h1{font-size:36px}.brandname{font-size:10px}.panel{padding:13px 11px;border-radius:17px}.board{gap:6px}.slot{grid-template-columns:19px 33px minmax(0,1fr);padding:5px 5px;min-height:68px;gap:4px;position:relative}.art{width:33px;height:42px}.rank{font-size:18px}.unknown{font-size:15px}.name{font-size:13px}.team{font-size:10px}.value{grid-column:3;font-size:11px;text-align:left;margin-top:-4px}.value small{display:inline;font-size:9px}.slot:has(.value){grid-template-rows:auto auto;row-gap:0}.slot:has(.value) .rank,.slot:has(.value) .art{grid-row:1/3}.guesspct{font-size:9px;white-space:normal}.resultboard .slot{min-height:84px}.category{margin:10px 0 12px}.community{grid-template-columns:1fr}.hist{height:75px}input{font-size:17px;padding:10px}.submit{padding:0 10px}.topline{font-size:10px}select{font-size:11px;max-width:155px}.quiet{font-size:11px!important}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* V2: original cards, open canvas, larger portraits and refined spacing. */
+main{max-width:970px;padding:12px 24px 26px}
+header{min-height:85px;margin-bottom:5px}
+.panel{background:transparent;border:0;border-radius:0;box-shadow:none;padding:0}
+.topline{padding:4px 0 8px}
+.topline select{border-color:transparent;background:color-mix(in srgb,var(--panel) 65%,transparent)}
+.category{margin:18px 0 21px}
+.category h2{font-size:clamp(32px,5vw,48px);font-weight:850;letter-spacing:-.045em}
+.category p{font-size:13px;margin-top:6px}
+.progress-head .num{font-size:22px;letter-spacing:-.045em}
+.bar{height:8px}
+form{margin-top:16px;gap:8px}
+input{border-width:1.5px;background:var(--panel);padding:14px 16px;font-size:20px}
+.submit{padding:0 20px}
+#feedback{min-height:29px}
+.board{gap:8px 12px}
+.slot{grid-template-columns:33px 70px minmax(0,1fr) auto;min-height:79px;padding:4px 12px 4px 8px;gap:9px;border-radius:13px;background:color-mix(in srgb,var(--panel) 86%,var(--alt));border-color:color-mix(in srgb,var(--line) 76%,transparent)}
+.rank{font-size:25px;letter-spacing:-.04em}
+.art{width:70px;height:70px;overflow:hidden;align-self:end}
+.art img{object-fit:contain}
+.slot:not(.found):not(.missed) .art img{padding:10px}
+.slot.found,.slot.missed{padding-bottom:0}
+.slot.found .art img,.slot.missed .art img{object-position:center bottom}
+.slot.found{background:color-mix(in srgb,var(--greenbg) 86%,var(--panel));border-color:color-mix(in srgb,var(--green) 32%,var(--line))}
+.slot.missed{background:color-mix(in srgb,var(--panel) 85%,var(--alt));border-color:color-mix(in srgb,var(--red) 34%,var(--line))}
+.missed .rank{color:var(--red)}
+.name{font-size:17px;line-height:1.06;letter-spacing:-.025em}
+.team{font-size:11px;margin-top:3px;letter-spacing:.025em}
+.value{font-size:19px;letter-spacing:-.04em;line-height:1.05}
+.value small{letter-spacing:0;margin-top:3px}
+.guesspct{font-size:11px;letter-spacing:0;margin-top:2px;color:var(--muted)}
+.resultboard .slot{min-height:86px}
+.resultboard .art{width:70px;height:76px}
+.resulttop{font-size:16px;margin:16px 0 9px}
+.summary{margin:10px 0 16px}
+.score{font-size:76px;letter-spacing:-.07em;margin:6px 0}
+.score small{font-size:35px;letter-spacing:-.05em}
+.pill{padding:6px 14px;font-size:12px}
+.summary h2{font-size:24px;letter-spacing:-.035em;margin:12px 0 3px}
+.summary p{font-size:13px;margin-bottom:0}
+.community{gap:12px;margin:15px 0 17px}
+.community>section{border-color:color-mix(in srgb,var(--line) 85%,transparent);background:color-mix(in srgb,var(--alt) 68%,var(--panel));padding:14px 15px;border-radius:15px}
+.community h3{font-size:14px}
+.percentile{font-size:46px;letter-spacing:-.045em}
+.metrics div{border-color:color-mix(in srgb,var(--line) 70%,transparent)}
+.hist{height:92px}
+.actions button{padding:10px 19px}
+.actions .linkbtn{border-color:transparent}
+.fineprint{font-size:11px}
+.slot.just-found{animation:answer-reveal .34s cubic-bezier(.19,1,.22,1) both}
+.summary.score-pop .score{animation:score-reveal .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes answer-reveal{0%{transform:scale(.977);opacity:.67}55%{transform:scale(1.012)}100%{transform:scale(1);opacity:1}}
+@keyframes score-reveal{0%{transform:scale(.9);opacity:.55}60%{transform:scale(1.035)}100%{transform:scale(1);opacity:1}}
+@media(max-width:590px){
+ main{padding:7px 12px 19px}header{min-height:70px;margin-bottom:3px}.panel{padding:0}.topline{padding:3px 0 6px}
+ .category{margin:13px 0 15px}.category h2{font-size:clamp(28px,7vw,36px)}.progress-head .num{font-size:19px}
+ .board{gap:6px 8px}.slot,.resultboard .slot{grid-template-columns:20px 43px minmax(0,1fr);min-height:72px;padding:5px;gap:4px;border-radius:10px}
+ .art,.resultboard .art{width:43px;height:54px}.slot:not(.found):not(.missed) .art img{padding:6px}
+ .rank{font-size:18px}.name{font-size:13px;letter-spacing:-.01em}.team{font-size:10px;margin-top:2px;letter-spacing:0}
+ .value{font-size:12px;letter-spacing:0;line-height:1.2;margin-top:-2px}.value small{font-size:9px;margin-left:3px}
+ .guesspct{font-size:9px;white-space:normal;line-height:1.1}.resultboard .slot{min-height:83px}
+ .summary{margin:7px 0 12px}.score{font-size:66px}.summary h2{font-size:21px}.summary .score small{font-size:29px}
+ .community{gap:8px}.community>section{padding:12px 13px}.resulttop{font-size:14px}.resulttop small{font-size:10px}
+ input{font-size:17px;padding:11px}.submit{padding:0 12px}.hist{height:75px}
+}
+@media(max-width:340px){.slot,.resultboard .slot{grid-template-columns:17px 35px minmax(0,1fr);gap:3px}.art,.resultboard .art{width:35px;height:46px}.name{font-size:12px}.rank{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.slot.just-found,.summary.score-pop .score{animation:none}}
+
+#todaybutton{border:0;background:transparent;padding:4px 0;font-size:12px;font-weight:700;color:var(--blue)}.histitem{min-height:16px}.recordrow{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 0;gap:12px}.note-link{color:var(--muted)}button:disabled{opacity:.5;cursor:default}
+</style></head><body><main>
+<header>
+<a class="icon" href="https://ckbsports.app/" title="CKBsports home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg></a>
+<div class="brand"><div class="brandname"><span class="dots"><i></i><i></i></span>CKBSPORTS</div><h1>Top <span>10</span></h1></div>
+<div class="icons"><button class="icon" id="help" aria-label="How to play"><svg viewBox="0 0 24 24"><path d="M9 8a3 3 0 1 1 5 2.2c-1.2.9-2 1.4-2 3.3"/><path d="M12 18h.01"/></svg></button><button class="icon" id="theme" aria-label="Toggle light or dark mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button><button class="icon" id="menu" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div>
+</header>
+<section class="panel">
+<div class="topline"><span id="dateLabel">NFL · Daily</span><button class="linkbtn" id="todaybutton" hidden>Today’s challenge</button></div>
+<div id="play">
+<div class="category"><div class="eyebrow">Name the top ten</div><h2 id="question">Loading challenge…</h2></div>
+<div class="progress-head"><span>Found <span class="num" id="count">0/10</span></span></div>
+<div class="bar" role="progressbar" aria-label="Correct answers" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><i id="fill"></i></div>
+<form id="guessform"><input id="entry" disabled aria-label="Player name" placeholder="Enter a player name..." autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go"><button class="submit" id="submit" type="submit" disabled>Guess</button></form>
+<div id="feedback" role="status" aria-live="polite"></div>
+<div class="board" id="board" aria-label="Ranked answer list"></div>
+<div class="actions"><button class="linkbtn" id="giveup" disabled>Finish &amp; reveal answers</button></div>
+</div>
+<div id="results" hidden>
+<div class="summary"><div class="eyebrow" id="endlabel">Challenge complete</div><div class="score" id="score"></div><span class="pill" id="tier"></span><h2 id="endquestion"></h2><p id="enddetail"></p></div>
+<div class="bar" aria-hidden="true"><i id="endfill"></i></div>
+<div class="community"><section><h3>Community results</h3><div class="percentile" id="percentile"></div><div class="commcaption">of players beaten or tied</div><div class="metrics"><div>Daily average<strong id="average"></strong></div><div>Vs. average<strong id="delta"></strong></div></div></section><section><h3>Score distribution</h3><div class="commcaption" id="communityStatus" role="status">Loading community results…</div><div id="hist" class="hist"></div></section></div>
+<div class="resulttop">Complete rankings <small id="guesslabel">Community guess rates</small></div>
+<div class="board resultboard" id="resultboard"></div>
+<div class="actions"><button class="primary" id="share">Share results</button></div><div id="sharestatus" class="fineprint" role="status"></div>
+</div>
+<p class="fineprint" id="source"></p>
+</section>
+</main>
+<dialog id="helpdialog"><h3>How to play</h3><ul><li>Name all ten players in today's ranking. Answer in any order.</li><li>Each team's logo is a clue from the season or draft shown, not necessarily the player's current team.</li><li>Type a first, last or full name and press Enter. Ambiguous names need more detail.</li><li>No time limit or wrong-guess penalty. Your progress is saved on this device.</li><li>Complete all ten or choose to finish and see the full ranking.</li></ul><p>Only today’s completed challenge can contribute to community results. Previous days are available in the archive. <span id="challengeNote"></span></p><div class="actions"><button data-close>Got it</button></div></dialog>
+<dialog id="settings"><h3>Settings</h3><div class="settingsrow"><span>Appearance</span><button id="themesetting"></button></div><div class="settingsrow"><span>Correct answer sound</span><button id="soundsetting"></button></div><div class="settingsrow"><span>Daily archive</span><select id="archive" aria-label="Daily archive"></select></div><div class="settingsrow"><span>Personal records</span><button id="recordsButton">View</button></div><div class="settingsrow"><span>Privacy &amp; community</span><button id="privacyPrefs">Settings</button></div><p>Daily results and preferences are saved on this device.</p><div class="actions"><button data-close>Close</button></div></dialog>
+<dialog id="finishdialog"><h3>Reveal the answers?</h3><p>Finish this attempt and view the entire ranking. You won't be able to add more answers to this attempt.</p><div class="actions"><button data-close>Keep playing</button><button class="primary" id="confirmfinish">Finish</button></div></dialog>
+<dialog id="records"><h3>Personal records</h3><div id="recordstats"></div><div class="actions"><button data-close>Close</button></div></dialog>
+<script src="top-10.js" defer></script></body></html>
