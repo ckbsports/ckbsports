@@ -3,7 +3,7 @@ import {top10Community} from './top-10-community.mjs';
 const currentDay=()=>new Date(Date.now()-18000000).toISOString().slice(0,10);
 const maxScore=g=>g==='salary-cap'?1000:100;
 const scored=g=>g==='salary-cap'||g==='stat-sniper';
-const games=['one-has-to-go','stat-sniper','start-bench-cut','salary-cap'];
+const games=['one-has-to-go','one-has-to-go-prompt-v1','stat-sniper','start-bench-cut','salary-cap'];
 const json=(value,status=200)=>Response.json(value,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 function valid(p){return games.includes(p.game)&&(p.game==='salary-cap'?p.position==='DRAFT':['QB','RB','WR'].includes(p.position))&&/^\d{4}-\d{2}-\d{2}$/.test(p.day)&&Number.isFinite(Date.parse(p.day+'T00:00:00Z'))&&p.day<=currentDay()&&/^[0-9a-f]{64}$/.test(p.hash)}
 const isIndex=(n,max)=>Number.isInteger(n)&&n>=0&&n<max;
@@ -12,7 +12,7 @@ export async function community(request,db){const u=new URL(request.url);if(!db)
   if(request.headers.get('Origin')!==u.origin||!request.headers.get('Content-Type')?.startsWith('application/json'))return json({error:'Invalid origin or content type'},403);
   const body=await request.text();if(body.length>4096)return json({error:'Too large'},413);let p;try{p=JSON.parse(body)}catch{return json({error:'Invalid JSON'},400)}
   if(!p||!valid(p)||p.day!==currentDay()||!/^([a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12})$/.test(p.id||''))return json({error:'Invalid result'},400);
-  let score=null,vote=null,votes=null;if(scored(p.game)){if(typeof p.score!=='number'||!Number.isFinite(p.score)||p.score<0||p.score>maxScore(p.game))return json({error:'Invalid score'},400);score=p.game==='salary-cap'?Math.round(p.score):Math.round(p.score*100)/100}else if(p.game==='one-has-to-go'){if(!isIndex(p.vote,12))return json({error:'Invalid vote'},400);vote=p.vote}else{if(!Array.isArray(p.votes)||p.votes.length!==3||!p.votes.every(r=>Array.isArray(r)&&r.length===3&&r.every(x=>isIndex(x,3))&&new Set(r).size===3))return json({error:'Invalid choices'},400);votes=JSON.stringify(p.votes)}
+  let score=null,vote=null,votes=null;if(scored(p.game)){if(typeof p.score!=='number'||!Number.isFinite(p.score)||p.score<0||p.score>maxScore(p.game))return json({error:'Invalid score'},400);score=p.game==='salary-cap'?Math.round(p.score):Math.round(p.score*100)/100}else if(p.game==='one-has-to-go'||p.game==='one-has-to-go-prompt-v1'){if(!isIndex(p.vote,12))return json({error:'Invalid vote'},400);vote=p.vote}else{if(!Array.isArray(p.votes)||p.votes.length!==3||!p.votes.every(r=>Array.isArray(r)&&r.length===3&&r.every(x=>isIndex(x,3))&&new Set(r).size===3))return json({error:'Invalid choices'},400);votes=JSON.stringify(p.votes)}
   const result=await db.prepare('INSERT OR IGNORE INTO community_results (browser_id,day,game,position,challenge_hash,score,vote,votes) VALUES (?,?,?,?,?,?,?,?)').bind(p.id,p.day,p.game,p.position,p.hash,score,vote,votes).run();return json({inserted:result.meta.changes===1});
  }
  if(request.method!=='GET')return json({error:'Method not allowed'},405);const p=Object.fromEntries(u.searchParams);if(!valid(p))return json({error:'Invalid challenge'},400);const cutoff=new Date(Date.now()-90*86400000).toISOString().slice(0,10);if(p.day<cutoff)return json({error:'Archive expired'},410);const args=[p.day,p.game,p.position,p.hash];const where='day=? AND game=? AND position=? AND challenge_hash=?';
