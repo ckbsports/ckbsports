@@ -1,0 +1,67 @@
+import {DatabaseSync} from 'node:sqlite';
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import worker from './community-worker.mjs';
+import {DAYS} from './nba-top-10-schedule.mjs';
+import {DAYS as NFL_DAYS} from './top-10-schedule.mjs';
+const file=p=>readFileSync(new URL(p,import.meta.url),'utf8');
+const manifest=JSON.parse(file('../public/data/nba-top-10/manifest.json'));
+assert.deepEqual(manifest.days,DAYS);assert.equal(Object.keys(DAYS).length,91);
+for(const [day,id] of Object.entries(DAYS)){const c=JSON.parse(file('../public/data/nba-top-10/'+day+'.json'));assert.equal(c.id,id);assert.equal(c.day,day);assert.equal(c.answers.length,10);assert.equal(new Set(c.answers.map(p=>p.name)).size,10);assert.deepEqual(c.answers.map(p=>p.rank),[1,2,3,4,5,6,7,8,9,10]);}
+const sqlite=new DatabaseSync(':memory:');sqlite.exec(file('./schema.sql'));
+const db={prepare(sql){return {bind(...args){const s=sqlite.prepare(sql);return {async run(){return {meta:{changes:s.run(...args).changes}}},async all(){return {results:s.all(...args)}}}}}}};
+const env={COMMUNITY_DB:db,ASSETS:{fetch:async()=>new Response('asset')}};
+const now=Date.parse('2026-12-22T12:00:00Z');Date.now=()=>now;
+const day='2026-12-22',challenge=DAYS[day],base='https://ckbsports.app/api/nba-top-10-community',id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
+const post=(p,origin='https://ckbsports.app')=>worker.fetch(new Request(base,{method:'POST',headers:{origin,'Content-Type':'application/json'},body:JSON.stringify(p)}),env);
+const get=(p={day,challenge})=>worker.fetch(new Request(base+'?'+new URLSearchParams(p)),env);
+assert.equal((await (await get()).json()).count,0);
+assert.equal((await (await post({day,challenge,id:id(1),found:[1,3,10]})).json()).inserted,true);
+assert.equal((await (await post({day,challenge,id:id(1),found:[1]})).json()).inserted,false);
+assert.equal((await post({day,challenge,id:id(2),found:[1,1]})).status,400);
+assert.equal((await post({day,challenge,id:id(2),found:[11]})).status,400);
+assert.equal((await post({day,challenge:'b'.repeat(64),id:id(2),found:[1]})).status,400);
+assert.equal((await post({day,challenge,id:id(2),found:[]},'https://evil.example')).status,403);
+assert.equal((await post({day:'2026-12-21',challenge:DAYS['2026-12-21'],id:id(2),found:[]})).status,400);
+assert.equal((await (await post({day,challenge,id:id(2),found:[]})).json()).inserted,true);
+assert.equal((await (await post({day,challenge,id:id(3),found:[1,2,3,4,5,6,7,8,9,10]})).json()).inserted,true);
+const d=await (await get()).json();assert.equal(d.count,3);assert.equal(d.histogram[0],1);assert.equal(d.histogram[3],1);assert.equal(d.histogram[10],1);assert.deepEqual(d.counts,[2,1,2,1,1,1,1,1,1,2]);assert.equal((await get({day:'2026-12-23',challenge:DAYS['2026-12-23']})).status,400);
+assert.equal(await (await worker.fetch(new Request('https://ckbsports.app/nba-top-10.html'),env)).text(),'asset');
+// Exercise the browser controller in a DOM stub, without third-party network requests.
+const html=file('../public/nba-top-10.html'),script=file('../public/nba-top-10.js'),els={},store=new Map(),events=[];
+function element(){return {style:{},dataset:{},classList:{add(){},remove(){},toggle(){}},parentElement:{setAttribute(){}},replaceChildren(){this.innerHTML=''},append(){},querySelectorAll(){return []},addEventListener(k,f){this[k]=f},focus(){},select(){},showModal(){},close(){},textContent:'',innerHTML:'',value:''}}
+for(const match of html.matchAll(/id="([^"]+)"/g))els[match[1]]=element();
+const summary=element(),fakeDate=class extends Date{constructor(...a){super(...(a.length?a:[now]))}static now(){return now}};
+const document={getElementById:id=>els[id],querySelector:()=>summary,querySelectorAll:()=>[],createElement:element,body:element()};
+const win={addEventListener(){},scrollTo(){},ckbAnalytics:{observe(...a){events.push(a)},event(){}}};
+const context=vm.createContext({document,window:win,Date:fakeDate,Intl,URLSearchParams,AbortController,crypto,Audio:class{play(){return Promise.resolve()}},localStorage:{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v)},setInterval(){},setTimeout,clearTimeout,fetch:async(u,opts)=>u.startsWith('/api/')?worker.fetch(new Request('https://ckbsports.app'+u,opts),env):new Response(file('../public/'+u)),navigator:{}});
+vm.runInContext(script,context);await new Promise(r=>setTimeout(r,30));
+const c=JSON.parse(file('../public/data/nba-top-10/'+day+'.json'));assert.equal(els.question.textContent,c.title);assert.equal(els.count.textContent,'0/10');assert.ok(!els.board.innerHTML.includes(c.answers[0].name));
+const guess=s=>{els.entry.value=s;els.guessform.submit({preventDefault(){}})};
+guess('not a player');assert.equal(els.count.textContent,'0/10');guess(c.answers[0].name);assert.equal(els.count.textContent,'1/10');guess(c.answers[0].name);assert.equal(els.count.textContent,'1/10');
+for(const p of c.answers.slice(1))guess(p.name);await new Promise(r=>setTimeout(r,30));
+assert.equal(els.results.hidden,false);assert.equal(els.score.innerHTML,'10<small>/10</small>');assert.equal(els.percentile.textContent,'100%');assert.equal(JSON.parse(store.get('ckb-nba-top10-v1-daily-'+day+'-ALL')).done,true);assert.ok(events.some(e=>e[4]===true&&e[5]===10));
+els.archive.onchange({target:{value:'2026-12-21'}});await new Promise(r=>setTimeout(r,30));assert.equal(els.count.textContent,'0/10');els.confirmfinish.onclick();await new Promise(r=>setTimeout(r,30));assert.equal(els.score.innerHTML,'0<small>/10</small>');assert.equal(els.communityStatus.textContent,'No community results yet');
+
+// Same browser and date, distinct sport: results must not mix.
+const nflBase='https://ckbsports.app/api/top-10-community';
+const nflPost=await worker.fetch(new Request(nflBase,{method:'POST',headers:{origin:'https://ckbsports.app','Content-Type':'application/json'},body:JSON.stringify({day,challenge:NFL_DAYS[day],id:id(1),found:[2]})}),env);
+assert.equal((await nflPost.json()).inserted,true);
+const nflGet=await worker.fetch(new Request(nflBase+'?'+new URLSearchParams({day,challenge:NFL_DAYS[day]})),env);
+assert.equal((await nflGet.json()).count,1);
+assert.equal((await (await get()).json()).count,3);
+assert.equal((await get({day,challenge:NFL_DAYS[day]})).status,400);
+const home=file('../public/index.html');const hc=home.slice(home.indexOf('const ckbProgressGames='),home.indexOf("if(typeof document!=='undefined'){ckbRenderProgress();"));
+const hEls={},hStore=new Map(),local={get length(){return hStore.size},key:i=>[...hStore.keys()][i],getItem:k=>hStore.get(k)??null,setItem:(k,v)=>hStore.set(k,v)};
+const h=vm.createContext({document:{getElementById:id=>hEls[id]??={textContent:''}},local,ckbDailyDate:(now=new Date())=>new Date(now.getTime()-18000000).toISOString().slice(0,10)});vm.runInContext(hc,h);
+assert.equal(vm.runInContext("ckbReadProgress(local,'2026-12-20').reduce((n,g)=>n+g.positions.length,0)",h),13);
+assert.equal(vm.runInContext("ckbReadProgress(local,'2026-12-21').reduce((n,g)=>n+g.positions.length,0)",h),14);
+local.setItem('ckb-nba-top10-v1-daily-2026-12-21-ALL',JSON.stringify({done:true}));
+assert.equal(vm.runInContext("ckbReadProgress(local,'2026-12-21').find(g=>g.slug==='nba-top-10').done[0]",h),true);
+const ids=vm.runInContext("ckbProgressGames.flatMap(g=>g.positions.map(p=>g.slug+':'+p))",h);
+local.setItem('ckb-daily-streak-ledger-v2',JSON.stringify({'2026-12-20':ids.filter(x=>!x.startsWith('nba-top-10:')),'2026-12-21':ids}));
+vm.runInContext("ckbUpdateStreaks(local,'2026-12-22',0)",h);
+assert.equal(hEls['ckb-streak-all'].textContent,'2 days');
+assert.ok(events.some(e=>e[7]?.sport==='nba'));
+console.log('PASS: 91 NBA challenges, route/hashes, score aggregates, deduplication, cross-sport isolation, controller, archive, daily progress, and preserved streaks.');
