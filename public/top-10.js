@@ -1,7 +1,7 @@
 (()=>{'use strict';
 const $=id=>document.getElementById(id),prefix='ckb-top10-v1',dayNow=()=>new Date(Date.now()-18000000).toISOString().slice(0,10),safeGet=k=>{try{return localStorage.getItem(k)}catch{return null}},safeSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch{return false}};
 const read=k=>{try{return JSON.parse(safeGet(k))}catch{return null}};
-const audio=new Audio('sounds/name-rush-correct.mp3');audio.volume=.65;audio.preload='auto';
+const audio=new Audio('sounds/name-rush-correct.mp3');audio.volume=0.30;audio.preload='auto';
 let manifest=null,current=null,state=null,day='',activeDay=dayNow(),loading=0,lastHit=null,comToken=0,communityData=null;
 const soundOn=()=>safeGet('ckbsports-sound-enabled')!=='off',communityOn=()=>safeGet('ckb-community-enabled-v1')==='on';
 const teamMap={JAX:'jax',JAC:'jax',LAR:'lar',LA:'lar',STL:'lar',LAC:'lac',SD:'lac',SF:'sf',TB:'tb',TEN:'ten',OAK:'lv',WAS:'wsh',WSH:'wsh'};
