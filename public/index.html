@@ -68,9 +68,16 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 8
 .timer .v{font-size:22px;font-weight:700}
 
 /* Section head */
-.sec-head{display:flex;align-items:baseline;justify-content:space-between;margin:28px 0 14px}
-.sec-head h1{font-size:22px;font-weight:800;letter-spacing:-.02em}
-.sec-head h1 span{color:var(--ink-2);font-weight:500}
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 14px}
+ .sec-head :is(h1,h2){font-size:22px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+ .sec-head :is(h1,h2) span{color:var(--ink-2);font-weight:500}
+ .sec-head .sic{width:20px;height:20px;color:var(--brand);display:inline-flex}
+ .sec-head .sic svg{width:100%;height:100%}
+ .view-all{display:inline-flex;align-items:center;gap:6px;flex:none;font-size:13px;font-weight:700;color:var(--ink);padding:7px 12px 7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);transition:background .15s,border-color .15s}
+ .view-all:hover{background:var(--surface-2);border-color:var(--ink-2)}
+ .view-all svg{width:14px;height:14px;transition:transform .15s}
+ .view-all:hover svg{transform:translateX(2px)}
+ .hub-sec + .hub-sec .sec-head{margin-top:32px}
 .filters{display:flex;gap:4px;background:var(--surface-2);padding:3px;border-radius:10px}
 .filters button{padding:5px 12px;border-radius:8px;font-size:13px;font-weight:600;color:var(--ink-2)}
 .filters button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
@@ -105,7 +112,7 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 8
 /* Featured tile */
 
 
-@container (max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
+@container (max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}.grid.hub{grid-template-columns:repeat(2,1fr)}}
 @container (max-width:680px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}.desc{display:none}.btn.ghost span{display:none}}
 @container (max-width:380px){.body{padding:11px}.title{font-size:15px}.btn{height:36px;font-size:13px}}
 
@@ -170,7 +177,8 @@ footer a:hover{color:var(--ink)}
   .stat .v{font-size:20px}.timer .v{font-size:18px}
   .next-sports{grid-template-columns:1fr}
   .sec-head{margin:20px 0 12px}
-  .sec-head h1{font-size:19px}
+  .sec-head :is(h1,h2){font-size:19px}
+  .view-all{padding:6px 10px 6px 12px}
   .streak-pill .lbl{display:none}
 }
 @media (prefers-reduced-motion:reduce){.tile{animation:none;opacity:1;transform:none}}
@@ -231,30 +239,20 @@ footer nav button{color:inherit;font:inherit;text-decoration:underline}
       <div class="stat"><div class="k">Perfect</div><div class="v"><span id="ckb-streak-all">0 days</span><small id="ckb-best-all">Best: 0</small></div></div>
     </div>
     <div class="prog">
-      <div class="prog-head"><span id="daily-progress-message" aria-live="polite">Today’s progress</span><b id="daily-progress-count">0 / 13</b></div>
-      <div class="segs" id="segs" role="progressbar" aria-valuemin="0" aria-valuemax="13" aria-valuenow="0" aria-label="Daily challenges complete"></div>
+      <div class="prog-head"><span id="daily-progress-message" aria-live="polite">Today’s progress</span><b id="daily-progress-count">0 / 14</b></div>
+      <div class="segs" id="segs" role="progressbar" aria-valuemin="0" aria-valuemax="14" aria-valuenow="0" aria-label="Daily challenges complete"></div>
     </div>
     <div class="timer">
       <div class="stat"><div class="k">Next daily</div><div class="v mono" id="timer">--:--:--</div></div>
     </div>
   </section>
 
-  <div id="sport-view">
-    <div class="sec-head">
-      <h1 id="sport-heading">NFL <span>&middot; 7 games</span></h1>
-      <div class="filters" role="group" aria-label="Filter games">
-        <button aria-pressed="true" data-f="all">All</button>
-        <button aria-pressed="false" data-f="todo">To play</button>
-        <button aria-pressed="false" data-f="done">Done</button>
-      </div>
-    </div>
-    <div class="grid-wrap"><div class="grid" id="grid"></div></div>
-  </div>
+  <div id="view"></div>
 
   <div class="soon-panel" id="soon-panel">
-    <h2 id="soon-title">NBA is on deck</h2>
+    <h2 id="soon-title">More sports are on deck</h2>
     <p>New daily games are in the works.</p>
-    <button type="button" class="btn play" data-s="nfl">Back to NFL games</button>
+    <button type="button" class="btn play" data-s="home">Back to all games</button>
   </div>
 
   <div class="sec-head" style="margin-top:28px"><h2 style="font-size:16px">Coming soon</h2></div>
@@ -270,7 +268,9 @@ const icons={
   mlb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M6 4.5c2 2 2.5 4.5 2.5 7.5S8 17.5 6 19.5M18 4.5c-2 2-2.5 4.5-2.5 7.5s.5 5.5 2.5 7.5"/></svg>',
   soccer:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z"/><path d="M12 7V2M16 10l5-1.5M14.5 14.5l3 4M9.5 14.5l-3 4M8 10L3 8.5"/></svg>'
 };
-const sports=[{id:'nfl',name:'NFL',live:true},{id:'nba',name:'NBA',live:true},{id:'mlb',name:'MLB'},{id:'soccer',name:'Soccer'}];
+icons.home='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>';
+const sports=[{id:'home',name:'Home',live:true,hub:true},{id:'nfl',name:'NFL',live:true},{id:'nba',name:'NBA',live:true},{id:'mlb',name:'MLB'},{id:'soccer',name:'Soccer'}];
+const HUB_LIMIT=4;
 const person='<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg>';
 const games=[
   {id:'one-has-to-go',name:'One Has To Go',desc:'Eliminate players one by one until only the best remains.',c:'--g1',pos:[],
@@ -286,10 +286,9 @@ const games=[
   {id:'name-rush',name:'Name Rush',desc:'Name as many qualifying players as you can in 60s.',c:'--g6',pos:[],
    art:`<div class="art"><div class="rush"><div class="h"><span>FOUND 8/20</span><span class="mono">0:32</span></div><div class="b"><i></i></div><div class="in"></div><div class="row"><i></i><i></i></div></div></div>`},
   {id:'top-10',name:'NFL Top 10',desc:'Complete a ranked list of ten players.',c:'--g7',pos:[],
-   art:`<div class="art"><div class="top"><div class="h"><span>TOP 10</span><span>6/10</span></div><div class="cols">${[1,1,1,0,1,1,0,1,0,0].map(f=>`<i class="${f?'f':''}"></i>`).join('')}</div></div></div>`},
-  {id:'nba-top-10',name:'NBA Top 10',desc:'Complete a ranked list of ten NBA players.',c:'--g7',pos:[],sport:'nba',
    art:`<div class="art"><div class="top"><div class="h"><span>TOP 10</span><span>6/10</span></div><div class="cols">${[1,1,1,0,1,1,0,1,0,0].map(f=>`<i class="${f?'f':''}"></i>`).join('')}</div></div></div>`}
-];
+].map(g=>({...g,sport:"nfl"}));
+games.push({id:"nba-top-10",sport:"nba",name:"NBA Top 10",desc:"Complete a ranked list of ten NBA players.",c:"--g7",pos:[],art:games.find(g=>g.id==="top-10").art});
 const check='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>';
 const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const inf='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6.5 8.5C3 8.5 3 15.5 6.5 15.5S11 12 12 12s2 3.5 5.5 3.5 3.5-7 0-7S13 12 12 12 10 8.5 6.5 8.5z"/></svg>';
@@ -332,24 +331,51 @@ function ckbUpdateStreaks(storage,today,count){
 const gameLinks={"one-has-to-go": {"daily": "one-has-to-go.html?mode=daily", "unlimited": "one-has-to-go.html?mode=unlimited"}, "stat-sniper": {"daily": "stat-sniper.html?mode=daily", "unlimited": "stat-sniper.html?mode=unlimited"}, "start-bench-cut": {"daily": "start-bench-cut.html?mode=daily", "unlimited": "start-bench-cut.html?mode=unlimited"}, "salary-cap": {"daily": "salary-cap.html?mode=daily", "unlimited": "salary-cap.html?mode=unlimited"}, "connections": {"daily": "connections.html?mode=daily", "unlimited": null}, "name-rush": {"daily": "name-rush.html?mode=daily", "unlimited": null}, "top-10": {"daily": "top-10.html?mode=daily", "unlimited": null}, "nba-top-10": {"daily": "nba-top-10.html?mode=daily", "unlimited": null}};
 const isDone=g=>g.pos.length>0&&g.pos.every(p=>p[1]);
 const doneCount=g=>g.pos.filter(p=>p[1]).length;
-let filter='all';
-let activeSport='nfl';
+let filter='all',current='home';
 
 function tile(g,i){
   const d=isDone(g), n=doneCount(g), t=g.pos.length, links=gameLinks[g.id];
   const chips=t>1?`<div class="chips">${g.pos.map(([p,ok])=>`<span class="chip ${ok?'done':''}" aria-label="${p} ${ok?'completed':'not completed'}">${p}${ok?' ✓':''}</span>`).join('')}</div>`:'';
-  const play=`<a href="${links.daily}" aria-label="${g.name} daily" class="btn ${d?'done':'play'}">${d?check+' Completed':(t?'Play daily':'View challenges')+' '+arrow}</a>`;
+  const play=`<a href="${links.daily}" aria-label="${g.name} daily" class="btn ${d?'done':'play'}">${d?check+' Completed':(t?(n?'Continue':'Play daily'):'View challenges')+' '+arrow}</a>`;
   const unlimited=links.unlimited?`<a href="${links.unlimited}" class="btn ghost" aria-label="${g.name} unlimited">${inf}<span>Unlimited</span></a>`:'';
   return `<article class="tile" data-game="${g.id}" style="--c:var(${g.c});animation-delay:${i*45}ms">
     <div class="thumb">${d?`<span class="check" aria-label="Completed">${check}</span>`:''}${g.art}</div>
     <div class="body">
-      <div class="title-row"><h2 class="title">${g.name}</h2><span class="count">${t?n+'/'+t:'—'}</span></div>
+      <div class="title-row"><h3 class="title">${g.name}</h3><span class="count">${t?n+'/'+t:'—'}</span></div>
       <p class="desc">${g.desc}</p>${chips}<div class="btns">${play}${unlimited}</div>
     </div></article>`;
 }
-function renderGrid(){
-  const list=games.filter(g=>(g.sport||'nfl')===activeSport&&(filter==='all'||(filter==='done'?isDone(g):g.pos.length&&!isDone(g))));
-  document.getElementById('grid').innerHTML=list.length?list.map((g,i)=>tile(g,i)).join(''):'<p class="empty-games">'+(filter==='done'?'No games completed yet.':'All available daily challenges complete.')+'</p>';
+const gamesFor=id=>games.filter(g=>g.sport===id);
+const plural=n=>`${n} game${n===1?'':'s'}`;
+
+function hubSection(s,offset){
+  const all=gamesFor(s.id);
+  const pick=[...all.filter(g=>!isDone(g)),...all.filter(isDone)].slice(0,HUB_LIMIT);
+  return `<section class="hub-sec" aria-labelledby="h-${s.id}">
+    <div class="sec-head">
+      <h2 id="h-${s.id}"><span class="sic" aria-hidden="true">${icons[s.id]}</span>${s.name} <span>&middot; ${plural(all.length)}</span></h2>
+      <button class="view-all" data-s="${s.id}" aria-label="View all ${s.name} games">View all ${arrow}</button>
+    </div>
+    <div class="grid-wrap"><div class="grid hub">${pick.map((g,i)=>tile(g,offset+i)).join('')}</div></div>
+  </section>`;
+}
+function sportView(s){
+  const list=gamesFor(s.id).filter(g=>filter==='all'||(filter==='done'?isDone(g):g.pos.length&&!isDone(g)));
+  const btn=(f,l)=>`<button aria-pressed="${filter===f}" data-f="${f}">${l}</button>`;
+  return `<div class="sec-head">
+      <h1>${s.name} <span>&middot; ${plural(gamesFor(s.id).length)}</span></h1>
+      <div class="filters" role="group" aria-label="Filter games">${btn('all','All')}${btn('todo','To play')}${btn('done','Done')}</div>
+    </div>
+    <div class="grid-wrap"><div class="grid">${list.length?list.map((g,i)=>tile(g,i)).join(''):'<p class="empty-games">'+(filter==='done'?'No games completed yet.':'All available daily challenges complete.')+'</p>'}</div></div>`;
+}
+function render(){
+  const s=sports.find(x=>x.id===current);
+  const view=document.getElementById('view'), sp=document.getElementById('soon-panel');
+  sp.style.display=s.live?'none':'block';
+  if(!s.live){view.innerHTML='';document.getElementById('soon-title').textContent=s.name+' is on deck';sp.style.marginTop='24px';return}
+  view.innerHTML=s.hub
+    ? sports.filter(x=>x.live&&!x.hub).map((x,i)=>hubSection(x,i*HUB_LIMIT)).join('')
+    : sportView(s);
 }
 function renderSegs(){
   const segs=document.getElementById('segs'), total=games.reduce((n,g)=>n+g.pos.length,0), count=games.reduce((n,g)=>n+doneCount(g),0);
@@ -364,33 +390,21 @@ function ckbRenderProgress(){
   const day=ckbDailyDate(), progress=ckbReadProgress(storage,day);
   for(const g of games){const p=progress.find(x=>x.slug===g.id);g.pos=p?p.positions.map((x,i)=>[x,p.done[i]]):[]}
   ckbUpdateStreaks(storage,day,games.reduce((n,g)=>n+doneCount(g),0));
-  renderSegs();renderGrid();
+  renderSegs();render();
 }
-function renderSports(active){
-  document.getElementById('sports').innerHTML=sports.map(s=>`<button class="sport" role="tab" aria-selected="${s.id===active}" data-s="${s.id}">${icons[s.id]}${s.name}${s.live?'':'<span class="soon">Soon</span>'}</button>`).join('');
+function renderSports(){
+  document.getElementById('sports').innerHTML=sports.map(s=>`<button class="sport" role="tab" aria-selected="${s.id===current}" data-s="${s.id}">${icons[s.id]}${s.name}${s.live?'':'<span class="soon">Soon</span>'}</button>`).join('');
   document.getElementById('next-sports').innerHTML=sports.filter(s=>!s.live).map(s=>`<button class="ns" data-s="${s.id}"><span class="ic">${icons[s.id]}</span><span><b>${s.name} Games</b><span>In development</span></span></button>`).join('');
 }
 function setSport(id){
-  renderSports(id);
-  const s=sports.find(x=>x.id===id);
-  if(!s)return;
-  activeSport=id;
-  filter='all';
-  document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f==='all'));
-  if(s.live){
-    const n=games.filter(g=>(g.sport||'nfl')===id).length;
-    document.getElementById('sport-heading').innerHTML=s.name+' <span>&middot; '+n+' game'+(n===1?'':'s')+'</span>';
-    renderGrid();
-  }
-  document.getElementById('sport-view').style.display=s.live?'':'none';
-  const sp=document.getElementById('soon-panel');
-  sp.style.display=s.live?'none':'block';
-  if(!s.live){document.getElementById('soon-title').textContent=s.name+' is on deck';sp.style.marginTop='24px'}
+  if(id!==current){current=id;filter='all'}
+  renderSports();render();
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 document.addEventListener('click',e=>{
   const s=e.target.closest('[data-s]'); if(s) setSport(s.dataset.s);
   const f=e.target.closest('[data-f]');
-  if(f){filter=f.dataset.f;document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b===f));renderGrid()}
+  if(f){filter=f.dataset.f;render()}
 });
 
 /* Theme */
@@ -404,7 +418,7 @@ function setTheme(t,persist=true){
 setTheme(document.documentElement.dataset.theme,false);
 document.getElementById('theme').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
 function tick(){const left=Math.max(0,Math.ceil((ckbNextDaily()-Date.now())/1000)),fmt=n=>String(n).padStart(2,'0');document.getElementById('timer').textContent=fmt(Math.floor(left/3600))+':'+fmt(Math.floor(left%3600/60))+':'+fmt(left%60)}
-renderSports('nfl');ckbRenderProgress();tick();
+renderSports();ckbRenderProgress();tick();
 let lastDay=ckbDailyDate();
 setInterval(()=>{tick();const day=ckbDailyDate();if(lastDay!==day){lastDay=day;ckbRenderProgress()}},1000);
 window.addEventListener('storage',e=>{if(e.key==='ckbGameTheme'){setTheme(e.newValue==='light'?'light':'dark',false);document.getElementById('home-theme-label').textContent=document.documentElement.dataset.theme==='light'?'Light':'Dark'}ckbRenderProgress()});
