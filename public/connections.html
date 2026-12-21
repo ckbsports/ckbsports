@@ -12,23 +12,49 @@
 </style><link rel="stylesheet" href="site-info.css"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2251363825023188" crossorigin="anonymous"></script>
 <style>/* CKB results redesign v1 */
 #results:not([hidden]){padding:12px;display:grid;gap:9px}#results .result-head{text-align:center}#results .result-head h2{margin:0;font-size:clamp(21px,4vw,30px)}#results .result-head p{margin:3px 0}#results .result-metrics,#results .stats{gap:6px}#results .result-metrics>div,#results .stats>div{padding:7px 4px;border-radius:8px;background:color-mix(in srgb,var(--brand,#9a7fb1) 9%,transparent);border:1px solid var(--line,#80808044)}#results .result-metrics strong{font-size:clamp(18px,3vw,25px)}#results .guess-grid{margin:5px 0}#results .result-rule{margin:3px 0}#results .result-countdown{margin:0;text-align:center}#results .feedback{margin:0}#results .ckb-result-detail{font-size:12px;color:var(--muted);text-align:center}#results .ckb-result-detail summary{cursor:pointer;font-weight:600}
-/* CKB_HINTS_V2 */
-#hints{padding:12px 14px}
-#hints h2{font-size:17px;margin:0 0 4px}
-#hintRows{display:grid;grid-template-columns:1fr;gap:0}
-#hintRows .ckb-hint-v2{padding:11px 0;border-bottom:1px solid var(--line)}
-#hintRows .ckb-hint-v2:last-child{border-bottom:0;padding-bottom:0}
-.ckb-hint-head{display:flex;align-items:center;gap:8px}
-.ckb-hint-head strong{font-size:14px;flex:1}
-.ckb-hint-swatch{height:11px;width:11px;flex:0 0 11px;border-radius:4px;border:1px solid #0002}
-.ckb-hint-count{font-size:11px;color:var(--muted);white-space:nowrap}
-.ckb-hint-detail{display:flex;flex-direction:column;gap:2px;margin:8px 0 0;line-height:1.4}
-.ckb-hint-detail-label{font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
-#hints .ckb-hint-action{margin:8px 0 0;width:100%;padding:6px 10px;min-height:38px;font-size:12px;text-align:center}
-#hints .ckb-hint-action:hover:not(:disabled){border-color:var(--brand)}
-</style></head><body><main><header><a class="home" href="index.html" aria-label="Home"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg></a><div class="connections-heading"><div class="connections-brand" aria-label="CKBSPORTS"><i class="connections-mark" aria-hidden="true"></i>CKBSPORTS</div><h1>NFL Connections</h1></div><button id="menu" aria-label="Settings" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></header><section id="settings" class="panel" hidden><h2>Settings</h2><div class="setting"><span>Appearance</span><button id="theme">Toggle theme</button></div><div class="setting"><span>Sound</span><button data-sound-toggle>SOUND: ON</button></div><div class="setting"><label for="archive">Previous puzzles</label><input type="date" id="archive"></div><button id="today">Today's puzzle</button><p class="sub">Find four groups of four players with a shared connection. You have four mistakes. Archived puzzles do not count toward your daily streak.</p></section><p id="date"></p><p class="sub">Find four groups of four connected NFL players.</p><div id="status" class="status" role="status" aria-live="polite">Loading puzzle…</div><div id="board" class="board"></div><div id="mistakes" class="mistakes"></div><div class="controls"><button id="shuffle" disabled>Shuffle</button><button id="clear" disabled>Deselect all</button><button id="submit" class="primary" disabled>Submit</button></div><button id="hintToggle" class="hint-toggle" disabled aria-expanded="false" aria-controls="hints">Need a hint?</button><section id="hints" class="panel hint-panel" hidden><h2>Hints</h2><p class="hint-note">Choose an unsolved color. Reveal clues gradually. Hints do not cost mistakes.</p><div id="hintRows"></div></section><section id="results" class="panel" hidden><div class="result-head"><h2 id="resultTitle"></h2><p id="resultSubtitle"></p></div><div id="resultMetrics" class="result-metrics"></div><div id="guessGrid" class="guess-grid" aria-label="Guess history"></div><hr class="result-rule"><div class="stats"><div><strong id="played">0</strong><small>Played</small></div><div><strong id="winrate">0%</strong><small>Win rate</small></div><div><strong id="streak">0</strong><small>Streak</small></div><div><strong id="best">0</strong><small>Best streak</small></div></div><div class="controls"><button id="share" class="primary">Share results</button></div><p class="result-countdown">Next puzzle in <strong id="resultCountdown">--:--:--</strong></p><hr class="result-rule"><details class="ckb-result-detail"><summary>Rate this puzzle</summary><div class="feedback"><p>How difficult was this puzzle?</p><div class="feedback-options" id="difficultyFeedback"></div><p id="feedbackStatus" aria-live="polite" class="sub"></p></div></details></section><p class="footer">Next daily in <strong id="countdown">--:--:--</strong> · <a href="credits.html">Data credits</a></p></main><script>
+
+/* CKB_HINTS_V3 */
+#hintToggle.ckb-hints-trigger{display:flex;align-items:center;justify-content:center;gap:7px;width:auto;margin:2px auto 10px;min-height:36px;padding:5px 15px;background:var(--card);border-radius:10px;font-size:13px}
+#hintToggle svg{flex:none}
+#hints.ckb-hints-modal{position:fixed;inset:0;margin:auto;width:min(430px,calc(100% - 28px));max-width:none;max-height:calc(100dvh - 28px);overflow:auto;padding:21px;border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--text);box-shadow:0 18px 70px #0005;text-align:left;overscroll-behavior:contain}
+#hints::backdrop{background:rgba(19,15,26,.54);backdrop-filter:blur(3px)}
+body:has(#hints[open]){overflow:hidden}
+.ckb-hints-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:17px}
+.ckb-hints-header h2{font-size:25px;font-weight:800;letter-spacing:-.04em;line-height:1.1;margin:0 0 5px}
+.ckb-hints-sub,.ckb-hints-foot{font-size:12px;color:var(--muted);margin:0}
+#hints .ckb-hints-close{min-width:36px;min-height:36px;width:36px;height:36px;padding:0;display:grid;place-items:center;border-radius:10px;background:transparent;flex:none}
+.ckb-hints-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:14px}
+#hints .ckb-hints-tab{min-width:0;min-height:55px;border-radius:11px;padding:7px 2px;font-size:12px;display:flex;flex-direction:column;gap:3px;align-items:center;justify-content:center;background:transparent;font-weight:700;line-height:1.15}
+#hints .ckb-hints-tab[aria-pressed=true]{background:color-mix(in srgb,var(--hint-color) 20%,var(--card));border-color:var(--hint-color);box-shadow:inset 0 0 0 1px var(--hint-color)}
+.ckb-hints-tab:disabled{opacity:.45}
+.ckb-hints-swatch{width:11px;height:11px;border-radius:50%;background:var(--hint-color);border:1px solid #0001}
+.ckb-hints-tab small{font-size:10px;font-weight:500;color:var(--muted)}
+.ckb-hints-body{min-width:0}
+.ckb-hints-card{border:1px solid var(--line);border-radius:15px;padding:15px;background:var(--bg)}
+.ckb-hints-card-head{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:9px}
+.ckb-hints-card-head strong{font-size:15px}
+.ckb-hints-count{font-size:11px;color:var(--muted)}
+.ckb-hints-meter{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:13px}
+.ckb-hints-meter span{height:4px;border-radius:4px;background:var(--line)}
+.ckb-hints-meter span.revealed{background:var(--hint-color)}
+.ckb-hints-empty{font-size:14px;color:var(--muted);margin:7px 0 13px;line-height:1.45}
+.ckb-hints-detail{display:grid;gap:3px;padding:9px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.ckb-hints-detail-label{font-size:10px;font-weight:700;letter-spacing:.065em;text-transform:uppercase;color:var(--muted)}
+#hints .ckb-hints-action{display:block;width:100%;margin:12px 0 0;padding:9px 12px;min-height:42px;border:1px solid var(--hint-color);border-radius:10px;background:var(--hint-color);color:#24212a;font-size:13px;font-weight:750}
+#hints .ckb-hints-action:focus-visible,#hints .ckb-hints-tab:focus-visible{outline-offset:3px}
+.ckb-hints-foot{margin:13px 0 0;text-align:center}
+@media(max-width:370px){#hints.ckb-hints-modal{padding:16px}.ckb-hints-tabs{gap:4px}.ckb-hints-card{padding:12px}}
+</style></head><body><main><header><a class="home" href="index.html" aria-label="Home"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg></a><div class="connections-heading"><div class="connections-brand" aria-label="CKBSPORTS"><i class="connections-mark" aria-hidden="true"></i>CKBSPORTS</div><h1>NFL Connections</h1></div><button id="menu" aria-label="Settings" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></header><section id="settings" class="panel" hidden><h2>Settings</h2><div class="setting"><span>Appearance</span><button id="theme">Toggle theme</button></div><div class="setting"><span>Sound</span><button data-sound-toggle>SOUND: ON</button></div><div class="setting"><label for="archive">Previous puzzles</label><input type="date" id="archive"></div><button id="today">Today's puzzle</button><p class="sub">Find four groups of four players with a shared connection. You have four mistakes. Archived puzzles do not count toward your daily streak.</p></section><p id="date"></p><p class="sub">Find four groups of four connected NFL players.</p><div id="status" class="status" role="status" aria-live="polite">Loading puzzle…</div><button id="hintToggle" class="hint-toggle ckb-hints-trigger" type="button" disabled aria-expanded="false" aria-haspopup="dialog" aria-controls="hints"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6m-5 3h4M8 14c-1.5-1.2-2-2.8-2-4a6 6 0 1 1 12 0c0 1.2-.5 2.8-2 4-.6.5-1 1.2-1 2H9c0-.8-.4-1.5-1-2Z"/></svg><span id="hintButtonLabel">Hints</span></button><div id="board" class="board"></div><div id="mistakes" class="mistakes"></div><div class="controls"><button id="shuffle" disabled>Shuffle</button><button id="clear" disabled>Deselect all</button><button id="submit" class="primary" disabled>Submit</button></div><dialog id="hints" class="ckb-hints-modal" aria-labelledby="hintTitle">
+  <div class="ckb-hints-header">
+    <div><h2 id="hintTitle">Need a hint?</h2><p id="hintTotal" class="ckb-hints-sub">Choose a group to get started.</p></div>
+    <button id="hintClose" type="button" class="ckb-hints-close" aria-label="Close hints"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div id="hintTabs" class="ckb-hints-tabs" role="group" aria-label="Unsolved groups"></div>
+  <div id="hintRows" class="ckb-hints-body"></div>
+  <p class="ckb-hints-foot">Hints do not cost mistakes.</p>
+</dialog><section id="results" class="panel" hidden><div class="result-head"><h2 id="resultTitle"></h2><p id="resultSubtitle"></p></div><div id="resultMetrics" class="result-metrics"></div><div id="guessGrid" class="guess-grid" aria-label="Guess history"></div><hr class="result-rule"><div class="stats"><div><strong id="played">0</strong><small>Played</small></div><div><strong id="winrate">0%</strong><small>Win rate</small></div><div><strong id="streak">0</strong><small>Streak</small></div><div><strong id="best">0</strong><small>Best streak</small></div></div><div class="controls"><button id="share" class="primary">Share results</button></div><p class="result-countdown">Next puzzle in <strong id="resultCountdown">--:--:--</strong></p><hr class="result-rule"><details class="ckb-result-detail"><summary>Rate this puzzle</summary><div class="feedback"><p>How difficult was this puzzle?</p><div class="feedback-options" id="difficultyFeedback"></div><p id="feedbackStatus" aria-live="polite" class="sub"></p></div></details></section><p class="footer">Next daily in <strong id="countdown">--:--:--</strong> · <a href="credits.html">Data credits</a></p></main><script>
 'use strict';const $=id=>document.getElementById(id), prefix='ckb-connections-v1', colors=['#F5D98E','#B5DEBF','#A8C7EC','#CDB4DB'];const dateKey=(n=new Date())=>new Date(n.getTime()-5*3600000).toISOString().slice(0,10);const shift=(d,n)=>new Date(Date.parse(d+'T00:00:00Z')+n*86400000).toISOString().slice(0,10);const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}};let storageWarning=false;const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{storageWarning=true;return false}};let data,day,puzzle,state,selection=new Set(),today=dateKey(),shaking=false,justSolved=-1;const difficultyNames=["Easy","Medium","Hard","Expert"];const key=d=>`${prefix}-daily-${d}-ALL`;const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const same=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));const say=t=>{$('status').textContent=t+(storageWarning?' (Local saving unavailable.)':'')};function save(){state.selected=[...selection];write(key(day),state)}
-function openDay(d){if(!data)return;const index=Math.round((Date.parse(d+'T00:00:00Z')-Date.parse(data.start+'T00:00:00Z'))/86400000);if(d>today||index<0||index>=data.puzzles.length||!Number.isInteger(index)){say('No puzzle is available for this date.');return}day=d;puzzle=data.puzzles[index];const ids=puzzle.groups.flatMap(g=>g.players);state=read(key(day),null);if(!state||state.id!==puzzle.id||!Array.isArray(state.order)||!same(state.order,ids)||!Array.isArray(state.solved)||!Array.isArray(state.guesses)){if(state&&state.id!==puzzle.id){const h=read(prefix+'-history',[]);write(prefix+'-history',h.filter(r=>r.date!==d))}selection.clear();state={id:puzzle.id,order:shuffle([...ids]),solved:[],guesses:[],mistakes:0,done:false,won:false};save()}state.hints=state.hints||{};state.assisted=state.assisted||[];initHintProgress();shaking=false;justSolved=-1;$('hints').hidden=true;$('hintToggle').setAttribute('aria-expanded','false');selection=new Set((state.selected||[]).filter(id=>ids.includes(id)&&!state.solved.some(i=>puzzle.groups[i].players.includes(id))));if(state.done)selection.clear();$('date').textContent=d.slice(5,7)+'-'+d.slice(8)+'-'+d.slice(0,4)+(d!==today?' · Archive':'');$('archive').value=d;render();say(state.done?(state.won?'Puzzle solved.':'Puzzle complete.'):d===today?'Select four players.':'Playing an archived puzzle.');observe()}
+function openDay(d){if(!data)return;const index=Math.round((Date.parse(d+'T00:00:00Z')-Date.parse(data.start+'T00:00:00Z'))/86400000);if(d>today||index<0||index>=data.puzzles.length||!Number.isInteger(index)){say('No puzzle is available for this date.');return}day=d;puzzle=data.puzzles[index];const ids=puzzle.groups.flatMap(g=>g.players);state=read(key(day),null);if(!state||state.id!==puzzle.id||!Array.isArray(state.order)||!same(state.order,ids)||!Array.isArray(state.solved)||!Array.isArray(state.guesses)){if(state&&state.id!==puzzle.id){const h=read(prefix+'-history',[]);write(prefix+'-history',h.filter(r=>r.date!==d))}selection.clear();state={id:puzzle.id,order:shuffle([...ids]),solved:[],guesses:[],mistakes:0,done:false,won:false};save()}state.hints=state.hints||{};state.assisted=state.assisted||[];initHintProgress();shaking=false;justSolved=-1;closeHints();selection=new Set((state.selected||[]).filter(id=>ids.includes(id)&&!state.solved.some(i=>puzzle.groups[i].players.includes(id))));if(state.done)selection.clear();$('date').textContent=d.slice(5,7)+'-'+d.slice(8)+'-'+d.slice(0,4)+(d!==today?' · Archive':'');$('archive').value=d;render();say(state.done?(state.won?'Puzzle solved.':'Puzzle complete.'):d===today?'Select four players.':'Playing an archived puzzle.');observe()}
 function observe(){window.ckbAnalytics?.observe('daily-'+day,'daily','ALL',state.guesses.length,state.done,state.solved.length,state.won&&state.mistakes===0&&hintCount()===0,{puzzle_date:day})}
 function portrait(p){if(String(p.name).toLowerCase().replace(/[^a-z]/g,'')==='devontasmith')p={...p,headshot:'https://a.espncdn.com/i/headshots/nfl/players/full/4241478.png?ckb=devonta-20261215'};const img=document.createElement('img');img.alt='';const fallback=()=>{const el=document.createElement('div');el.className='portrait-fallback';el.textContent=p.name.split(/\s+/).map(w=>w[0]).slice(0,2).join('');img.replaceWith(el)};if(p.headshot){img.src=p.headshot;img.onerror=fallback;return img}const el=document.createElement('div');el.className='portrait-fallback';el.textContent=p.name.split(/\s+/).map(w=>w[0]).slice(0,2).join('');return el}
 function render(){const board=$('board');board.replaceChildren();const solved=state.solved;for(const i of [...solved,...(state.done?puzzle.groups.map((_,j)=>j).filter(j=>!solved.includes(j)):[])]){const g=puzzle.groups[i],el=document.createElement('div');el.className='group'+(i===justSolved?' just-solved':'');el.style.background=colors[i];const title=document.createElement('strong');title.textContent=displayTitle(g.title);const diff=document.createElement('span');diff.className='difficulty';diff.textContent=difficultyNames[i];const portraits=document.createElement('div');portraits.className='group-players';for(const id of g.players){const p=data.players[id],tile=document.createElement('div'),img=portrait(p),name=document.createElement('span');tile.className='group-player';name.textContent=p.name;tile.append(img,name);portraits.append(tile)}el.append(diff,title,portraits);board.append(el)}if(!state.done){const used=new Set(solved.flatMap(i=>puzzle.groups[i].players));for(const id of state.order.filter(x=>!used.has(x))){const p=data.players[id],b=document.createElement('button');b.className='player'+(isHinted(id)?' hinted':'');b.dataset.playerId=id;b.setAttribute('aria-pressed',String(selection.has(id)));const img=portrait(p);const name=document.createElement('span');name.textContent=p.name;b.append(img,name);b.onclick=()=>{if(shaking)return;if(selection.has(id))selection.delete(id);else if(selection.size<4)selection.add(id);else return;b.setAttribute('aria-pressed',String(selection.has(id)));save();buttons()};board.append(b)}}const mistakes=$('mistakes');mistakes.replaceChildren(document.createTextNode('Mistakes remaining:'));for(let i=0;i<4;i++){const dot=document.createElement('span');dot.className='dot'+(i>=4-state.mistakes?' used':'');mistakes.append(dot)}mistakes.setAttribute('aria-label',`${4-state.mistakes} mistakes remaining`);buttons();$('results').hidden=!state.done;if(state.done)stats();renderHints()}
@@ -53,15 +79,15 @@ function displayTitle(t){
  if((m=t.match(/^([\d,]+) (rushing yards|receiving yards|rushing TDs|sacks) or more in (\d{4}) regular season$/)))return m[1]+'+ '+({'rushing yards':'Yard Rushers','receiving yards':'Yard Receivers','rushing TDs':'Rushing TDs','sacks':'Sacks'}[m[2]])+' in '+m[3];
  return t;
 }
-// CKB_HINTS_V2 — separate revealed steps from the historical hint count.
+// CKB_HINTS_V3 — audited category clues and native modal.
 const hintColors=['Yellow','Green','Blue','Purple'];
+let activeHintGroup=0;
 function initHintProgress(){
-  if(!state.hintReveals || typeof state.hintReveals!=='object')state.hintReveals={};
+  activeHintGroup=0;
+  if(!state.hintReveals||typeof state.hintReveals!=='object')state.hintReveals={};
   puzzle.groups.forEach((g,i)=>{
     if(state.hintReveals[i])return;
     const n=Number(state.hints[i])||0;
-    // Old hints: clue, category, first player, second player. Keep all
-    // previously revealed information and do not increase the saved count.
     state.hintReveals[i]={clue1:n>=1,clue2:false,category:n>=2,player1:n>=3,player2:n>=4,group:state.assisted.includes(i)};
   });
 }
@@ -78,63 +104,93 @@ function nextHint(r){
   if(!r.category)return ['category','Reveal category'];
   return ['group','Reveal group (assisted)'];
 }
+function closeHints(){
+  const modal=$('hints');
+  if(modal.open)modal.close();
+  $('hintToggle').setAttribute('aria-expanded','false');
+}
+function openHints(){
+  if(!state||state.done||shaking)return;
+  renderHints();
+  const modal=$('hints');
+  if(!modal.open)modal.showModal();
+  $('hintToggle').setAttribute('aria-expanded','true');
+  $('hintTabs').querySelector('[aria-pressed="true"]')?.focus();
+}
 function revealHint(i,step){
   if(!state||state.done||shaking||state.solved.includes(i))return;
   const r=state.hintReveals[i],g=puzzle.groups[i];
   if(nextHint(r)[0]!==step)return;
   if(step==='group'&&!confirm('Reveal this entire group? Your result will be marked assisted.'))return;
-  r[step]=true;
-  state.hints[i]=(Number(state.hints[i])||0)+1;
+  r[step]=true;state.hints[i]=(Number(state.hints[i])||0)+1;
   if(step==='group'){
     state.assisted.push(i);state.solved.push(i);
     state.guesses.push({players:[...g.players],colors:[i,i,i,i],correct:true,assisted:true});
     selection.clear();justSolved=i;
     if(state.solved.length===4)finish(true);
   }
-  save();render();if(step==='group')observe();
-  say(step==='group'?(state.done?'Puzzle completed with assistance.':'Group revealed.'):'Hint revealed.');
+  save();render();
+  if(step==='group')observe();
+  if(step==='player1'||step==='group'){
+    closeHints();$('hintToggle').focus();
+  }else $('hintRows').querySelector('button')?.focus();
+  say(step==='group'?(state.done?'Puzzle completed with assistance.':'Group revealed.'):step==='player1'?'One player highlighted on the board.':'Hint revealed.');
   justSolved=-1;
 }
 function renderHints(){
-  const toggle=$('hintToggle'),rows=$('hintRows');
+  const toggle=$('hintToggle'),tabs=$('hintTabs'),rows=$('hintRows');
   toggle.disabled=state.done;
-  toggle.textContent='Need a hint?'+(hintCount()?' ('+hintCount()+' used)':'');
-  if(state.done){$('hints').hidden=true;toggle.setAttribute('aria-expanded','false')}
-  rows.replaceChildren();if(state.done)return;
-  puzzle.groups.forEach((g,i)=>{
-    if(state.solved.includes(i))return;
-    const r=state.hintReveals[i],el=document.createElement('div');
-    el.className='hint-row ckb-hint-v2';
-    const head=document.createElement('div'),label=document.createElement('strong'),swatch=document.createElement('span'),count=document.createElement('small');
-    head.className='ckb-hint-head';swatch.className='ckb-hint-swatch';swatch.style.background=colors[i];swatch.setAttribute('aria-hidden','true');
-    label.textContent=hintColors[i]+' · '+difficultyNames[i];count.className='ckb-hint-count';
-    count.textContent=(Number(state.hints[i])||0)+' used';head.append(swatch,label,count);el.append(head);
-    const add=(name,t)=>{
-      const p=document.createElement('div'),b=document.createElement('span'),v=document.createElement('span');
-      p.className='ckb-hint-detail';b.className='ckb-hint-detail-label';b.textContent=name;v.textContent=t;p.append(b,v);el.append(p);
-    };
-    const hints=Array.isArray(g.hints)&&g.hints.length===2?g.hints:null;
-    if(r.clue1&&hints)add('Clue',hints[0]);
-    if(r.clue2&&hints)add('Specific clue',hints[1]);
-    if(r.player1)add('Highlighted player',data.players[g.players[0]].name);
-    if(r.player2)add('Previously highlighted',data.players[g.players[1]].name);
-    if(r.category)add('Category',displayTitle(g.title));
-    if(!hints&&!r.category){
-      // Never substitute an inaccurate generic clue for a future, unaudited category.
-      add('Hints unavailable','This category has not been audited yet.');
-      rows.append(el);return;
-    }
-    const [step,caption]=nextHint(r),b=document.createElement('button');
-    b.textContent=caption;b.className='ckb-hint-action'+(step==='group'?' assist-button':'');
-    b.disabled=shaking;b.onclick=()=>revealHint(i,step);el.append(b);rows.append(el);
+  // Keep the icon and accessible label in place.
+  $('hintButtonLabel').textContent='Hints'+(hintCount()?' ('+hintCount()+')':'');
+  $('hintTotal').textContent=hintCount()?hintCount()+' hint'+(hintCount()===1?'':'s')+' used · Choose an unsolved group':'Choose an unsolved group.';
+  tabs.replaceChildren();rows.replaceChildren();
+  if(state.done){closeHints();return;}
+  const remaining=puzzle.groups.map((_,i)=>i).filter(i=>!state.solved.includes(i));
+  if(!remaining.length){closeHints();return;}
+  if(!remaining.includes(activeHintGroup))activeHintGroup=remaining[0];
+  puzzle.groups.forEach((_,i)=>{
+    const b=document.createElement('button'),swatch=document.createElement('span'),label=document.createElement('span'),detail=document.createElement('small');
+    b.type='button';b.className='ckb-hints-tab';b.style.setProperty('--hint-color',colors[i]);b.disabled=state.solved.includes(i);
+    b.setAttribute('aria-pressed',String(i===activeHintGroup));b.setAttribute('aria-label',hintColors[i]+' group, '+(b.disabled?'solved':difficultyNames[i]));
+    swatch.className='ckb-hints-swatch';swatch.setAttribute('aria-hidden','true');label.textContent=hintColors[i];detail.textContent=b.disabled?'Solved':difficultyNames[i];
+    b.append(swatch,label,detail);
+    b.onclick=()=>{if(b.disabled)return;activeHintGroup=i;renderHints();tabs.querySelector('[aria-pressed="true"]')?.focus();};
+    tabs.append(b);
   });
+  const i=activeHintGroup,g=puzzle.groups[i],r=state.hintReveals[i],card=document.createElement('div');
+  card.className='ckb-hints-card';card.style.setProperty('--hint-color',colors[i]);
+  const header=document.createElement('div'),label=document.createElement('strong'),count=document.createElement('span'),meter=document.createElement('div');
+  header.className='ckb-hints-card-head';label.textContent=hintColors[i]+' group';count.className='ckb-hints-count';
+  count.textContent=(Number(state.hints[i])||0)+' used';header.append(label,count);card.append(header);
+  meter.className='ckb-hints-meter';meter.setAttribute('aria-label','Hint progression');
+  for(const step of ['clue1','clue2','player1','category','group']){
+    const segment=document.createElement('span');if(r[step])segment.className='revealed';meter.append(segment);
+  }
+  card.append(meter);
+  const add=(name,t)=>{
+    const p=document.createElement('div'),b=document.createElement('span'),v=document.createElement('span');
+    p.className='ckb-hints-detail';b.className='ckb-hints-detail-label';b.textContent=name;v.textContent=t;p.append(b,v);card.append(p);
+  };
+  const hints=Array.isArray(g.hints)&&g.hints.length===2?g.hints:null;
+  if(r.clue1&&hints)add('Clue',hints[0]);
+  if(r.clue2&&hints)add('Specific clue',hints[1]);
+  if(r.player1)add('Highlighted player',data.players[g.players[0]].name);
+  if(r.player2)add('Previously highlighted',data.players[g.players[1]].name);
+  if(r.category)add('Category',displayTitle(g.title));
+  if(!r.clue1&&!r.category&&hints){const p=document.createElement('p');p.className='ckb-hints-empty';p.textContent='Reveal a clue without giving away the connection.';card.append(p);}
+  if(!hints&&!r.category){add('Hints unavailable','This category has not been audited yet.');rows.append(card);return;}
+  const [step,caption]=nextHint(r),b=document.createElement('button');
+  b.type='button';b.textContent=caption;b.className='ckb-hints-action';b.disabled=shaking;b.onclick=()=>revealHint(i,step);card.append(b);rows.append(card);
 }
-$('hintToggle').onclick=()=>{if(!state||state.done)return;const panel=$('hints');panel.hidden=!panel.hidden;$('hintToggle').setAttribute('aria-expanded',String(!panel.hidden))};
+$('hintToggle').onclick=openHints;
+$('hintClose').onclick=closeHints;
+$('hints').addEventListener('close',()=>$('hintToggle').setAttribute('aria-expanded','false'));
+$('hints').addEventListener('click',e=>{if(e.target===$('hints')){const r=$('hints').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeHints();}});
 function buttons(){$('submit').disabled=state.done||shaking||selection.size!==4;$('clear').disabled=state.done||shaking||!selection.size;$('shuffle').disabled=state.done||shaking}
 function finish(won){state.done=true;state.won=won;state.at=new Date().toISOString();save();const history=read(prefix+'-history',[]);{const previous=history.findIndex(r=>r.date===day);if(previous>=0)history.splice(previous,1);history.push({date:day,kind:'daily',mode:'ALL',won,at:state.at,mistakes:state.mistakes,hints:hintCount(),assisted:state.assisted.length>0});write(prefix+'-history',history)}}
 $('submit').onclick=()=>{if(state.done||shaking||selection.size!==4)return;const a=[...selection];if(state.guesses.some(g=>same(g.players,a))){say('Already guessed.');return}const i=puzzle.groups.findIndex(g=>same(g.players,a));state.guesses.push({players:a,colors:a.map(x=>puzzle.groups.findIndex(g=>g.players.includes(x))),correct:i>=0});if(i>=0){state.solved.push(i);justSolved=i;selection.clear();if(state.solved.length===4){finish(true);say('Puzzle solved.')}else say('Correct connection.')}else{state.mistakes++;shaking=true;document.querySelectorAll('.player[aria-pressed=true]').forEach(b=>b.classList.add('shake'));buttons();if(state.mistakes===4){finish(false);selection.clear();say('Out of mistakes. Here are the answers.')}else say(puzzle.groups.some(g=>a.filter(x=>g.players.includes(x)).length===3)?'One away.':'Not quite. Try again.')}save();if(shaking){const snapshot=state;setTimeout(()=>{if(state!==snapshot)return;shaking=false;render();observe()},350)}else{render();observe();justSolved=-1}};$('shuffle').onclick=()=>{shuffle(state.order);save();render()};$('clear').onclick=()=>{selection.clear();save();render()};function stats(){const h=read(prefix+'-history',[]), wins=h.filter(r=>r.won), days=new Set(wins.filter(r=>dateKey(new Date(r.at))===r.date).map(r=>r.date));let d=days.has(today)?today:shift(today,-1),current=0,best=0;while(days.has(d)){current++;d=shift(d,-1)}for(const day of days){if(days.has(shift(day,-1)))continue;let n=0,d=day;while(days.has(d)){n++;d=shift(d,1)}best=Math.max(best,n)}$('resultTitle').textContent=state.won?'Puzzle completed!':'Puzzle complete';$('resultSubtitle').textContent='NFL Connections #'+(data.puzzles.indexOf(puzzle)+1)+(state.assisted.length?' · Assisted completion':'');const metrics=$('resultMetrics');metrics.replaceChildren();for(const [value,label] of [[state.solved.length+'/4','Categories'],[state.mistakes,'Mistakes'],[hintCount(),'Hints used']]){const el=document.createElement('div'),v=document.createElement('strong'),l=document.createElement('small');v.textContent=value;l.textContent=label;el.append(v,l);metrics.append(el)}const grid=$('guessGrid');grid.replaceChildren();for(const guess of state.guesses){const row=document.createElement('div');row.className='guess-line';row.setAttribute('aria-label',guess.colors.map(i=>difficultyNames[i]).join(', ')+(guess.assisted?', assisted':''));for(const i of guess.colors){const square=document.createElement('span');square.className='guess-square';square.style.background=colors[i];row.append(square)}if(guess.assisted){const note=document.createElement('small');note.textContent='Assist';row.append(note)}grid.append(row)}renderFeedback();$('played').textContent=h.length;$('winrate').textContent=(h.length?Math.round(wins.length/h.length*100):0)+'%';$('streak').textContent=current;$('best').textContent=best}
 function renderFeedback(){const box=$('difficultyFeedback');box.replaceChildren();const options=['Too easy','Easy','Just right','Hard','Too hard'];options.forEach((label,i)=>{const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',String(state.rating===i+1));b.onclick=()=>{if(state.rating===i+1)return;state.rating=i+1;save();window.ckbAnalytics?.event('connections_difficulty_rating',{puzzle_date:day,difficulty_rating:i+1,hints_used:hintCount(),mistakes:state.mistakes,assisted:state.assisted.length?1:0});renderFeedback();};box.append(b)});$('feedbackStatus').textContent=state.rating?'Thanks — rating saved.':'Optional · rating saved locally and shared only if analytics are enabled.'}
 $('share').onclick=async()=>{const squares=['🟨','🟩','🟦','🟪'];const text=`CKBSPORTS NFL Connections ${day}\n${state.won?'Solved':'Not solved'} · ${state.mistakes}/4 mistakes · ${hintCount()} hints${state.assisted.length?' · Assisted':''}\n${state.guesses.map(g=>g.colors.map(i=>squares[i]).join('')).join('\n')}\nhttps://ckbsports.app/connections.html`;try{if(navigator.share){await navigator.share({text});return}await navigator.clipboard.writeText(text);say('Results copied.')}catch(e){if(e.name!=='AbortError')say('Sharing unavailable in this browser.')}};
 $('menu').onclick=()=>{$('settings').hidden=!$('settings').hidden;$('menu').setAttribute('aria-expanded',String(!$('settings').hidden))};$('theme').onclick=()=>{const light=document.documentElement.classList.toggle('light');try{localStorage.setItem('ckbGameTheme',light?'light':'dark')}catch{}};$('archive').onchange=()=>openDay($('archive').value);$('today').onclick=()=>openDay(today);function tick(){const now=new Date(),next=dateKey(now);if(next!==today){const wasToday=day===today;today=next;$('archive').max=today;if(wasToday)openDay(today)}const n=Math.max(0,Math.floor((Date.parse(shift(today,1)+'T05:00:00Z')-now)/1000));$('countdown').textContent=[Math.floor(n/3600),Math.floor(n/60)%60,n%60].map(x=>String(x).padStart(2,'0')).join(':');$('resultCountdown').textContent=$('countdown').textContent}
-fetch('data/connections/daily.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(x=>{data=x;$('archive').min=data.start;$('archive').max=today;openDay(today);tick();setInterval(tick,1000)}).catch(()=>say('Puzzle could not load. Open the game through the website or a local web server.'));window.addEventListener('storage',e=>{if(day&&e.key===key(day))openDay(day)});
+fetch('data/connections/daily.json?v=ckb-hints-v3',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(x=>{data=x;$('archive').min=data.start;$('archive').max=today;openDay(today);tick();setInterval(tick,1000)}).catch(()=>say('Puzzle could not load. Open the game through the website or a local web server.'));window.addEventListener('storage',e=>{if(day&&e.key===key(day))openDay(day)});
 </script><script src="sounds.js"></script><section class="ckb-site-guide" aria-label="Game instructions"><h2>How to play NFL Connections</h2><p>Find four groups of four NFL players who share a connection. Select four players and submit a guess. You have four mistakes; optional hints can reveal clues. A new puzzle arrives daily.</p><p><a href="index.html">Explore all NFL games</a> · <a href="about.html">About CKBsports</a></p><nav class="ckb-site-links" aria-label="Site information"><a href="index.html">Games</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="cookies.html">Cookies</a><a href="terms.html">Terms</a><a href="credits.html">Data credits</a><button type="button" data-ckb-privacy>Privacy settings</button></nav></section></body></html>
