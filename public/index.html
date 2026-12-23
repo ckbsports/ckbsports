@@ -289,6 +289,7 @@ const games=[
    art:`<div class="art"><div class="top"><div class="h"><span>TOP 10</span><span>6/10</span></div><div class="cols">${[1,1,1,0,1,1,0,1,0,0].map(f=>`<i class="${f?'f':''}"></i>`).join('')}</div></div></div>`}
 ].map(g=>({...g,sport:"nfl"}));
 games.push({id:"nba-top-10",sport:"nba",name:"NBA Top 10",desc:"Complete a ranked list of ten NBA players.",c:"--g7",pos:[],art:games.find(g=>g.id==="top-10").art});
+games.push({id:"nba-one-has-to-go",sport:"nba",name:"NBA One Has To Go",desc:"Eliminate NBA players until only your pick remains.",c:"--g1",pos:[],art:games.find(g=>g.id==="one-has-to-go").art});
 const check='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>';
 const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const inf='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6.5 8.5C3 8.5 3 15.5 6.5 15.5S11 12 12 12s2 3.5 5.5 3.5 3.5-7 0-7S13 12 12 12 10 8.5 6.5 8.5z"/></svg>';
@@ -301,9 +302,10 @@ const ckbProgressGames=[
  {slug:'connections',prefix:'ckb-connections-v1',positions:['ALL'],complete:s=>s.done===true},
  {slug:'name-rush',prefix:'ckb-name-rush-v1',positions:['ALL'],complete:s=>s.done===true},
  {slug:'top-10',prefix:'ckb-top10-v1',positions:['ALL'],complete:s=>s.done===true},
- {slug:'nba-top-10',prefix:'ckb-nba-top10-v1',positions:['ALL'],complete:s=>s.done===true}
+ {slug:'nba-top-10',prefix:'ckb-nba-top10-v1',positions:['ALL'],complete:s=>s.done===true},
+ {slug:'nba-one-has-to-go',prefix:'ckb-nba-ohtg-v1',positions:['ALL'],complete:s=>s.done===true&&Array.isArray(s.out)&&s.out.length===11&&s.active?.length===1}
 ];
-function ckbRotationGames(day){return ckbProgressGames.filter(g=>(g.slug!=='connections'||day>='2026-12-13')&&(g.slug!=='name-rush'||(day>='2026-12-15'&&day<='2027-03-14'))&&(g.slug!=='top-10'||(day>='2026-12-18'&&day<='2027-03-21'))&&(g.slug!=='nba-top-10'||(day>='2026-12-21'&&day<='2027-03-21'))).map(g=>{const p=ckbRotation.position(g.slug,day);return p?{...g,positions:[p]}:g})}
+function ckbRotationGames(day){return ckbProgressGames.filter(g=>(g.slug!=='connections'||day>='2026-12-13')&&(g.slug!=='name-rush'||(day>='2026-12-15'&&day<='2027-03-14'))&&(g.slug!=='top-10'||(day>='2026-12-18'&&day<='2027-03-21'))&&(g.slug!=='nba-top-10'||(day>='2026-12-21'&&day<='2027-03-21'))&&(g.slug!=='nba-one-has-to-go'||day>='2026-12-23')).map(g=>{const p=ckbRotation.position(g.slug,day);return p?{...g,positions:[p]}:g})}
 function ckbReadProgress(storage,day){
  const read=k=>{try{return JSON.parse(storage.getItem(k))}catch{return null}};
  let keys=[];try{for(let i=0;i<storage.length;i++){const k=storage.key(i);if(k)keys.push(k)}}catch{}
@@ -329,7 +331,7 @@ function ckbUpdateStreaks(storage,today,count){
  for(const [id,min] of [['any',1],['all',10]]){const n=d=>Math.max(0,(ledger[d]?.length||0)-(id==='all'&&d>='2026-12-13'?1:0)-(id==='all'&&d>='2026-12-15'&&d<='2027-03-14'?1:0)-(id==='all'&&d>='2026-12-18'&&d<='2027-03-21'?1:0)-(id==='all'&&d>='2026-12-21'&&d<='2027-03-21'?1:0));const qualifies=d=>{if(d<ckbRotation.start)return n(d)>=min;const required=ckbRotationGames(d).flatMap(g=>g.positions.map(p=>g.slug+':'+p));const completed=new Set(ledger[d]||[]);return id==='all'?required.length>0&&required.every(x=>completed.has(x)):required.some(x=>completed.has(x));};let d=qualifies(today)?today:prev(today),current=0,best=0,run=0,last='';while(qualifies(d)){current++;d=prev(d)}for(const date of Object.keys(ledger).sort()){if(qualifies(date)){run=last===prev(date)?run+1:1;best=Math.max(best,run);last=date}else{run=0;last=''}}document.getElementById('ckb-streak-'+id).textContent=current+' day'+(current===1?'':'s');document.getElementById('ckb-best-'+id).textContent='Best: '+best}
 }
 
-const gameLinks={"one-has-to-go": {"daily": "one-has-to-go.html?mode=daily", "unlimited": "one-has-to-go.html?mode=unlimited"}, "stat-sniper": {"daily": "stat-sniper.html?mode=daily", "unlimited": "stat-sniper.html?mode=unlimited"}, "start-bench-cut": {"daily": "start-bench-cut.html?mode=daily", "unlimited": "start-bench-cut.html?mode=unlimited"}, "salary-cap": {"daily": "salary-cap.html?mode=daily", "unlimited": "salary-cap.html?mode=unlimited"}, "connections": {"daily": "connections.html?mode=daily", "unlimited": null}, "name-rush": {"daily": "name-rush.html?mode=daily", "unlimited": null}, "top-10": {"daily": "top-10.html?mode=daily", "unlimited": null}, "nba-top-10": {"daily": "nba-top-10.html?mode=daily", "unlimited": null}};
+const gameLinks={"one-has-to-go": {"daily": "one-has-to-go.html?mode=daily", "unlimited": "one-has-to-go.html?mode=unlimited"}, "stat-sniper": {"daily": "stat-sniper.html?mode=daily", "unlimited": "stat-sniper.html?mode=unlimited"}, "start-bench-cut": {"daily": "start-bench-cut.html?mode=daily", "unlimited": "start-bench-cut.html?mode=unlimited"}, "salary-cap": {"daily": "salary-cap.html?mode=daily", "unlimited": "salary-cap.html?mode=unlimited"}, "connections": {"daily": "connections.html?mode=daily", "unlimited": null}, "name-rush": {"daily": "name-rush.html?mode=daily", "unlimited": null}, "top-10": {"daily": "top-10.html?mode=daily", "unlimited": null}, "nba-top-10": {"daily": "nba-top-10.html?mode=daily", "unlimited": null},"nba-one-has-to-go":{"daily":"nba-one-has-to-go.html?mode=daily","unlimited":"nba-one-has-to-go.html?mode=unlimited"}};
 const isDone=g=>g.pos.length>0&&g.pos.every(p=>p[1]);
 const doneCount=g=>g.pos.filter(p=>p[1]).length;
 let filter='all',current='home';
