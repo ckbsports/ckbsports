@@ -1,5 +1,8 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NFL Top 10 – Daily Football Trivia | CKBsports</title><meta name="description" content="Name the top ten NFL players in a new daily ranking. Play free, uncover historical records and compare your score with the community."><link rel="canonical" href="https://ckbsports.app/top-10.html"><link rel="icon" href="favicon.ico"><script src="analytics.js" defer></script>
+<html lang="en"><head>
+<script src="player-images-nfl.js?v=20261223"></script>
+<script src="player-headshots.js?v=20261223"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NFL Top 10 – Daily Football Trivia | CKBsports</title><meta name="description" content="Name the top ten NFL players in a new daily ranking. Play free, uncover historical records and compare your score with the community."><link rel="canonical" href="https://ckbsports.app/top-10.html"><link rel="icon" href="favicon.ico"><script src="analytics.js" defer></script>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
@@ -126,4 +129,4 @@ input{border-width:1.5px;background:var(--panel);padding:14px 16px;font-size:20p
 <dialog id="settings"><h3>Settings</h3><div class="settingsrow"><span>Appearance</span><button id="themesetting"></button></div><div class="settingsrow"><span>Correct answer sound</span><button id="soundsetting"></button></div><div class="settingsrow"><span>Daily archive</span><select id="archive" aria-label="Daily archive"></select></div><div class="settingsrow"><span>Personal records</span><button id="recordsButton">View</button></div><div class="settingsrow"><span>Privacy &amp; community</span><button id="privacyPrefs">Settings</button></div><p>Daily results and preferences are saved on this device.</p><div class="actions"><button data-close>Close</button></div></dialog>
 <dialog id="finishdialog"><h3>Reveal the answers?</h3><p>Finish this attempt and view the entire ranking. You won't be able to add more answers to this attempt.</p><div class="actions"><button data-close>Keep playing</button><button class="primary" id="confirmfinish">Finish</button></div></dialog>
 <dialog id="records"><h3>Personal records</h3><div id="recordstats"></div><div class="actions"><button data-close>Close</button></div></dialog>
-<script src="top-10.js" defer></script></body></html>
+<script src="top-10.js?v=headshots-v1" defer></script></body></html>

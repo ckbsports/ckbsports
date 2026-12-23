@@ -51,7 +51,7 @@ function updateCountdown(){
 }
 function getPrompt(){return SAMPLES[state.promptIndex]}
 function color(p){return TEAMS[p.team]||'#788899'}
-function picture(p,small=false){return small?'<span class="smallportrait" style="--team:'+color(p)+'"><img alt="" loading="lazy" src="'+esc(p.photo)+'" onerror="this.hidden=true"></span>':'<span class="portrait"><img alt="" src="'+esc(p.photo)+'" onerror="this.parentElement.classList.add(\'failed\')"><span class="fallback">'+esc(p.team)+'</span></span>'}
+function picture(p,small=false){const img=window.ckbHeadshots.html({sport:'NBA',name:p.name,nbaId:p.nbaId,team:p.team,recent:p.recent,primary:p.photo});return small?'<span class="smallportrait" style="--team:'+color(p)+'">'+img+'</span>':'<span class="portrait">'+img+'</span>'}
 function card(id,i,win=false,enter=false){let p=P.get(id);let tag=win?'div':'button';return '<'+tag+' class="player'+(enter?' enter':'')+'" style="--team:'+color(p)+'"'+(win?'':' type="button" data-index="'+i+'" aria-label="Eliminate '+esc(p.name)+'"')+'><span class="team"><span>'+esc(p.team)+'</span><span>'+esc(p.pos)+'</span></span>'+picture(p)+'<span class="name">'+esc(p.name)+'</span>'+(win?'':'<span class="eliminate">ELIMINATE</span>')+'</'+tag+'>'}
 function render(newIndex=-1){persist();const done=state.active.length===1,p=getPrompt();
  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));document.querySelectorAll('[data-group]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.group===group)));
