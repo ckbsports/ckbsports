@@ -96,7 +96,168 @@ html,body,body.light{background:var(--bg);color:var(--text);font-family:Outfit,s
 #expandedSettings{display:grid;grid-template-columns:1fr 1.5fr;gap:8px;flex:none;margin:0;width:100%;max-width:520px;align-self:center}#expandedSettings[hidden]{display:none!important}#expandedSettings label{font-size:12px;color:var(--muted);margin:0;display:grid;gap:3px;font-weight:500}#expandedSettings select{width:100%;padding:6px 9px;min-height:34px;border-radius:9px;background:var(--panel);border:1px solid var(--line);color:var(--text);font-weight:600;font-size:13px}.scoreboard,.picks-panel,.result-panel,body.light .panel,body.light .review{background:var(--panel);border-color:var(--line);box-shadow:none}.scoreboard .big,.scoreboard .balance strong{font-weight:800;letter-spacing:-.04em}.scoreboard small{letter-spacing:0;color:var(--muted)}.scoreboard .balance,body.light .scoreboard .balance{border-color:var(--line)}.expanded-season-label{letter-spacing:0;font-weight:500}.expanded-stat-label{font-weight:700;letter-spacing:0}.pickarea .choice,body.light .choice{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:14px;box-shadow:none}.choice .pc,body.light .choice .pc{background:linear-gradient(150deg,color-mix(in srgb,var(--team) 35%,var(--panel)),var(--panel));color:var(--text);border-radius:0}.choice .pc strong{font-weight:700;letter-spacing:0;text-transform:none}.choice .pc small,body.light .choice .pc small{color:var(--text)}.pickarea .choice b,body.light .pickarea .choice b{background:var(--panel);color:var(--accent);border-color:var(--line);letter-spacing:0;font-weight:700}.picks-heading{font-weight:700;letter-spacing:0}.big{font-family:Outfit,system-ui,sans-serif}.layout.finished .ckb-community-inline{max-height:none!important}.layout.finished{overflow:visible}main:has(.layout.finished){aspect-ratio:auto;min-height:0;height:auto}main:has(.layout.finished) #game{flex:0 0 auto;height:auto;min-height:min-content;overflow:visible}main:has(.layout.finished) .layout.finished{height:auto;min-height:min-content;overflow:visible}@media(max-width:600px){#expandedSettings select{min-height:44px}}</style><script src="data/game-stats.js"></script><script src="expanded-games.js"></script><script src="analytics.js"></script><script src="community.js?v=encoding-20261216"></script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="site-info.css"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2251363825023188" crossorigin="anonymous"></script>
 <style>/* CKB results redesign v1 */
 main:has(.layout.finished) .layout.finished{align-content:start}main:has(.layout.finished) .result-panel{min-height:0}main:has(.layout.finished) .picks-panel{min-height:0}
-</style></head><body><main><header><div class="brand" aria-label="CKBSPORTS"><i class="mark" aria-hidden="true"></i>CKBSPORTS</div><h1>Stat <em>Sniper</em></h1></header><div class="session-bar" id="sessionBar"><button id="dailyQuick">Daily</button><button id="unlimitedQuick">Unlimited</button></div><div class="session-bar position-bar" id="positionBar" role="group" aria-label="Position"><button type="button" data-position="QB" aria-pressed="false">QB</button><button type="button" data-position="RB" aria-pressed="false">RB</button><button type="button" data-position="WR" aria-pressed="false">WR</button></div><div id="expandedSettings" hidden><label>Season<select id="expandedSeason"></select></label><label>Statistic<select id="expandedCategory"></select></label></div><div hidden inert><label>STAT CATEGORY<select id="mode" onchange="positionChanged();closeMenu()"><option value="QB">PASSING YARDS</option><option value="RB">RUSHING YARDS</option><option value="WR">RECEIVING YARDS</option></select></label></div><a class="menu-trigger home-trigger" href="index.html" aria-label="Back to game library" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></a><button class="menu-trigger help-trigger" id="helpButton" aria-label="How to play" title="How to play">?</button><button class="menu-trigger" id="menuTrigger" aria-label="Open settings" aria-expanded="false" aria-controls="settingsMenu"><i></i><i></i><i></i></button><div id="settingsMenu" class="menu-panel" hidden><h2>Settings</h2><label id="dateLabel" hidden>Daily archive<input type="date" id="daySelect"></label><label id="difficultyLabel">Difficulty<select id="difficulty"><option value="easy">EASY</option><option value="normal" selected>NORMAL</option><option value="hard">HARD</option><option value="expert">EXPERT</option></select></label><button id="historyButton" class="cap-setting-row"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5m0 14h16M8 15v-4m4 4V7m4 8v-6"/></svg><span>History &amp; records</span><strong aria-hidden="true">›</strong></button><label>Run length<select id="length" onchange="requestStart();closeMenu()"><option value="5">5 PICKS</option><option value="3">3 PICKS</option><option value="7">7 PICKS</option></select></label><button id="restart" onclick="requestStart()" class="cap-setting-row"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5M4 17v-5h5M5 9a8 8 0 0 1 13-4l2 2M4 17l2 2a8 8 0 0 0 13-4"/></svg><span>New run</span><strong aria-hidden="true"></strong></button><hr><button id="themeToggle" onclick="toggleTheme()" class="cap-setting-row"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg><span>Appearance</span><strong id="ckb-theme-label">Dark</strong></button><div class="cap-setting-row"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6h4l5 4V5L7 9H3Zm12 0a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg><span>Sound effects</span><button type="button" class="cap-switch" aria-label="Sound effects" aria-pressed="true" data-sound-toggle>SOUND: ON</button></div><div class="cap-setting-row ckb-community-notice"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m1-15a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 4v2"/></svg><span>Community results</span><button type="button" class="cap-switch" aria-label="Community results" aria-pressed="true" data-community-toggle>COMMUNITY: ON</button></div>
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;display=swap"><style>
+/* CKB_STAT_SNIPER_V0_UI_V1 — gameplay only, no global results overrides. */
+.sn-theme-shortcut{display:none}
+body:has(.sniper-v0){
+  --sn-bg:#141218;--sn-surface:#1D1A22;--sn-surface2:#27232E;--sn-line:#332E3B;
+  --sn-ink:#F1ECF5;--sn-muted:#A39CAB;--sn-brand:#B79BD3;--sn-gold:#9C8546;
+  --sn-goldink:#EBCB72;--sn-goldsoft:#2C2719;--sn-bad:#E58B74;--sn-radius:18px;
+  background:var(--sn-bg);color:var(--sn-ink);display:block;
+}
+body.light:has(.sniper-v0){
+  --sn-bg:#F3EEE4;--sn-surface:#FFFCF5;--sn-surface2:#ECE6DA;--sn-line:#E0D8C9;
+  --sn-ink:#2A2530;--sn-muted:#6B6472;--sn-brand:#7A5C96;--sn-gold:#F3D88A;
+  --sn-goldink:#7E5F0E;--sn-goldsoft:#F8EBC4;--sn-bad:#B4513C;
+}
+html:has(body:has(.sniper-v0)){background:#141218}
+html:has(body.light:has(.sniper-v0)){background:#F3EEE4}
+body main:has(.sniper-v0),body:not(.recording) main:has(.sniper-v0),body.wide main:has(.sniper-v0){
+  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-content:start;align-items:center;
+  width:100%;max-width:1080px;min-height:0;height:auto;aspect-ratio:auto;overflow:visible;
+  padding:14px 20px 28px;gap:15px;position:relative;margin:0 auto;background:none;
+}
+body main:has(.sniper-v0)>header,body:not(.recording) main:has(.sniper-v0)>header{
+  grid-row:1;grid-column:2;display:flex;flex-direction:column;padding:0;gap:3px;
+}
+main:has(.sniper-v0)>header .brand{font-size:11px;color:var(--sn-brand);letter-spacing:.16em}
+main:has(.sniper-v0)>header .brand .mark{width:5px;height:5px;margin-right:8px;box-shadow:8px 0 #9ad1d4}
+body main:has(.sniper-v0)>header h1,body:not(.recording) main:has(.sniper-v0)>header h1{font-size:29px;font-weight:900;letter-spacing:-.03em;color:var(--sn-ink);line-height:1;margin:0}
+main:has(.sniper-v0)>header h1 em{color:var(--sn-goldink)}
+main:has(.sniper-v0)>#sessionBar,main:has(.sniper-v0)>#positionBar{
+  grid-row:1;display:flex;gap:3px;flex-wrap:nowrap;padding:3px;background:var(--sn-surface2);border-radius:12px;min-height:0;
+  width:max-content;max-width:100%;margin:0
+}
+main:has(.sniper-v0)>#sessionBar{grid-column:1;justify-self:start;margin-left:52px}
+main:has(.sniper-v0)>#positionBar{grid-column:3;justify-self:end;margin-right:144px}
+body.recording main:has(.sniper-v0)>.session-bar{display:none}
+body main:has(.sniper-v0)>.session-bar button,body:not(.recording) main:has(.sniper-v0)>.session-bar button{
+  min-width:0;min-height:35px;padding:6px 12px;background:transparent;border:1px solid transparent;
+  border-radius:9px;color:var(--sn-muted);font-size:13px;font-weight:700;box-shadow:none;
+}
+body main:has(.sniper-v0)>.session-bar button.selected{background:var(--sn-surface);color:var(--sn-ink);border-color:var(--sn-line);box-shadow:0 1px 2px #0001}
+body main:has(.sniper-v0)>.menu-trigger,body:not(.recording) main:has(.sniper-v0)>.menu-trigger{
+  width:40px;height:40px;min-width:40px;min-height:40px;top:15px;right:20px;
+  background:var(--sn-surface);border:1px solid var(--sn-line);border-radius:12px;color:var(--sn-ink)
+}
+body main:has(.sniper-v0)>.home-trigger,body:not(.recording) main:has(.sniper-v0)>.home-trigger{left:20px;right:auto}
+body main:has(.sniper-v0)>.help-trigger,body:not(.recording) main:has(.sniper-v0)>.help-trigger{right:116px}
+body main:has(.sniper-v0)>.sn-theme-shortcut{display:grid;right:68px;padding:0}
+.sn-theme-shortcut svg{width:19px;height:19px}
+body main:has(.sniper-v0)>.menu-panel{top:62px;right:20px}
+main:has(.sniper-v0)>#expandedSettings{grid-row:2;grid-column:1/-1;justify-self:center}
+body main:has(.sniper-v0)>#game,body:not(.recording) main:has(.sniper-v0)>#game{grid-row:3;grid-column:1/-1;min-width:0;min-height:0;overflow:visible;height:auto;flex:initial}
+.sniper-v0{display:flex;flex-direction:column;gap:16px;color:var(--sn-ink);font-family:Outfit,system-ui,sans-serif;line-height:1.5;min-width:0}
+.sniper-v0 *{box-sizing:border-box}
+.sn-mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.sn-scope{background:var(--sn-surface);border:1px solid var(--sn-line);border-radius:var(--sn-radius);padding:18px 22px 20px}
+.sn-scope-top{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.sn-stat-label{display:flex;flex-direction:column;gap:2px;min-width:0}
+.sn-stat-label>span{font-size:12px;font-weight:600;color:var(--sn-muted)}
+.sn-stat-label>strong{font-size:15px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--sn-goldink)}
+.sn-nums{display:flex;gap:28px;min-width:0}
+.sn-num{display:flex;flex-direction:column;align-items:flex-end;min-width:0}
+.sn-num>span{font-size:11px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:var(--sn-muted)}
+.sn-num>strong{font-size:clamp(23px,3.2vw,34px);font-weight:700;line-height:1.1}
+.sn-num.sn-target>strong{color:var(--sn-goldink)}
+.sn-num.sn-left>strong{font-size:22px;padding-top:9px}
+.sn-num>strong.sn-bust-num{color:var(--sn-bad)}
+.sn-gauge{position:relative;height:14px;margin-top:18px;border-radius:7px;background:var(--sn-surface2)}
+.sn-fills{position:absolute;inset:0;display:flex;border-radius:7px;overflow:hidden}
+.sn-fill{height:100%;background:var(--sn-gold);border-right:2px solid var(--sn-surface);flex:none}
+.sn-fill:nth-child(even){background:color-mix(in oklab,var(--sn-gold) 72%,var(--sn-goldink))}
+.sn-bust .sn-fill{background:var(--sn-bad)}
+.sn-mark{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--sn-ink);border-radius:1px}
+.sn-mark:after{content:"";position:absolute;top:-5px;left:50%;width:10px;height:10px;transform:translateX(-50%) rotate(45deg);background:var(--sn-ink);border-radius:2px}
+.sn-scale{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:11px;color:var(--sn-muted)}
+.sn-progress{display:flex;align-items:center;gap:6px;font-family:Outfit,system-ui,sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.sn-dots{display:flex;gap:4px}
+.sn-dots i{width:16px;height:4px;border-radius:2px;background:var(--sn-line)}
+.sn-dots .sn-done{background:var(--sn-goldink)}
+.sn-dots .sn-now{background:var(--sn-ink)}
+.sn-round-head{margin:0 0 10px}
+.sn-round-head h2{font-size:18px;font-weight:800;letter-spacing:-.01em;margin:0}
+.sn-players{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sniper-v0 .sn-card{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 15px 0;background:var(--sn-surface);border:1px solid var(--sn-line);border-radius:var(--sn-radius);color:var(--sn-ink);font:inherit;text-align:center;overflow:hidden;min-width:0;transition:transform .18s,border-color .18s,box-shadow .18s,opacity .3s}
+.sniper-v0 .sn-card:not(:disabled):hover{filter:none;transform:translateY(-3px);border-color:var(--sn-muted);box-shadow:0 10px 24px -14px #0006}
+.sniper-v0 .sn-card:disabled{opacity:1}
+.sniper-v0 .sn-card.sn-faded{opacity:.50}
+.sniper-v0 .sn-card.sn-selected{border-color:var(--sn-goldink);box-shadow:0 0 0 1px var(--sn-goldink)}
+.sn-team{align-self:stretch;display:flex;justify-content:space-between;gap:5px;font-size:11px;font-weight:800;letter-spacing:.09em;color:var(--sn-muted)}
+.sn-team b{display:inline-flex;align-items:center;gap:6px;color:var(--sn-ink);min-width:0;overflow-wrap:anywhere}
+.sn-team b:before{content:"";width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:var(--sn-team)}
+.sniper-v0 .sn-art{display:block;width:100%;height:clamp(92px,12vw,140px);color:var(--sn-team);background:radial-gradient(ellipse at 50% 68%,color-mix(in srgb,var(--sn-team) 19%,transparent),transparent 65%);flex:none}
+.sniper-v0 .sn-art img{object-fit:contain;filter:none}
+.sn-name{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.2;min-height:2.4em;display:grid;place-items:center;overflow-wrap:anywhere}
+.sn-val{color:var(--sn-goldink);font-size:15px;font-weight:700;min-height:28px;line-height:1.2;display:flex;align-items:center;gap:6px}
+.sn-hidden-value{width:26px;height:8px;border-radius:4px;background:var(--sn-surface2)}
+.sn-revealed strong{font-size:24px;animation:sn-pop .35s ease}
+@keyframes sn-pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.sn-cta{align-self:stretch;margin:auto -15px 0;padding:11px;border-top:1px solid var(--sn-line);font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--sn-goldink)}
+.sn-card:not(:disabled):hover .sn-cta{background:var(--sn-goldsoft)}
+.sn-card.sn-selected .sn-cta{background:var(--sn-gold);color:var(--sn-ink)}
+.sn-dock{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:stretch}
+.sn-slots{display:grid;grid-template-columns:repeat(var(--sn-rounds),minmax(0,1fr));gap:8px;padding:10px;background:var(--sn-surface);border:1px solid var(--sn-line);border-radius:var(--sn-radius);min-width:0}
+.sn-slot{display:flex;flex-direction:column;justify-content:center;gap:1px;min-height:48px;padding:6px 9px;border-radius:10px;border:1px dashed var(--sn-line);font-size:12px;color:var(--sn-muted);min-width:0}
+.sn-slot.sn-filled{border-color:transparent;background:var(--sn-surface2);color:var(--sn-ink)}
+.sn-slot-name{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sn-slot strong{font-size:13px;font-weight:700;color:var(--sn-goldink)}
+.sn-empty{align-items:center;font-weight:700}
+.sniper-v0 .sn-lock{min-width:180px;padding:12px 22px;border:0;border-radius:var(--sn-radius);background:var(--sn-ink);color:var(--sn-bg);font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px}
+.sn-lock svg{width:16px;height:16px}
+.sniper-v0 .sn-lock:disabled{opacity:.35;cursor:not-allowed}
+.sniper-v0 button:focus-visible{outline:2px solid var(--sn-brand);outline-offset:2px}
+@media(max-width:925px){
+  body main:has(.sniper-v0),body:not(.recording) main:has(.sniper-v0){gap:12px}
+  main:has(.sniper-v0)>header{grid-column:1/-1!important}
+  main:has(.sniper-v0)>#sessionBar{grid-row:2;grid-column:1/3;justify-self:start;margin:0}
+  main:has(.sniper-v0)>#positionBar{grid-row:2;grid-column:2/4;justify-self:end;margin:0}
+  main:has(.sniper-v0)>#expandedSettings{grid-row:3}
+  body main:has(.sniper-v0)>#game,body:not(.recording) main:has(.sniper-v0)>#game{grid-row:4}
+}
+@media(max-width:760px){
+  body main:has(.sniper-v0),body:not(.recording) main:has(.sniper-v0){padding:14px 12px 24px}
+  body main:has(.sniper-v0)>.menu-trigger,body:not(.recording) main:has(.sniper-v0)>.menu-trigger{top:10px;right:12px}
+  body main:has(.sniper-v0)>.home-trigger,body:not(.recording) main:has(.sniper-v0)>.home-trigger{left:12px;right:auto}
+  body main:has(.sniper-v0)>.help-trigger,body:not(.recording) main:has(.sniper-v0)>.help-trigger{right:100px}
+  body main:has(.sniper-v0)>.sn-theme-shortcut{right:56px}
+  .sn-scope{padding:16px}.sn-nums{width:100%;justify-content:space-between;gap:12px}.sn-num{align-items:flex-start}
+  .sn-num>strong{font-size:28px}.sn-num.sn-left>strong{font-size:20px;padding-top:6px}
+  .sn-players{grid-template-columns:1fr;gap:10px}
+  .sniper-v0 .sn-card{display:grid;grid-template-columns:76px minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;text-align:left;gap:3px 12px;padding:10px 12px}
+  .sn-team{grid-column:2;grid-row:1;justify-content:flex-start;gap:8px}.sn-team>span{display:none}
+  .sniper-v0 .sn-art{grid-column:1;grid-row:1/3;width:76px;height:65px}
+  .sn-name{grid-column:2;grid-row:2;font-size:17px;display:block;min-height:0}
+  .sn-val{grid-column:3;grid-row:1;justify-content:flex-end;font-size:13px}
+  .sn-revealed strong{font-size:20px}
+  .sn-cta{grid-column:3;grid-row:2;margin:0;padding:6px 10px;border:1px solid var(--sn-line);border-radius:10px;font-size:12px;text-align:center}
+  .sn-dock{grid-template-columns:1fr;gap:10px}.sn-slots{gap:5px;padding:8px}
+  .sn-slot{min-height:44px;padding:4px 5px;font-size:11px}.sn-slot strong{font-size:12px}
+  .sniper-v0 .sn-lock{min-height:50px}
+}
+@media(max-width:450px){
+  body main:has(.sniper-v0)>header h1,body:not(.recording) main:has(.sniper-v0)>header h1{font-size:25px}
+  main:has(.sniper-v0)>header{justify-self:center;transform:none}
+  body main:has(.sniper-v0)>.menu-trigger,body:not(.recording) main:has(.sniper-v0)>.menu-trigger{width:34px;height:36px;min-width:34px;min-height:36px}
+  body main:has(.sniper-v0)>.help-trigger,body:not(.recording) main:has(.sniper-v0)>.help-trigger{right:88px}
+  body main:has(.sniper-v0)>.sn-theme-shortcut{right:50px}
+  .sn-num>span{font-size:10px;letter-spacing:.04em}.sn-num>strong{font-size:clamp(19px,6vw,27px)}
+  .sn-dots i{width:9px}.sn-progress{letter-spacing:.03em}.sn-stat-label>strong{font-size:14px}
+  .sniper-v0 .sn-card{grid-template-columns:62px minmax(0,1fr) auto;gap:3px 9px}
+  .sniper-v0 .sn-art{width:62px;height:60px}.sn-name{font-size:15px}
+  .sn-slots:has(.sn-slot:nth-child(7)){grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:365px){
+ main:has(.sniper-v0)>header{transform:none;grid-row:2;justify-self:center}
+ main:has(.sniper-v0)>#sessionBar,main:has(.sniper-v0)>#positionBar{grid-row:3}
+ main:has(.sniper-v0)>#expandedSettings{grid-row:4}
+ body main:has(.sniper-v0)>#game,body:not(.recording) main:has(.sniper-v0)>#game{grid-row:5}
+ body main:has(.sniper-v0),body:not(.recording) main:has(.sniper-v0){padding-top:56px}
+ body main:has(.sniper-v0)>.session-bar button,body:not(.recording) main:has(.sniper-v0)>.session-bar button{padding-inline:7px}
+}
+@media(prefers-reduced-motion:reduce){.sniper-v0 *{animation:none!important;transition:none!important}}
+
+</style></head><body><main><header><div class="brand" aria-label="CKBSPORTS"><i class="mark" aria-hidden="true"></i>CKBSPORTS</div><h1>Stat <em>Sniper</em></h1></header><div class="session-bar" id="sessionBar"><button id="dailyQuick">Daily</button><button id="unlimitedQuick">Unlimited</button></div><div class="session-bar position-bar" id="positionBar" role="group" aria-label="Position"><button type="button" data-position="QB" aria-pressed="false">QB</button><button type="button" data-position="RB" aria-pressed="false">RB</button><button type="button" data-position="WR" aria-pressed="false">WR</button></div><div id="expandedSettings" hidden><label>Season<select id="expandedSeason"></select></label><label>Statistic<select id="expandedCategory"></select></label></div><div hidden inert><label>STAT CATEGORY<select id="mode" onchange="positionChanged();closeMenu()"><option value="QB">PASSING YARDS</option><option value="RB">RUSHING YARDS</option><option value="WR">RECEIVING YARDS</option></select></label></div><a class="menu-trigger home-trigger" href="index.html" aria-label="Back to game library" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></a><button class="menu-trigger help-trigger" id="helpButton" aria-label="How to play" title="How to play">?</button><button type="button" class="menu-trigger sn-theme-shortcut" aria-label="Toggle light or dark mode" title="Toggle appearance" onclick="toggleTheme()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg></button><button class="menu-trigger" id="menuTrigger" aria-label="Open settings" aria-expanded="false" aria-controls="settingsMenu"><i></i><i></i><i></i></button><div id="settingsMenu" class="menu-panel" hidden><h2>Settings</h2><label id="dateLabel" hidden>Daily archive<input type="date" id="daySelect"></label><label id="difficultyLabel">Difficulty<select id="difficulty"><option value="easy">EASY</option><option value="normal" selected>NORMAL</option><option value="hard">HARD</option><option value="expert">EXPERT</option></select></label><button id="historyButton" class="cap-setting-row"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5m0 14h16M8 15v-4m4 4V7m4 8v-6"/></svg><span>History &amp; records</span><strong aria-hidden="true">›</strong></button><label>Run length<select id="length" onchange="requestStart();closeMenu()"><option value="5">5 PICKS</option><option value="3">3 PICKS</option><option value="7">7 PICKS</option></select></label><button id="restart" onclick="requestStart()" class="cap-setting-row"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5M4 17v-5h5M5 9a8 8 0 0 1 13-4l2 2M4 17l2 2a8 8 0 0 0 13-4"/></svg><span>New run</span><strong aria-hidden="true"></strong></button><hr><button id="themeToggle" onclick="toggleTheme()" class="cap-setting-row"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg><span>Appearance</span><strong id="ckb-theme-label">Dark</strong></button><div class="cap-setting-row"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6h4l5 4V5L7 9H3Zm12 0a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg><span>Sound effects</span><button type="button" class="cap-switch" aria-label="Sound effects" aria-pressed="true" data-sound-toggle>SOUND: ON</button></div><div class="cap-setting-row ckb-community-notice"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m1-15a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 4v2"/></svg><span>Community results</span><button type="button" class="cap-switch" aria-label="Community results" aria-pressed="true" data-community-toggle>COMMUNITY: ON</button></div>
 <p class="cap-setting-note">Share daily results automatically.</p><button type="button" id="privacyPrefs" class="cap-setting-row privacy-row"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/></svg><span>Privacy preferences</span><span aria-hidden="true">›</span></button><button onclick="full()" class="cap-setting-row"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg><span>Full screen</span><strong aria-hidden="true"></strong></button></div><div id="game" aria-live="polite"></div><span id="photoStatus" hidden></span></main><dialog id="publicDialog" aria-labelledby="dialogTitle"><div class="dialog-head"><h2 id="dialogTitle"></h2><button id="closeDialog" aria-label="Close">×</button></div><div id="dialogBody"></div></dialog><script>function ckbDailyDate(now=new Date()){return new Date(now.getTime()-5*3600000).toISOString().slice(0,10)}
 function ckbNextDaily(now=new Date()){return Date.parse(ckbDailyDate(now)+'T05:00:00Z')+86400000}
 
@@ -135,7 +296,54 @@ let SAVE='ckb-sniper-p2-unlimited';function persist(){window.ckbAnalytics?.obser
 // Exhaustive search across the fixed offers, including legal early lock-ins.
 function optimal(offers,goal){let best={total:0,picks:[]};function visit(i,sum,path){if(sum>goal)return;if(path.length&&(sum>best.total||(sum===best.total&&path.length<best.picks.length)))best={total:sum,picks:[...path]};if(i>=offers.length||sum===goal)return;for(const p of offers[i])visit(i+1,sum+p.yards,[...path,p])}visit(0,0,[]);return best}
 function reviewPlayerCell(p,matched=false,extra=''){if(!p)return extra?'<span class="review-lock">'+esc(extra)+'</span>':'—';const team=p.team.split(' / ').at(-1),code=(team==='WSH'||team==='WAS'?'wsh':team.toLowerCase());return `<div class="review-cell"><div class="review-player ${matched?'match':''}"><div class="review-logo asset-logo"><span>${esc(team)}</span>${imagesEnabled?`<img src="https://a.espncdn.com/i/teamlogos/nfl/500/${code}.png" alt="${esc(team)} logo" onerror="this.remove()">`:""}</div><div class="review-meta"><b>${esc(p.name)}</b><span>+${fmt(p.yards)} ${statUnit()}</span>${extra?`<div class=\"review-lock\">${extra}</div>`:''}</div>${matched?'<span class="match-badge" aria-label="Exact match" title="Exact match"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8 6.5 11 12.5 5"/></svg></span>':''}</div></div>`}function review(){const best=optimal(rounds,target),seen=optimal(rounds.slice(0,chosen.length),target);if(total===best.total&&total<=target)best.picks=[...chosen];let n=Math.max(chosen.length,best.picks.length);let rows=Array.from({length:n},(_,i)=>{let a=chosen[i],b=best.picks[i],same=!!(a&&b&&a.name===b.name);return `<tr><td>${i+1}${i>=chosen.length?'<span>Unseen</span>':''}</td><td>${reviewPlayerCell(a,false)}</td><td>${reviewPlayerCell(b,same,!b&&i===best.picks.length?'LOCK IN':'')}</td></tr>`}).join('');return `<section class="review reveal"><h2>THE OPTIMAL ROUTE</h2>${total===best.total&&total<=target?'<p class="good">You found an optimal route!</p>':''}<div class="reviewstats"><div><small>BEST TOTAL</small><strong class="good">${fmt(best.total)}</strong></div><div><small>BEST MISS</small><strong>${fmt(target-best.total)}</strong></div><div><small>BEST ACCURACY</small><strong class="accent">${(best.total/target*100).toFixed(2)}%</strong></div></div><table><thead><tr><th>Pick</th><th>Your choice</th><th>Optimal choice</th></tr></thead><tbody>${rows}</tbody></table><div class="analysis-notes"><div class="analysis-note">${best.picks.length?`Optimal route <b>locks in after pick ${best.picks.length}</b>.`:'Optimal route has <b>no legal non-bust finish</b>.'} <strong>One player per round; no skipping rounds.</strong></div>${chosen.length<limit?`<div class="analysis-note">Best using only rounds you saw: <b>${fmt(seen.total)}</b> ${statUnit()}, which is <b>${fmt(target-seen.total)}</b> short of the target.</div>`:''}</div>${gameType==='daily'?`<div class="daily-countdown" data-challenge-day="${day}"><span class="countdown-label">NEXT DAILY IN</span><time aria-label="Time until the next midnight EST daily challenge">--:--:--</time><a href="stat-sniper.html?mode=daily" hidden>PLAY TODAY’S DAILY</a></div>`: ''}<button class="primary share-result" onclick="shareResult()">SHARE RESULT</button><button class="primary" onclick="againPublic()">${gameType==='daily'?'PLAY UNLIMITED':'PLAY AGAIN'}</button></section>`}function pickedRow(p){const team=p.team.split(' / ').at(-1),code=team==='WSH'||team==='WAS'?'wsh':team.toLowerCase();return `<div class="picked-row" style="--pick-color:${colors[team]||'#53647a'}"><div class="picked-logo"><span>${esc(team)}</span>${imagesEnabled?`<img src="https://a.espncdn.com/i/teamlogos/nfl/500/${code}.png" alt="${esc(team)} logo" onerror="this.remove()">`:""}</div><span class="picked-name">${esc(p.name)}</span><b class="picked-yards">+${fmt(p.yards)}</b></div>`}
-function render(){syncSession();persist();let remaining=target-total,score=done&&remaining>=0?Math.round(total/target*10000)/100:0;let left=`<div class="panel center scoreboard"><div><small class="expanded-season-label">${expandedMeta().season} NFL regular season</small><strong class="expanded-stat-label">${statTitle()}</strong><small>TARGET</small><div class="big accent targetnum">${fmt(target)}</div></div><div><small>YOUR TOTAL</small><div class="big ${remaining<0?'danger':''}">${fmt(total)}</div></div><div class="balance"><strong class="${remaining<0?'danger':'accent'}">${fmt(Math.abs(remaining))}</strong><small>${remaining<0?'OVER TARGET':statUnit()+' REMAINING'}</small></div><div class="meter"><i style="width:${Math.min(100,total/target*100)}%;background:${remaining<0?'#ff596a':''}"></i></div></div>`;if(done)left+=`<div class="panel center reveal result-panel"><small>FINAL RESULT</small><h2 class="${remaining<0?'danger':'good'}">${remaining<0?'BUST!':remaining===0?'BULLSEYE!':'LOCKED IN'}</h2><div class="big">${score.toFixed(2)}%</div><p>Optimal performance: ${remaining<0?'0.00':(total/optimal(rounds,target).total*100).toFixed(2)}%</p><p>Best accuracy: ${record('sniper-p2-'+gameType+'-'+mode+'-'+limit+'-'+difficulty+(ckbExpanded.decode(dataVersion)?'-'+expandedMeta().category:''),score).toFixed(2)}%</p></div>`;left+=`<div class="panel picks-panel"><h2 class="picks-heading">YOUR PICKS <small>${chosen.length}/${limit}</small></h2><div class="pick-history">${chosen.map(p=>pickedRow(p)).join('')||'<div class="picked-empty">No picks yet</div>'}</div></div>`;let right=done?review():`<div class="row"><small>PICK ${Math.min(limit,chosen.length+(locked?0:1))} / ${limit}</small></div><div class="grid three" style="margin-top:10px">${options.map((p,i)=>`<button class="choice" aria-label="Pick ${esc(p.name)}" ${locked?'disabled':''} onclick="choose(${i})">${player(p,locked&&chosen.at(-1)===p?fmt(p.yards)+' '+statUnit():'? '+statUnit())}<b>${locked&&chosen.at(-1)===p?'SELECTED':'PICK'}</b></button>`).join('')}</div><button class="primary" ${chosen.length&&!locked?'':'disabled'} onclick="bank()">LOCK IN TOTAL</button>`;$('game').innerHTML=`<div class="layout ${done?'finished':''}"><div>${left}</div><div class="pickarea">${right}</div></div>`;attachPhotos();if(done&&gameType==='daily')window.ckbCommunity?.mount($('game').querySelector('.result-panel'),{game:'stat-sniper',day,position:mode,challenge:ckbExpanded.decode(dataVersion)?[dataVersion,target,rounds.map(r=>r.map(p=>[p.name,p.yards]))]:[target,rounds.map(r=>r.map(p=>[p.name,p.yards]))],score})}
+/* CKB_STAT_SNIPER_V0_UI_V1: presentation only. Original gameplay and results remain authoritative. */
+function renderSniperV0(){
+  const remaining=target-total, bust=remaining<0, n=chosen.length;
+  const max=Math.max(1, Math.ceil(target*1.20),total);
+  const current=Math.min(limit,n+(locked?0:1));
+  const noun=({QB:'quarterback',RB:'running back',WR:'wide receiver'})[mode]||'player';
+  const cards=options.map((p,i)=>{
+    const selected=locked&&chosen.at(-1)===p, team=p.team.split(' / ').at(-1);
+    return `<button type="button" class="sn-card ${selected?'sn-selected':locked?'sn-faded':''}" aria-label="Pick ${esc(p.name)}" ${locked?'disabled':''} onclick="choose(${i})" style="--sn-team:${colors[team]||'#807785'}">
+      <span class="sn-team"><b>${esc(p.team)}</b><span>${esc(p.pos||mode)}</span></span>
+      <span class="art sn-art" data-photo="${esc(normalize(p.name))}"><svg viewBox="0 0 100 80" aria-hidden="true"><circle cx="50" cy="23" r="19" fill="currentColor"/><path d="M35 43 Q5 48 3 80 H97 Q95 48 65 43" fill="currentColor"/></svg></span>
+      <span class="sn-name">${esc(p.name)}</span>
+      <span class="sn-val ${selected?'sn-revealed':''}">${selected?`<strong class="sn-mono">${fmt(p.yards)}</strong>`:'<i class="sn-hidden-value" aria-label="Hidden statistic"></i>'} ${esc(statUnit())}</span>
+      <span class="sn-cta">${selected?'PICKED':'PICK'}</span>
+    </button>`
+  }).join('');
+  const slots=Array.from({length:limit},(_,i)=>{
+    const p=chosen[i];
+    return p?`<div class="sn-slot sn-filled" title="${esc(p.name)}"><span class="sn-slot-name">${esc(p.name)}</span><strong class="sn-mono">+${fmt(p.yards)}</strong></div>`:`<div class="sn-slot sn-empty sn-mono" aria-label="Empty pick ${i+1}">${i+1}</div>`
+  }).join('');
+  $('game').innerHTML=`<div class="sniper-v0">
+    <section class="sn-scope" aria-label="Target">
+      <div class="sn-scope-top">
+        <div class="sn-stat-label"><span>${esc(expandedMeta().season)} NFL regular season</span><strong>${esc(statTitle())}</strong></div>
+        <div class="sn-nums">
+          <div class="sn-num"><span>Your total</span><strong class="sn-mono ${bust?'sn-bust-num':''}">${fmt(total)}</strong></div>
+          <div class="sn-num sn-target"><span>Target</span><strong class="sn-mono">${fmt(target)}</strong></div>
+          <div class="sn-num sn-left"><span>${bust?'Over target':'Remaining'}</span><strong class="sn-mono ${bust?'sn-bust-num':''}">${fmt(Math.abs(remaining))}</strong></div>
+        </div>
+      </div>
+      <div class="sn-gauge ${bust?'sn-bust':''}" role="meter" aria-label="Total versus target" aria-valuemin="0" aria-valuemax="${max}" aria-valuenow="${total}" aria-valuetext="${fmt(total)} of ${fmt(target)} ${esc(statUnit())} target">
+        <div class="sn-fills">${chosen.map(p=>`<div class="sn-fill" style="width:${p.yards/max*100}%"></div>`).join('')}</div><div class="sn-mark" style="left:${target/max*100}%"></div>
+      </div>
+      <div class="sn-scale sn-mono"><span>0</span><span class="sn-progress">Pick ${current} / ${limit}<span class="sn-dots" aria-hidden="true">${Array.from({length:limit},(_,i)=>`<i class="${i<n?'sn-done':i===n?'sn-now':''}"></i>`).join('')}</span></span><span>${fmt(max)}</span></div>
+    </section>
+    <section aria-label="Current player selection">
+      <div class="sn-round-head"><h2>Round ${current} · Choose a ${noun}</h2></div>
+      <div class="sn-players">${cards}</div>
+    </section>
+    <section class="sn-dock" aria-label="Your picks">
+      <div class="sn-slots" style="--sn-rounds:${limit}">${slots}</div>
+      <button class="sn-lock" type="button" ${n&&!locked?'':'disabled'} onclick="bank()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Lock in total</button>
+    </section>
+  </div>`;
+  attachPhotos();
+}
+
+function render(){syncSession();persist();if(!done){renderSniperV0();return}let remaining=target-total,score=done&&remaining>=0?Math.round(total/target*10000)/100:0;let left=`<div class="panel center scoreboard"><div><small class="expanded-season-label">${expandedMeta().season} NFL regular season</small><strong class="expanded-stat-label">${statTitle()}</strong><small>TARGET</small><div class="big accent targetnum">${fmt(target)}</div></div><div><small>YOUR TOTAL</small><div class="big ${remaining<0?'danger':''}">${fmt(total)}</div></div><div class="balance"><strong class="${remaining<0?'danger':'accent'}">${fmt(Math.abs(remaining))}</strong><small>${remaining<0?'OVER TARGET':statUnit()+' REMAINING'}</small></div><div class="meter"><i style="width:${Math.min(100,total/target*100)}%;background:${remaining<0?'#ff596a':''}"></i></div></div>`;if(done)left+=`<div class="panel center reveal result-panel"><small>FINAL RESULT</small><h2 class="${remaining<0?'danger':'good'}">${remaining<0?'BUST!':remaining===0?'BULLSEYE!':'LOCKED IN'}</h2><div class="big">${score.toFixed(2)}%</div><p>Optimal performance: ${remaining<0?'0.00':(total/optimal(rounds,target).total*100).toFixed(2)}%</p><p>Best accuracy: ${record('sniper-p2-'+gameType+'-'+mode+'-'+limit+'-'+difficulty+(ckbExpanded.decode(dataVersion)?'-'+expandedMeta().category:''),score).toFixed(2)}%</p></div>`;left+=`<div class="panel picks-panel"><h2 class="picks-heading">YOUR PICKS <small>${chosen.length}/${limit}</small></h2><div class="pick-history">${chosen.map(p=>pickedRow(p)).join('')||'<div class="picked-empty">No picks yet</div>'}</div></div>`;let right=done?review():`<div class="row"><small>PICK ${Math.min(limit,chosen.length+(locked?0:1))} / ${limit}</small></div><div class="grid three" style="margin-top:10px">${options.map((p,i)=>`<button class="choice" aria-label="Pick ${esc(p.name)}" ${locked?'disabled':''} onclick="choose(${i})">${player(p,locked&&chosen.at(-1)===p?fmt(p.yards)+' '+statUnit():'? '+statUnit())}<b>${locked&&chosen.at(-1)===p?'SELECTED':'PICK'}</b></button>`).join('')}</div><button class="primary" ${chosen.length&&!locked?'':'disabled'} onclick="bank()">LOCK IN TOTAL</button>`;$('game').innerHTML=`<div class="layout ${done?'finished':''}"><div>${left}</div><div class="pickarea">${right}</div></div>`;attachPhotos();if(done&&gameType==='daily')window.ckbCommunity?.mount($('game').querySelector('.result-panel'),{game:'stat-sniper',day,position:mode,challenge:ckbExpanded.decode(dataVersion)?[dataVersion,target,rounds.map(r=>r.map(p=>[p.name,p.yards]))]:[target,rounds.map(r=>r.map(p=>[p.name,p.yards]))],score})}
 function choose(i){if(done||locked||!options[i])return;locked=true;const p=options[i];chosen.push(p);total+=p.yards;beep(total>target);const finish=total>=target||chosen.length>=limit,v=version;render();setTimeout(()=>{if(v!==version)return;locked=false;if(finish)done=true;else options=rounds[chosen.length];render()},finish?1050:650)}function bank(){if(chosen.length&&!locked&&!done&&confirm('Lock in your current total and end this run?')){done=true;render()}}
 document.addEventListener('keydown',e=>{if($('publicDialog').open||['INPUT','TEXTAREA','SELECT','BUTTON'].includes(e.target.tagName)||e.target.isContentEditable||e.ctrlKey||e.metaKey||e.altKey||e.repeat||!$('settingsMenu').hidden)return;if(['1','2','3'].includes(e.key))choose(+e.key-1)});function fitStage(){}
 function closeMenu(){document.getElementById('settingsMenu').hidden=true;document.getElementById('menuTrigger').setAttribute('aria-expanded','false')}
