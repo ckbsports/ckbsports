@@ -205,7 +205,7 @@ footer nav button{color:inherit;font:inherit;text-decoration:underline}
 @media(max-width:760px){.home-settings{top:54px;right:20px}.today{gap:12px 14px;padding:12px}.stat .v{font-size:17px}.stats{gap:10px}.stat .k{font-size:10px}.timer .v{font-size:17px}.prog-head b{white-space:nowrap}}
 @media(max-width:380px){.wrap{padding-inline:12px}.title{font-size:14px}.btn{font-size:12px}.btns .btn.ghost{padding-inline:8px}.stats{gap:8px}.stat .v{font-size:16px}.timer .v{font-size:15px}}
 </style>
-</head>
+<script src="daily-position-rotation.js?v=20261223-v2"></script></head>
 <body>
 <header>
   <div class="wrap bar">
@@ -303,10 +303,11 @@ const ckbProgressGames=[
  {slug:'top-10',prefix:'ckb-top10-v1',positions:['ALL'],complete:s=>s.done===true},
  {slug:'nba-top-10',prefix:'ckb-nba-top10-v1',positions:['ALL'],complete:s=>s.done===true}
 ];
+function ckbRotationGames(day){return ckbProgressGames.filter(g=>(g.slug!=='connections'||day>='2026-12-13')&&(g.slug!=='name-rush'||(day>='2026-12-15'&&day<='2027-03-14'))&&(g.slug!=='top-10'||(day>='2026-12-18'&&day<='2027-03-21'))&&(g.slug!=='nba-top-10'||(day>='2026-12-21'&&day<='2027-03-21'))).map(g=>{const p=ckbRotation.position(g.slug,day);return p?{...g,positions:[p]}:g})}
 function ckbReadProgress(storage,day){
  const read=k=>{try{return JSON.parse(storage.getItem(k))}catch{return null}};
  let keys=[];try{for(let i=0;i<storage.length;i++){const k=storage.key(i);if(k)keys.push(k)}}catch{}
- return ckbProgressGames.filter(g=>(g.slug!=='connections'||day>='2026-12-13')&&(g.slug!=='name-rush'||(day>='2026-12-15'&&day<='2027-03-14'))&&(g.slug!=='top-10'||(day>='2026-12-18'&&day<='2027-03-21'))&&(g.slug!=='nba-top-10'||(day>='2026-12-21'&&day<='2027-03-21'))).map(g=>({...g,done:g.positions.map(p=>{
+ return ckbRotationGames(day).map(g=>({...g,done:g.positions.map(p=>{
  let matches=g.slug==='start-bench-cut'?[`${g.prefix}-daily-${p}-${day}`]:g.slug==='salary-cap'?[`${g.prefix}-daily-${day}-mixed`]:keys.filter(k=>k.startsWith(g.prefix+'-')&&k.endsWith(`-daily-${day}-${p}`));
  let states=matches.map(read).filter(s=>s&&typeof s==='object');
  if(states.length)return states.some(g.complete);
@@ -325,7 +326,7 @@ function ckbUpdateStreaks(storage,today,count){
  ledger[today]=ckbReadProgress(storage,today).flatMap(g=>g.positions.filter((_,i)=>g.done[i]).map(p=>g.slug+':'+p));
  try{storage.setItem('ckb-daily-streak-ledger-v2',JSON.stringify(ledger))}catch{}
  const prev=d=>new Date(Date.parse(d+'T00:00:00Z')-86400000).toISOString().slice(0,10);
- for(const [id,min] of [['any',1],['all',10]]){const n=d=>Math.max(0,(ledger[d]?.length||0)-(id==='all'&&d>='2026-12-13'?1:0)-(id==='all'&&d>='2026-12-15'&&d<='2027-03-14'?1:0)-(id==='all'&&d>='2026-12-18'&&d<='2027-03-21'?1:0)-(id==='all'&&d>='2026-12-21'&&d<='2027-03-21'?1:0));let d=n(today)>=min?today:prev(today),current=0,best=0,run=0,last='';while(n(d)>=min){current++;d=prev(d)}for(const date of Object.keys(ledger).sort()){if(n(date)>=min){run=last===prev(date)?run+1:1;best=Math.max(best,run);last=date}else{run=0;last=''}}document.getElementById('ckb-streak-'+id).textContent=current+' day'+(current===1?'':'s');document.getElementById('ckb-best-'+id).textContent='Best: '+best}
+ for(const [id,min] of [['any',1],['all',10]]){const n=d=>Math.max(0,(ledger[d]?.length||0)-(id==='all'&&d>='2026-12-13'?1:0)-(id==='all'&&d>='2026-12-15'&&d<='2027-03-14'?1:0)-(id==='all'&&d>='2026-12-18'&&d<='2027-03-21'?1:0)-(id==='all'&&d>='2026-12-21'&&d<='2027-03-21'?1:0));const qualifies=d=>{if(d<ckbRotation.start)return n(d)>=min;const required=ckbRotationGames(d).flatMap(g=>g.positions.map(p=>g.slug+':'+p));const completed=new Set(ledger[d]||[]);return id==='all'?required.length>0&&required.every(x=>completed.has(x)):required.some(x=>completed.has(x));};let d=qualifies(today)?today:prev(today),current=0,best=0,run=0,last='';while(qualifies(d)){current++;d=prev(d)}for(const date of Object.keys(ledger).sort()){if(qualifies(date)){run=last===prev(date)?run+1:1;best=Math.max(best,run);last=date}else{run=0;last=''}}document.getElementById('ckb-streak-'+id).textContent=current+' day'+(current===1?'':'s');document.getElementById('ckb-best-'+id).textContent='Best: '+best}
 }
 
 const gameLinks={"one-has-to-go": {"daily": "one-has-to-go.html?mode=daily", "unlimited": "one-has-to-go.html?mode=unlimited"}, "stat-sniper": {"daily": "stat-sniper.html?mode=daily", "unlimited": "stat-sniper.html?mode=unlimited"}, "start-bench-cut": {"daily": "start-bench-cut.html?mode=daily", "unlimited": "start-bench-cut.html?mode=unlimited"}, "salary-cap": {"daily": "salary-cap.html?mode=daily", "unlimited": "salary-cap.html?mode=unlimited"}, "connections": {"daily": "connections.html?mode=daily", "unlimited": null}, "name-rush": {"daily": "name-rush.html?mode=daily", "unlimited": null}, "top-10": {"daily": "top-10.html?mode=daily", "unlimited": null}, "nba-top-10": {"daily": "nba-top-10.html?mode=daily", "unlimited": null}};
@@ -335,7 +336,7 @@ let filter='all',current='home';
 
 function tile(g,i){
   const d=isDone(g), n=doneCount(g), t=g.pos.length, links=gameLinks[g.id];
-  const chips=t>1?`<div class="chips">${g.pos.map(([p,ok])=>`<span class="chip ${ok?'done':''}" aria-label="${p} ${ok?'completed':'not completed'}">${p}${ok?' ✓':''}</span>`).join('')}</div>`:'';
+  const chips=(t>1||!!ckbRotation.position(g.id,ckbDailyDate()))?`<div class="chips">${g.pos.map(([p,ok])=>`<span class="chip ${ok?'done':''}" aria-label="${p} ${ok?'completed':'not completed'}">${p}${ok?' ✓':''}</span>`).join('')}</div>`:'';
   const play=`<a href="${links.daily}" aria-label="${g.name} daily" class="btn ${d?'done':'play'}">${d?check+' Completed':(t?(n?'Continue':'Play daily'):'View challenges')+' '+arrow}</a>`;
   const unlimited=links.unlimited?`<a href="${links.unlimited}" class="btn ghost" aria-label="${g.name} unlimited">${inf}<span>Unlimited</span></a>`:'';
   return `<article class="tile" data-game="${g.id}" style="--c:var(${g.c});animation-delay:${i*45}ms">
