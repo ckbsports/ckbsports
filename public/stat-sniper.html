@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head>
+<!doctype html><html lang="en"><head><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cantata+One&family=Poppins:wght@400;500;600;700&family=Source+Code+Pro:wght@500;600;700&display=swap" rel="stylesheet">
 <script src="player-images-nfl.js?v=20261223"></script>
 <script src="player-headshots.js?v=20261223"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NFL Stat Sniper – Football Statistics Game | CKBsports</title><meta name="description" content="Test your NFL statistics knowledge with daily and unlimited Stat Sniper challenges. Compare football players and see how well you know their numbers."><link rel="canonical" href="https://ckbsports.app/stat-sniper"><meta property="og:type" content="website"><meta property="og:site_name" content="CKBsports"><meta property="og:title" content="NFL Stat Sniper – Football Statistics Game | CKBsports"><meta property="og:description" content="Test your NFL statistics knowledge with daily and unlimited Stat Sniper challenges. Compare football players and see how well you know their numbers."><meta property="og:url" content="https://ckbsports.app/stat-sniper"><meta name="twitter:card" content="summary"><link rel="icon" href="/favicon.ico" sizes="any"><style>/* CKB zoom correction v2: fixed maximum widths; original game aspect ratios retained. */
@@ -100,166 +100,169 @@ html,body,body.light{background:var(--bg);color:var(--text);font-family:Outfit,s
 <style>/* CKB results redesign v1 */
 main:has(.layout.finished) .layout.finished{align-content:start}main:has(.layout.finished) .result-panel{min-height:0}main:has(.layout.finished) .picks-panel{min-height:0}
 </style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;display=swap"><style>
-/* CKB_STAT_SNIPER_V0_UI_V1 — gameplay only, no global results overrides. */
-.sn-theme-shortcut{display:none}
-body:has(.sniper-v0){
-  --sn-bg:#141218;--sn-surface:#1D1A22;--sn-surface2:#27232E;--sn-line:#332E3B;
-  --sn-ink:#F1ECF5;--sn-muted:#A39CAB;--sn-brand:#B79BD3;--sn-gold:#9C8546;
-  --sn-goldink:#EBCB72;--sn-goldsoft:#2C2719;--sn-bad:#E58B74;--sn-radius:18px;
-  background:var(--sn-bg);color:var(--sn-ink);display:block;
-}
-body.light:has(.sniper-v0){
-  --sn-bg:#F3EEE4;--sn-surface:#FFFCF5;--sn-surface2:#ECE6DA;--sn-line:#E0D8C9;
-  --sn-ink:#2A2530;--sn-muted:#6B6472;--sn-brand:#7A5C96;--sn-gold:#F3D88A;
-  --sn-goldink:#7E5F0E;--sn-goldsoft:#F8EBC4;--sn-bad:#B4513C;
-}
-html:has(body:has(.sniper-v0)){background:#141218}
-html:has(body.light:has(.sniper-v0)){background:#F3EEE4}
-body main:has(.sniper-v0),body:not(.recording) main:has(.sniper-v0),body.wide main:has(.sniper-v0){
-  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-content:start;align-items:center;
-  width:100%;max-width:1080px;min-height:0;height:auto;aspect-ratio:auto;overflow:visible;
-  padding:14px 20px 28px;gap:15px;position:relative;margin:0 auto;background:none;
-}
-body main:has(.sniper-v0)>header,body:not(.recording) main:has(.sniper-v0)>header{
-  grid-row:1;grid-column:2;display:flex;flex-direction:column;padding:0;gap:3px;
-}
-main:has(.sniper-v0)>header .brand{font-size:11px;color:var(--sn-brand);letter-spacing:.16em}
-main:has(.sniper-v0)>header .brand .mark{width:5px;height:5px;margin-right:8px;box-shadow:8px 0 #9ad1d4}
-body main:has(.sniper-v0)>header h1,body:not(.recording) main:has(.sniper-v0)>header h1{font-size:29px;font-weight:900;letter-spacing:-.03em;color:var(--sn-ink);line-height:1;margin:0}
-main:has(.sniper-v0)>header h1 em{color:var(--sn-goldink)}
-main:has(.sniper-v0)>#sessionBar,main:has(.sniper-v0)>#positionBar{
-  grid-row:1;display:flex;gap:3px;flex-wrap:nowrap;padding:3px;background:var(--sn-surface2);border-radius:12px;min-height:0;
-  width:max-content;max-width:100%;margin:0
-}
-main:has(.sniper-v0)>#sessionBar{grid-column:1;justify-self:start;margin-left:52px}
-main:has(.sniper-v0)>#positionBar{grid-column:3;justify-self:end;margin-right:144px}
-body.recording main:has(.sniper-v0)>.session-bar{display:none}
-body main:has(.sniper-v0)>.session-bar button,body:not(.recording) main:has(.sniper-v0)>.session-bar button{
-  min-width:0;min-height:35px;padding:6px 12px;background:transparent;border:1px solid transparent;
-  border-radius:9px;color:var(--sn-muted);font-size:13px;font-weight:700;box-shadow:none;
-}
-body main:has(.sniper-v0)>.session-bar button.selected{background:var(--sn-surface);color:var(--sn-ink);border-color:var(--sn-line);box-shadow:0 1px 2px #0001}
-body main:has(.sniper-v0)>.menu-trigger,body:not(.recording) main:has(.sniper-v0)>.menu-trigger{
-  width:40px;height:40px;min-width:40px;min-height:40px;top:15px;right:20px;
-  background:var(--sn-surface);border:1px solid var(--sn-line);border-radius:12px;color:var(--sn-ink)
-}
-body main:has(.sniper-v0)>.home-trigger,body:not(.recording) main:has(.sniper-v0)>.home-trigger{left:20px;right:auto}
-body main:has(.sniper-v0)>.help-trigger,body:not(.recording) main:has(.sniper-v0)>.help-trigger{right:116px}
-body main:has(.sniper-v0)>.menu-trigger.sn-theme-shortcut,body:not(.recording) main:has(.sniper-v0)>.menu-trigger.sn-theme-shortcut{display:grid;right:68px;padding:0}
-.sn-theme-shortcut svg{width:19px;height:19px}
-body main:has(.sniper-v0)>.menu-panel{top:62px;right:20px}
-main:has(.sniper-v0)>#expandedSettings{grid-row:2;grid-column:1/-1;justify-self:center}
-body main:has(.sniper-v0)>#game,body:not(.recording) main:has(.sniper-v0)>#game{grid-row:3;grid-column:1/-1;min-width:0;min-height:0;overflow:visible;height:auto;flex:initial}
-.sniper-v0{display:flex;flex-direction:column;gap:16px;color:var(--sn-ink);font-family:Outfit,system-ui,sans-serif;line-height:1.5;min-width:0}
-.sniper-v0 *{box-sizing:border-box}
-.sn-mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.sn-scope{background:var(--sn-surface);border:1px solid var(--sn-line);border-radius:var(--sn-radius);padding:18px 22px 20px}
-.sn-scope-top{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap}
-.sn-stat-label{display:flex;flex-direction:column;gap:2px;min-width:0}
-.sn-stat-label>span{font-size:12px;font-weight:600;color:var(--sn-muted)}
-.sn-stat-label>strong{font-size:15px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--sn-goldink)}
-.sn-nums{display:flex;gap:28px;min-width:0}
-.sn-num{display:flex;flex-direction:column;align-items:flex-end;min-width:0}
-.sn-num>span{font-size:11px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:var(--sn-muted)}
-.sn-num>strong{font-size:clamp(23px,3.2vw,34px);font-weight:700;line-height:1.1}
-.sn-num.sn-target>strong{color:var(--sn-goldink)}
-.sn-num.sn-left>strong{font-size:22px;padding-top:9px}
-.sn-num>strong.sn-bust-num{color:var(--sn-bad)}
-.sn-gauge{position:relative;height:14px;margin-top:18px;border-radius:7px;background:var(--sn-surface2)}
-.sn-fills{position:absolute;inset:0;display:flex;border-radius:7px;overflow:hidden}
-.sn-fill{height:100%;background:var(--sn-gold);border-right:2px solid var(--sn-surface);flex:none}
-.sn-fill:nth-child(even){background:color-mix(in oklab,var(--sn-gold) 72%,var(--sn-goldink))}
-.sn-bust .sn-fill{background:var(--sn-bad)}
-.sn-mark{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--sn-ink);border-radius:1px}
-.sn-mark:after{content:"";position:absolute;top:-5px;left:50%;width:10px;height:10px;transform:translateX(-50%) rotate(45deg);background:var(--sn-ink);border-radius:2px}
-.sn-scale{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:11px;color:var(--sn-muted)}
-.sn-progress{display:flex;align-items:center;gap:6px;font-family:Outfit,system-ui,sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.sn-dots{display:flex;gap:4px}
-.sn-dots i{width:16px;height:4px;border-radius:2px;background:var(--sn-line)}
-.sn-dots .sn-done{background:var(--sn-goldink)}
-.sn-dots .sn-now{background:var(--sn-ink)}
-.sn-round-head{margin:0 0 10px}
-.sn-round-head h2{font-size:18px;font-weight:800;letter-spacing:-.01em;margin:0}
-.sn-players{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.sniper-v0 .sn-card{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 15px 0;background:var(--sn-surface);border:1px solid var(--sn-line);border-radius:var(--sn-radius);color:var(--sn-ink);font:inherit;text-align:center;overflow:hidden;min-width:0;transition:transform .18s,border-color .18s,box-shadow .18s,opacity .3s}
-.sniper-v0 .sn-card:not(:disabled):hover{filter:none;transform:translateY(-3px);border-color:var(--sn-muted);box-shadow:0 10px 24px -14px #0006}
-.sniper-v0 .sn-card:disabled{opacity:1}
-.sniper-v0 .sn-card.sn-faded{opacity:.50}
-.sniper-v0 .sn-card.sn-selected{border-color:var(--sn-goldink);box-shadow:0 0 0 1px var(--sn-goldink)}
-.sn-team{align-self:stretch;display:flex;justify-content:space-between;gap:5px;font-size:11px;font-weight:800;letter-spacing:.09em;color:var(--sn-muted)}
-.sn-team b{display:inline-flex;align-items:center;gap:6px;color:var(--sn-ink);min-width:0;overflow-wrap:anywhere}
-.sn-team b:before{content:"";width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:var(--sn-team)}
-.sniper-v0 .sn-art{display:block;width:100%;height:clamp(92px,12vw,140px);color:var(--sn-team);background:radial-gradient(ellipse at 50% 68%,color-mix(in srgb,var(--sn-team) 19%,transparent),transparent 65%);flex:none}
-.sniper-v0 .sn-art img{object-fit:contain;filter:none}
-.sn-name{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.2;min-height:2.4em;display:grid;place-items:center;overflow-wrap:anywhere}
-.sn-val{color:var(--sn-goldink);font-size:15px;font-weight:700;min-height:28px;line-height:1.2;display:flex;align-items:center;gap:6px}
-.sn-hidden-value{width:26px;height:8px;border-radius:4px;background:var(--sn-surface2)}
-.sn-revealed strong{font-size:24px;animation:sn-pop .35s ease}
-@keyframes sn-pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
-.sn-cta{align-self:stretch;margin:auto -15px 0;padding:11px;border-top:1px solid var(--sn-line);font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--sn-goldink)}
-.sn-card:not(:disabled):hover .sn-cta{background:var(--sn-goldsoft)}
-.sn-card.sn-selected .sn-cta{background:var(--sn-gold);color:var(--sn-ink)}
-.sn-dock{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:stretch}
-.sn-slots{display:grid;grid-template-columns:repeat(var(--sn-rounds),minmax(0,1fr));gap:8px;padding:10px;background:var(--sn-surface);border:1px solid var(--sn-line);border-radius:var(--sn-radius);min-width:0}
-.sn-slot{display:flex;flex-direction:column;justify-content:center;gap:1px;min-height:48px;padding:6px 9px;border-radius:10px;border:1px dashed var(--sn-line);font-size:12px;color:var(--sn-muted);min-width:0}
-.sn-slot.sn-filled{border-color:transparent;background:var(--sn-surface2);color:var(--sn-ink)}
-.sn-slot-name{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sn-slot strong{font-size:13px;font-weight:700;color:var(--sn-goldink)}
-.sn-empty{align-items:center;font-weight:700}
-.sniper-v0 .sn-lock{min-width:180px;padding:12px 22px;border:0;border-radius:var(--sn-radius);background:var(--sn-ink);color:var(--sn-bg);font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px}
-.sn-lock svg{width:16px;height:16px}
-.sniper-v0 .sn-lock:disabled{opacity:.35;cursor:not-allowed}
-.sniper-v0 button:focus-visible{outline:2px solid var(--sn-brand);outline-offset:2px}
-@media(max-width:925px){
-  body main:has(.sniper-v0),body:not(.recording) main:has(.sniper-v0){gap:12px}
-  main:has(.sniper-v0)>header{grid-column:1/-1!important}
-  main:has(.sniper-v0)>#sessionBar{grid-row:2;grid-column:1/3;justify-self:start;margin:0}
-  main:has(.sniper-v0)>#positionBar{grid-row:2;grid-column:2/4;justify-self:end;margin:0}
-  main:has(.sniper-v0)>#expandedSettings{grid-row:3}
-  body main:has(.sniper-v0)>#game,body:not(.recording) main:has(.sniper-v0)>#game{grid-row:4}
-}
-@media(max-width:760px){
-  body main:has(.sniper-v0),body:not(.recording) main:has(.sniper-v0){padding:14px 12px 24px}
-  body main:has(.sniper-v0)>.menu-trigger,body:not(.recording) main:has(.sniper-v0)>.menu-trigger{top:10px;right:12px}
-  body main:has(.sniper-v0)>.home-trigger,body:not(.recording) main:has(.sniper-v0)>.home-trigger{left:12px;right:auto}
-  body main:has(.sniper-v0)>.help-trigger,body:not(.recording) main:has(.sniper-v0)>.help-trigger{right:100px}
-  body main:has(.sniper-v0)>.menu-trigger.sn-theme-shortcut,body:not(.recording) main:has(.sniper-v0)>.menu-trigger.sn-theme-shortcut{right:56px}
-  .sn-scope{padding:16px}.sn-nums{width:100%;justify-content:space-between;gap:12px}.sn-num{align-items:flex-start}
-  .sn-num>strong{font-size:28px}.sn-num.sn-left>strong{font-size:20px;padding-top:6px}
-  .sn-players{grid-template-columns:1fr;gap:10px}
-  .sniper-v0 .sn-card{display:grid;grid-template-columns:76px minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;text-align:left;gap:3px 12px;padding:10px 12px}
-  .sn-team{grid-column:2;grid-row:1;justify-content:flex-start;gap:8px}.sn-team>span{display:none}
-  .sniper-v0 .sn-art{grid-column:1;grid-row:1/3;width:76px;height:65px}
-  .sn-name{grid-column:2;grid-row:2;font-size:17px;display:block;min-height:0}
-  .sn-val{grid-column:3;grid-row:1;justify-content:flex-end;font-size:13px}
-  .sn-revealed strong{font-size:20px}
-  .sn-cta{grid-column:3;grid-row:2;margin:0;padding:6px 10px;border:1px solid var(--sn-line);border-radius:10px;font-size:12px;text-align:center}
-  .sn-dock{grid-template-columns:1fr;gap:10px}.sn-slots{gap:5px;padding:8px}
-  .sn-slot{min-height:44px;padding:4px 5px;font-size:11px}.sn-slot strong{font-size:12px}
-  .sniper-v0 .sn-lock{min-height:50px}
-}
-@media(max-width:450px){
-  body main:has(.sniper-v0)>header h1,body:not(.recording) main:has(.sniper-v0)>header h1{font-size:25px}
-  main:has(.sniper-v0)>header{justify-self:center;transform:none}
-  body main:has(.sniper-v0)>.menu-trigger,body:not(.recording) main:has(.sniper-v0)>.menu-trigger{width:34px;height:36px;min-width:34px;min-height:36px}
-  body main:has(.sniper-v0)>.help-trigger,body:not(.recording) main:has(.sniper-v0)>.help-trigger{right:88px}
-  body main:has(.sniper-v0)>.menu-trigger.sn-theme-shortcut,body:not(.recording) main:has(.sniper-v0)>.menu-trigger.sn-theme-shortcut{right:50px}
-  .sn-num>span{font-size:10px;letter-spacing:.04em}.sn-num>strong{font-size:clamp(19px,6vw,27px)}
-  .sn-dots i{width:9px}.sn-progress{letter-spacing:.03em}.sn-stat-label>strong{font-size:14px}
-  .sniper-v0 .sn-card{grid-template-columns:62px minmax(0,1fr) auto;gap:3px 9px}
-  .sniper-v0 .sn-art{width:62px;height:60px}.sn-name{font-size:15px}
-  .sn-slots:has(.sn-slot:nth-child(7)){grid-template-columns:repeat(4,minmax(0,1fr))}
-}
-@media(max-width:365px){
- main:has(.sniper-v0)>header{transform:none;grid-row:2;justify-self:center}
- main:has(.sniper-v0)>#sessionBar,main:has(.sniper-v0)>#positionBar{grid-row:3}
- main:has(.sniper-v0)>#expandedSettings{grid-row:4}
- body main:has(.sniper-v0)>#game,body:not(.recording) main:has(.sniper-v0)>#game{grid-row:5}
- body main:has(.sniper-v0),body:not(.recording) main:has(.sniper-v0){padding-top:56px}
- body main:has(.sniper-v0)>.session-bar button,body:not(.recording) main:has(.sniper-v0)>.session-bar button{padding-inline:7px}
-}
+/* CKB STAT SNIPER DAILY GAMING UI V3 */
+/* CKB Daily Gaming Stat Sniper arena. */
+:root{--bg:#070e19;--panel:#0c1420;--line:#303c4f;--text:#dfe5f6;--muted:#a4abba;--accent:#ff9a70;--gold:#ff9a70;--game-pastel:#ff9a70;--button:#17202f;--control:#17202f;--menu-control:#17202f;--primary:#a8a4ff;--primary-ink:#1e009f;--sn-bad:#ff8095;--brand-color:#ff9a70;--ui:Poppins,system-ui,sans-serif;--display:"Cantata One",Georgia,serif;--shadow:0 2px 8px #0003;--sn-max:1120px}
+body.light{--bg:#f4f6ff;--panel:#fff;--line:#dbe1ed;--text:#282f3b;--muted:#606c80;--accent:#a23800;--gold:#a23800;--game-pastel:#4b3fe2;--button:#ebf1ff;--control:#ebf1ff;--menu-control:#ebf1ff;--primary:#4b3fe2;--primary-ink:#fff;--sn-bad:#b41340;--brand-color:#a23800;--shadow:0 2px 8px #172e4410}
+html{min-height:100%;background:#070e19}html:has(body.light){background:#f4f6ff;color-scheme:light}html,body,body.light{font-family:var(--ui);color:var(--text);background:var(--bg)}
+body{display:block;min-height:100dvh;height:auto;overflow:auto;line-height:1.45}button,select,input,textarea,dialog{font-family:var(--ui)}[hidden]{display:none!important}
+body main,body:not(.recording) main,body.wide main,body.portrait main,body main:has(.layout.finished){position:relative;left:auto;top:auto;transform:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:start;align-items:center;width:min(100%,1120px);max-width:1120px;min-height:0;height:auto;aspect-ratio:auto;overflow:visible;padding:0 24px 20px;gap:15px;margin:0 auto;background:none;border:0;border-radius:0;container-type:inline-size}
+body main>header,body:not(.recording) main>header{grid-column:1/-1;grid-row:1;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:15px 0 16px;min-height:75px;gap:4px;border-bottom:1px solid var(--line)}
+body main>header h1,body:not(.recording) main>header h1,.wide header h1{font:400 29px/1.2 var(--display);letter-spacing:-.04em;color:var(--text);margin:0}
+header h1 em{font-style:normal;color:var(--accent)}header .brand,body.light header .brand{font:600 10px/1.25 var(--ui);letter-spacing:.18em;color:var(--accent)}header .brand .mark{display:none}
+body main>.menu-trigger,body:not(.recording) main>.menu-trigger{position:absolute;top:20px;right:24px;min-width:37px;min-height:37px;width:37px;height:37px;display:grid;place-content:center;padding:0;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;text-decoration:none;font-size:20px}
+body main>.home-trigger,body:not(.recording) main>.home-trigger{left:24px;right:auto}body main>.help-trigger,body:not(.recording) main>.help-trigger{right:112px}body main>.sn-theme-shortcut,body:not(.recording) main>.sn-theme-shortcut{right:68px;display:grid}body main>.menu-trigger svg{width:19px;height:19px}.menu-trigger i{margin:2px auto;width:15px}
+body main>.session-bar{display:flex;grid-row:2;max-width:100%;width:max-content;justify-self:start;gap:4px;margin:0;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--button);min-height:0}
+body main>#positionBar{justify-self:end}.session-bar.ckb-rotation-active{border:0;background:transparent;padding:0}
+body main>.session-bar button,body:not(.recording) main>.session-bar button{font:600 12px/1.4 var(--ui);min-height:29px;min-width:44px;padding:6px 12px;background:transparent;color:var(--muted);border:0;box-shadow:none;border-radius:999px;letter-spacing:0;text-transform:none}
+body main>.session-bar button.selected,body:not(.recording) main>.session-bar button.selected{background:var(--primary);color:var(--primary-ink);box-shadow:none;border:0}
+body main>.session-bar .ckb-daily-position{font:600 12px "Source Code Pro",monospace!important;color:var(--accent);background:var(--button);border-radius:999px!important;padding:8px 12px!important}
+body main>#expandedSettings{grid-row:3;grid-column:1/-1;justify-self:center;display:flex;flex-wrap:wrap;gap:10px;max-width:100%;background:transparent;border:0}
+#expandedSettings label{font:600 11px var(--ui);color:var(--muted)}#expandedSettings select{min-height:35px;background:var(--panel);color:var(--text);border:1px solid var(--line);font:500 12px var(--ui)}
+body main>#game,body:not(.recording) main>#game,main:has(.layout.finished) #game{grid-column:1/-1;grid-row:4;height:auto;min-height:0;overflow:visible;width:100%;display:block;flex:initial}
+body main>.menu-panel{top:64px;right:24px}
+.menu-panel .cap-setting-row,.menu-panel h2{font-family:var(--ui)!important}
+.sniper-v0{display:flex;flex-direction:column;gap:19px;color:var(--text);font-family:var(--ui);min-width:0}
+.sn-mono{font-family:"Source Code Pro",ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.sn-scope{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(126deg,#b4480b 0%,#983500 45%,#5a1c00 100%);border:1px solid #8e3300;border-radius:18px;padding:23px 24px 22px;color:#fff}
+body:not(.light) .sn-scope{background:linear-gradient(120deg,#74300f,#3a2017 78%);border-color:#8f4d2d}
+.sn-scope:after{position:absolute;z-index:-1;content:"";width:285px;height:285px;border-radius:50%;border:1px solid #ffffff20;box-shadow:0 0 0 35px #ffffff0c,0 0 0 70px #ffffff09;bottom:-175px;right:-55px}
+.sn-scope-top{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.sn-objective{display:flex;align-items:center;gap:14px;min-width:0;flex:1}
+.sn-season{display:grid;gap:4px;justify-items:center;min-width:83px;padding:12px 13px;border:1px solid #ffffff35;border-radius:12px;background:#3e120066;color:#fff}
+.sn-season small{font:600 10px var(--ui);letter-spacing:.1em;text-transform:uppercase;color:#ffcaa9}.sn-season b{font:700 28px/1.15 "Source Code Pro",monospace}
+.sn-stat-label{display:grid;min-width:0;gap:6px}.sn-stat-label>span{font:600 10px/1.4 var(--ui);color:#ffdbc5;letter-spacing:.095em;text-transform:uppercase}
+.sn-stat-label>strong{font:400 clamp(22px,3vw,32px)/1.2 var(--display);letter-spacing:-.035em;color:#fff;overflow-wrap:anywhere}
+.sn-nums{display:grid;grid-template-columns:repeat(3,minmax(0,auto));align-items:center;gap:19px;border:1px solid #ffffff28;padding:13px 16px;border-radius:12px;background:#42160066;flex-shrink:0}
+.sn-num{display:grid;gap:4px;text-align:right}.sn-num>span{font:600 10px/1.3 var(--ui);letter-spacing:.07em;text-transform:uppercase;color:#ffdeca;white-space:nowrap}.sn-num>strong{font:700 clamp(24px,3vw,34px)/1.1 "Source Code Pro",monospace;color:#fff;letter-spacing:-.05em}
+.sn-num.sn-target>span,.sn-num.sn-target>strong{color:#ffb486}.sn-num.sn-left>strong{font-size:clamp(21px,2.6vw,29px);color:#ffecdf}.sn-num>strong.sn-bust-num{color:#ffacba}
+.sn-gauge{position:relative;display:block;height:10px;width:100%;margin:23px 0 0;border-radius:999px;background:#2e110099;overflow:visible}
+.sn-fills{display:flex;height:100%;width:100%;border-radius:999px;overflow:hidden}.sn-fill{height:100%;background:#ffac76;border-right:1px solid #6e2b12;transition:width .25s ease}.sn-bust .sn-fill{background:#ff8398}
+.sn-mark{position:absolute;top:-5px;bottom:-5px;width:3px;border-radius:3px;background:#fff;box-shadow:0 0 5px #0004}
+.sn-scale{display:flex;justify-content:space-between;align-items:center;gap:8px;font:500 11px/1.5 "Source Code Pro",monospace;color:#ffdeca;margin-top:9px}
+.sn-progress{display:flex;align-items:center;gap:9px}.sn-dots{display:flex;gap:4px}.sn-dots i{width:13px;height:4px;border-radius:10px;background:#ffffff40}.sn-dots i.sn-done{background:#ffae7f}.sn-dots i.sn-now{background:#fff;width:21px}
+.sn-round-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px}.sn-round-head h2{font:600 17px/1.4 var(--ui);letter-spacing:-.02em;margin:0;color:var(--text)}.sn-round-head>span{font:400 12px/1.4 var(--ui);color:var(--muted);text-align:right}
+.sn-players{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sniper-v0 .sn-card{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:18px;padding:16px 16px 15px;min-width:0;min-height:0;box-shadow:var(--shadow);cursor:pointer;transition:border-color .15s,background .15s;overflow:hidden}
+.sniper-v0 .sn-card:not(:disabled):hover{border-color:var(--accent);background:color-mix(in srgb,var(--panel) 95%,var(--accent))}.sniper-v0 .sn-card.sn-selected{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);opacity:1}.sniper-v0 .sn-card.sn-faded{opacity:.5}
+.sn-team{display:flex;justify-content:space-between;align-items:center;gap:4px;width:100%;font:500 11px/1.3 "Source Code Pro",monospace;color:var(--muted)}.sn-team b{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--text)}.sn-team b:before{content:"";width:8px;height:8px;flex:none;border-radius:50%;background:var(--sn-team)}
+.sniper-v0 .sn-art{display:grid;position:relative;place-items:center;overflow:hidden;width:126px;height:126px;max-height:none;aspect-ratio:1;min-height:0;margin:3px auto 0;border-radius:50%;border:1px solid color-mix(in srgb,var(--sn-team) 35%,var(--line));background:radial-gradient(ellipse at 50% 70%,color-mix(in srgb,var(--sn-team) 20%,var(--button)),var(--button))}
+.sniper-v0 .sn-art img{position:absolute;width:119%;height:100%;object-fit:contain;object-position:center bottom;filter:none}.sniper-v0 .sn-art svg{width:70%;height:70%;opacity:.35}.sn-art.has-photo svg{visibility:hidden}
+.sn-name{font:600 clamp(15px,1.8vw,20px)/1.3 var(--ui);color:var(--text);min-height:0;letter-spacing:-.025em;overflow-wrap:anywhere}
+.sn-val{display:flex;align-items:center;justify-content:center;gap:5px;min-height:25px;padding:4px 13px;border-radius:999px;background:var(--button);font:600 12px/1.4 "Source Code Pro",monospace;color:var(--muted)}.sn-val.sn-revealed{color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--button))}.sn-revealed strong{font-size:17px}
+.sn-cta{width:100%;border:1px solid var(--line);border-radius:999px;padding:9px 8px;background:var(--button);font:600 13px/1.3 var(--ui);margin:auto 0 0;color:var(--text)}.sn-selected .sn-cta{background:var(--accent);color:var(--panel);border-color:var(--accent)}
+.sn-dock{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:stretch;border:1px solid var(--line);background:var(--panel);box-shadow:var(--shadow);border-radius:16px;padding:12px}
+.sn-slots{display:grid;grid-template-columns:repeat(var(--sn-rounds),minmax(0,1fr));gap:5px;min-width:0}.sn-slot{display:flex;flex-direction:column;justify-content:center;gap:3px;min-height:49px;min-width:0;padding:5px 6px;border:1px dashed var(--line);border-radius:9px;background:var(--button);font-size:10px;color:var(--muted);text-align:center}.sn-slot-name{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text)}.sn-filled{border:1px solid var(--line);background:color-mix(in srgb,var(--accent) 7%,var(--panel))}.sn-slot strong{color:var(--accent);font-weight:700;font-size:13px}
+.sniper-v0 .sn-lock{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;min-width:155px;border:0;border-radius:12px;background:var(--primary);color:var(--primary-ink);font:600 13px/1.3 var(--ui);cursor:pointer}.sn-lock svg{width:16px;height:16px}.sn-lock:disabled{opacity:.4;cursor:default}
+.sniper-v0 button:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+body main .layout.finished .panel,.review{background:var(--panel);border-color:var(--line)}.layout.finished .big,.reviewstats strong{font-family:"Source Code Pro",monospace}.layout.finished .accent,.review .accent{color:var(--accent)}.review{min-width:0}
+.layout.finished .ckb-community-inline{margin:12px 0 0;border-top:1px solid var(--line);padding-top:12px;text-align:left}.ckb-community-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px}.ckb-community-head h2{font:600 14px var(--ui);margin:0}.ckb-community-head small,.ckb-community-count{color:var(--muted);font-size:10px;letter-spacing:0}.ckb-community-score{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.ckb-community-metric{padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--button);display:grid;gap:5px}.ckb-community-metric small{font:600 10px var(--ui);color:var(--muted);letter-spacing:0}.ckb-community-metric strong{font:700 20px "Source Code Pro",monospace;color:var(--accent)}.ckb-community-delta,.demo-note{font-size:11px;color:var(--muted);margin:4px 0}
+body main .layout.finished.ckb-results-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:auto;gap:15px;align-items:start}.ckb-left-stack{display:grid;gap:9px}.layout.finished.ckb-results-layout .pickarea{grid-column:2;grid-row:1}.ckb-review-details{font-size:12px}.daily-countdown time[hidden]{display:none}
+dialog{width:min(92vw,520px);max-height:85vh;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 18px 70px #0005}dialog::backdrop{background:#0b1529a8;backdrop-filter:blur(2px)}.dialog-head h2{font:400 23px/1.25 var(--display);color:var(--text);margin:0}.dialog-head button{background:var(--button)}
+.tutorial-art{display:grid;gap:10px;text-align:center;background:linear-gradient(130deg,#a23800,#5a1c00);border-radius:13px;margin:16px 0;padding:24px 18px;color:#fff;min-height:155px;align-content:center}.tutor-numbers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tutor-numbers div{display:grid;gap:3px;padding:6px;border-radius:8px;background:#ffffff22}.tutor-numbers small{font:600 11px var(--ui);color:#ffdbc5;letter-spacing:0}.tutor-numbers b,.tutor-big{font:700 35px/1.15 "Source Code Pro",monospace}.tutor-meter{height:9px;position:relative;border-radius:8px;background:#ffffff30}.tutor-meter i{display:block;width:64%;height:100%;background:#ffb68d;border-radius:8px}.tutor-meter b{position:absolute;left:100%;top:-4px;bottom:-4px;width:3px;background:white;border-radius:8px}.tutor-slots{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.tutor-slots b{padding:11px 3px;border:1px solid #ffffff55;border-radius:7px;font:600 13px "Source Code Pro",monospace}.tutor-lock{background:#ffffff22;padding:10px;border-radius:8px;font-size:12px;font-weight:600}.tutorial-title{text-align:center;font:600 20px var(--ui);margin:15px 0 4px}.tutorial-copy{text-align:center;font:400 13px/1.65 var(--ui);color:var(--muted);margin:0 0 16px}.tutorial-dots{display:flex;gap:5px}.tutorial-dots i{height:4px;border-radius:6px;background:var(--line);flex:1}.tutorial-dots i.active{background:var(--accent)}.tutorial-footer{display:flex;align-items:center;gap:6px;margin-top:14px}.tutorial-footer span{font-size:11px;color:var(--muted);margin-right:auto}.tutorial-footer button{background:var(--button);color:var(--text);padding:9px 12px;min-height:36px;border-radius:9px;border:1px solid var(--line);font:600 12px var(--ui);width:auto}.tutorial-footer button.primary{background:var(--primary);color:var(--primary-ink);border:0}
+.ckb-site-guide{width:min(100%,1120px);padding:16px 24px 30px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:16px 24px;border-top:1px solid var(--line);color:var(--muted)}.ckb-site-guide h3{font:600 14px var(--ui);color:var(--text);margin:0 0 7px}.ckb-site-guide p{font:400 12px/1.6 var(--ui);margin:0}.ckb-site-guide small{grid-column:1/-1;text-align:center;letter-spacing:0;color:var(--muted);font:400 10px var(--ui)}
+@media(max-width:820px){body main,body:not(.recording) main,body.wide main,body.portrait main,body main:has(.layout.finished){width:min(100%,650px);padding:0 14px 16px;gap:10px}body main>header,body:not(.recording) main>header{min-height:62px;padding:12px 0}body main>header h1,body:not(.recording) main>header h1,.wide header h1{font-size:25px}body main>.menu-trigger,body:not(.recording) main>.menu-trigger{top:15px;right:14px;width:30px;height:30px;min-width:30px;min-height:30px;font-size:17px}body main>.home-trigger,body:not(.recording) main>.home-trigger{left:14px;right:auto}body main>.help-trigger,body:not(.recording) main>.help-trigger{right:86px}body main>.sn-theme-shortcut,body:not(.recording) main>.sn-theme-shortcut{right:50px}body main>.menu-trigger svg{width:17px;height:17px}.sniper-v0{gap:13px}.sn-scope{padding:15px 16px}.sn-scope-top{flex-wrap:wrap;gap:13px}.sn-objective{gap:10px;min-width:100%}.sn-season{min-width:67px;padding:7px 10px}.sn-season small{font-size:9px}.sn-season b{font-size:23px}.sn-stat-label>strong{font-size:24px}.sn-stat-label>span{font-size:9px}.sn-nums{width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:10px}.sn-num{text-align:left}.sn-num>strong{font-size:26px}.sn-num.sn-left>strong{font-size:23px}.sn-num>span{font-size:9px}.sn-gauge{margin-top:16px;height:8px}.sn-scale{font-size:10px}.sn-round-head h2{font-size:15px}.sn-round-head>span{font-size:10px}.sn-players{grid-template-columns:1fr;gap:8px}.sniper-v0 .sn-card{display:grid;grid-template-columns:70px minmax(0,1fr) auto;grid-template-rows:auto auto;gap:4px 10px;padding:9px 11px;align-items:center;text-align:left;border-radius:12px}.sn-team{grid-column:2;grid-row:1;justify-content:flex-start;gap:5px;font-size:10px}.sn-team>span{font-size:9px}.sniper-v0 .sn-art{grid-column:1;grid-row:1/3;width:70px;height:70px;min-height:0;margin:0}.sn-name{grid-column:2;grid-row:2;font-size:15px;min-height:0}.sn-val{grid-column:3;grid-row:1;font-size:10px;padding:3px 8px;justify-self:end}.sn-revealed strong{font-size:13px}.sn-cta{grid-column:3;grid-row:2;padding:6px 12px;text-align:center;font-size:11px}.sn-dock{grid-template-columns:1fr;gap:8px;padding:8px;border-radius:12px}.sn-slots{gap:4px}.sn-slot{min-height:39px;padding:4px 3px;font-size:9px}.sn-slot strong{font-size:11px}.sniper-v0 .sn-lock{min-height:42px;padding:10px}.sn-slots:has(.sn-slot:nth-child(7)){grid-template-columns:repeat(4,minmax(0,1fr))}body main .layout.finished.ckb-results-layout{display:flex;flex-direction:column}.ckb-site-guide{max-width:650px;padding:12px 14px 25px;grid-template-columns:1fr;gap:12px}body main>.menu-panel{right:14px;top:56px}}
+@media(max-width:390px){body main>header h1,body:not(.recording) main>header h1{font-size:21px}.sn-stat-label>strong{font-size:20px}.sn-num>strong{font-size:24px}.sn-num.sn-left>strong{font-size:20px}.sn-round-head>span{display:none}.sniper-v0 .sn-card{grid-template-columns:59px minmax(0,1fr) auto;gap:4px 8px}.sniper-v0 .sn-art{width:59px;height:59px}.sn-name{font-size:13px}.sn-team>span{font-size:8px}.sn-cta{padding:6px 9px}.sn-val{padding:3px 6px}.sn-dots i{width:9px}.sn-dots i.sn-now{width:15px}.tutorial-footer button{padding:8px 9px}}
 @media(prefers-reduced-motion:reduce){.sniper-v0 *{animation:none!important;transition:none!important}}
 
+/* Revised Stitch palette: pastel peach in light mode, slate in dark mode. */
+body.light .sn-scope{background:linear-gradient(135deg,#fff4ee,#ffe4d6);border-color:#ffcbb3;color:#282f3b}
+body:not(.light) .sn-scope{background:linear-gradient(135deg,#17202f,#111a27);border-color:#414855;color:#dfe5f6}
+.sn-scope:after{display:none}
+body.light .sn-season{background:#ffd6c2;border-color:#ffb08e;color:#5a1c00}
+body.light .sn-season small,body.light .sn-stat-label>span{color:#a23800}
+body.light .sn-stat-label>strong{color:#282f3b}
+body.light .sn-nums{background:#ffffffde;border-color:#ffcbb3}
+body.light .sn-num>span{color:#555c69}
+body.light .sn-num>strong,body.light .sn-num.sn-left>strong{color:#282f3b}
+body.light .sn-num.sn-target>span,body.light .sn-num.sn-target>strong{color:#a23800}
+body.light .sn-num>strong.sn-bust-num{color:#b41340}
+body.light .sn-gauge{background:#ffd6c2}
+body.light .sn-fill{background:#ea580c;border-right-color:#fff4ee}
+body.light .sn-bust .sn-fill{background:#b41340}
+body.light .sn-mark{background:#5a1c00;box-shadow:none}
+body.light .sn-scale{color:#5a1c00}
+body.light .sn-dots i{background:#a2380040}
+body.light .sn-dots i.sn-now,body.light .sn-dots i.sn-done{background:#ea580c}
+body:not(.light) .sn-season,body:not(.light) .sn-nums{background:#0c1420;border-color:#414855}
+body:not(.light) .sn-season small,body:not(.light) .sn-stat-label>span,body:not(.light) .sn-num.sn-target>span,body:not(.light) .sn-num.sn-target>strong{color:#ff7e48}
+body:not(.light) .sn-stat-label>strong,body:not(.light) .sn-num>strong,body:not(.light) .sn-num.sn-left>strong{color:#dfe5f6}
+body:not(.light) .sn-num>span,body:not(.light) .sn-scale{color:#a4abba}
+body:not(.light) .sn-num>strong.sn-bust-num{color:#ff6e84}
+body:not(.light) .sn-gauge{background:#000}
+body:not(.light) .sn-fill{background:#ff7e48;border-right-color:#111a27}
+body:not(.light) .sn-bust .sn-fill{background:#ff6e84}
+body:not(.light) .sn-mark{background:#7ff3be}
+body:not(.light) .sn-dots i{background:#6f7684}
+body:not(.light) .sn-dots i.sn-now,body:not(.light) .sn-dots i.sn-done{background:#ff7e48}
+/* The legacy .art img rule pins everything to left:0. Oversized photographs
+   must instead share the mask's horizontal center, including when mobile. */
+.sniper-v0 .sn-art{flex:none}
+.sniper-v0 .sn-art>img[data-ckb-managed],.sniper-v0 .sn-art>img{position:absolute;left:50%;right:auto;top:auto;bottom:0;transform:translateX(-50%);width:119%;max-width:none;height:100%;object-fit:contain;object-position:50% 100%;margin:0}
+.sniper-v0 .sn-art>img[data-ckb-stage="jersey"]{width:88%;height:88%;bottom:6%;object-position:center}
+.sniper-v0 .sn-art>svg{position:absolute;left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);width:70%;height:70%}
+/* Onboarding inherits the same revised color system. */
+body.light .tutorial-art{background:linear-gradient(135deg,#fff4ee,#ffe4d6);color:#5a1c00;border:1px solid #ffcbb3}
+body.light .tutor-numbers div,body.light .tutor-lock{background:#ffd6c2}
+body.light .tutor-numbers small{color:#a23800}
+body.light .tutor-meter{background:#ffd6c2}
+body.light .tutor-meter i{background:#ea580c}
+body.light .tutor-meter b{background:#5a1c00}
+body.light .tutor-slots b{border-color:#ffb08e}
+body:not(.light) .tutorial-art{background:linear-gradient(135deg,#17202f,#111a27);border:1px solid #414855;color:#dfe5f6}
+
+/* Stitch 3G: the final summary shares the arena's peach banner. */
+.sn-results{--sn-positive:#7ff3be;--sn-match-bg:#006c4a33;--sn-match-border:#7ff3be66;--sn-alt-bg:#17202f;--sn-alt-border:#414855;--sn-action:#ff7e48;--sn-action-ink:#471400}
+body.light .sn-results{--sn-positive:#006948;--sn-match-bg:#e3f9ed;--sn-match-border:#b0d8c6;--sn-alt-bg:#fff4ee;--sn-alt-border:#ffcbb3;--sn-action:#a23800;--sn-action-ink:#ffefeb}
+.sn-result-label{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0}
+.sn-result-label>span{font:600 10px/1.4 var(--ui);letter-spacing:.095em;text-transform:uppercase;color:var(--accent)}
+.sn-status-pill{display:inline-block;border-radius:999px;background:var(--sn-action);color:var(--sn-action-ink);font:600 10px/1.3 var(--ui);padding:4px 8px;white-space:nowrap}
+.sn-result-bust .sn-status-pill{background:var(--sn-bad);color:var(--panel)}
+.sn-result-perfect .sn-status-pill{background:var(--sn-positive);color:var(--panel)}
+.sn-result-bust .sn-dots i.sn-done{background:var(--sn-bad)!important}
+.sn-result-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:start}
+.sn-result-stack{display:grid;gap:18px;min-width:0}
+.sn-result-panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:16px;min-width:0;box-shadow:var(--shadow);text-align:left}
+.sn-result-panel h2,.sn-result-panel h3,.sn-result-panel p{margin:0}
+.sn-final-score{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.sn-final-score>div{display:flex;flex-direction:column;gap:5px;min-width:0}.sn-final-score>div:last-child{text-align:right}
+.sn-final-score small,.sn-optimal-kpis small,.sn-route-header{font:600 10px/1.4 var(--ui);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sn-final-score h2{font:400 clamp(23px,2.4vw,29px)/1.2 var(--display);color:var(--sn-action)}
+.sn-result-bust .sn-final-score h2{color:var(--sn-bad)}.sn-result-perfect .sn-final-score h2{color:var(--sn-positive)}
+.sn-final-score strong{font:700 clamp(26px,3vw,34px)/1.1 "Source Code Pro",monospace;letter-spacing:-.05em;color:var(--text)}
+.sn-final-score span{font:400 12px var(--ui);color:var(--muted)}
+.sn-performance{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px 0 0;border-top:1px solid var(--line)}
+.sn-performance>div{display:grid;gap:4px;min-width:0}.sn-performance span{font:400 12px var(--ui);color:var(--muted)}.sn-performance b{font:600 14px "Source Code Pro",monospace;color:var(--text)}
+.sn-panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.sn-panel-head h3{font:600 17px/1.3 var(--ui);letter-spacing:-.02em;color:var(--text)}
+.sn-route .sn-panel-head h3{font:400 21px/1.3 var(--display)}
+.sn-route-chip,.sn-pick-chip{border-radius:999px;background:var(--button);border:1px solid var(--line);color:var(--muted);padding:5px 9px;font:600 10px var(--ui)}
+.sn-pick-chip{background:var(--sn-alt-bg);color:var(--accent);border:0;font:600 12px "Source Code Pro",monospace}
+.sn-picked-list{display:grid;gap:8px}.sn-picked-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;background:var(--button);border:1px solid var(--line);min-width:0}.sn-picked-team{flex:none;font:500 12px "Source Code Pro",monospace;color:var(--muted)}.sn-picked-item b{flex:1;min-width:0;font:600 13px/1.35 var(--ui);overflow-wrap:anywhere;color:var(--text)}.sn-picked-item strong{font:600 13px "Source Code Pro",monospace;color:var(--accent);white-space:nowrap}
+.sn-optimal-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sn-optimal-kpis>div{display:grid;gap:7px;padding:10px;border:1px solid var(--line);background:var(--button);border-radius:9px;min-width:0}.sn-optimal-kpis strong{font:700 clamp(15px,2vw,20px)/1.2 "Source Code Pro",monospace;color:var(--text);overflow-wrap:anywhere}.sn-optimal-kpis>div:last-child strong{color:var(--accent)}.sn-optimal-kpis strong.sn-success{color:var(--sn-positive)}
+.sn-optimal-note{font:500 12px var(--ui);color:var(--sn-positive)}
+.sn-route-table{display:grid;gap:7px}.sn-route-row{display:grid;grid-template-columns:33px minmax(0,5fr) minmax(0,6fr);gap:8px;align-items:stretch}.sn-route-number{align-self:center;font:600 12px "Source Code Pro",monospace;color:var(--muted);padding-left:6px}.sn-route-header{align-items:center;padding-bottom:3px}.sn-route-header>span:first-child{padding-left:3px}
+.sn-result-cell{display:flex;align-items:center;justify-content:space-between;gap:5px;border:1px solid var(--line);background:var(--button);border-radius:9px;padding:9px 10px;min-width:0}.sn-cell-copy{display:grid;gap:3px;min-width:0}.sn-cell-copy b{font:600 13px/1.3 var(--ui);color:var(--text);overflow-wrap:anywhere}.sn-cell-copy small{font:500 12px "Source Code Pro",monospace;letter-spacing:0;color:var(--muted)}.sn-result-cell.sn-match{background:var(--sn-match-bg);border-color:var(--sn-match-border)}.sn-match .sn-cell-copy small,.sn-match-icon{color:var(--sn-positive)}.sn-match-icon{font:700 16px sans-serif;flex:none}.sn-result-cell.sn-alt{background:var(--sn-alt-bg);border-color:var(--sn-alt-border)}.sn-alt .sn-cell-copy small{color:var(--accent)}.sn-empty-cell{font:500 12px var(--ui);color:var(--muted);border-style:dashed}
+.sn-route-details{border:1px solid var(--line);border-radius:10px;background:var(--button);padding:11px 12px}.sn-route-details summary{font:600 13px var(--ui);cursor:pointer;color:var(--text)}.sn-route-details p{font:400 12px/1.6 var(--ui);color:var(--muted);margin:8px 0 0}
+.sn-result-actions{border-top:1px solid var(--line);padding-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sn-result-actions button{border-radius:999px;padding:10px 12px;min-height:42px;font:600 13px var(--ui);cursor:pointer;border:1px solid var(--line);background:var(--button);color:var(--text)}.sn-result-actions .sn-replay-action{background:var(--sn-action);border-color:var(--sn-action);color:var(--sn-action-ink)}
+.sn-results .ckb-community-inline{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:9px;margin:0;text-align:left}.sn-results .ckb-community-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px}.sn-results .ckb-community-head h2{font:600 14px var(--ui);color:var(--text)}.sn-results .ckb-community-head small{font-size:11px;color:var(--muted);letter-spacing:0}.sn-results .ckb-community-count{font-size:10px;color:var(--muted)}.sn-results .ckb-community-score{margin:0}.sn-results .ckb-community-metric strong{font-size:19px}.sn-results .ckb-community-delta,.sn-results .demo-note{font:400 11px/1.5 var(--ui);color:var(--muted);margin:0}
+@media(max-width:820px){.sn-result-grid{grid-template-columns:1fr;gap:12px}.sn-result-stack{gap:12px}.sn-result-panel{padding:15px;gap:12px;border-radius:13px}.sn-result-label{gap:5px}.sn-result-label>span{font-size:9px}.sn-status-pill{font-size:9px}.sn-result-label+strong{font-size:24px}.sn-result-actions button{min-height:40px}.sn-route-row{grid-template-columns:25px minmax(0,1fr) minmax(0,1fr);gap:5px}.sn-result-cell{padding:8px}.sn-route-header{font-size:9px}.sn-cell-copy b{font-size:12px}.sn-cell-copy small{font-size:11px}}
+@media(max-width:390px){.sn-optimal-kpis>div{padding:8px 6px}.sn-optimal-kpis small{font-size:9px}.sn-optimal-kpis strong{font-size:14px}.sn-route-row{grid-template-columns:22px minmax(0,1fr) minmax(0,1fr)}.sn-match-icon{font-size:13px}.sn-result-actions{gap:6px}}
+/* Neutralize legacy result ordering: score and community precede your picks. */
+body:not(.recording) .sn-results .result-panel{order:0}
+
+/* Preserve the production footer, privacy links and countdown. */
+.ckb-site-guide h2{grid-column:1/-1;font:600 17px var(--ui);color:var(--text);margin:0}
+.ckb-site-guide>p{grid-column:1/-1}
+.ckb-site-guide>.ckb-site-links{grid-column:1/-1;display:flex;justify-content:center;gap:8px 14px;flex-wrap:wrap;align-items:center;font-size:11px}
+.ckb-site-links a,.ckb-site-links button{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+.ckb-site-links button{border:0;background:transparent;padding:0;font-size:11px}
+.sn-results .daily-countdown{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--button);border-radius:10px;padding:8px;color:var(--text);font-size:11px}
+.sn-results .daily-countdown time{font:600 13px "Source Code Pro",monospace;color:var(--accent)}
+.sn-results .daily-countdown a{color:var(--accent);font-size:11px}
+.sn-results .ckb-community-status{font:400 11px/1.5 var(--ui);color:var(--muted)}
+body.recording main>.session-bar,body.recording main>#expandedSettings{display:none!important}
+body.recording main>.sn-theme-shortcut,body.recording main>.help-trigger,body.recording main>.home-trigger{display:none}
 </style><script src="daily-position-rotation.js?v=20261223-v2"></script></head><body><main><header><div class="brand" aria-label="CKBSPORTS"><i class="mark" aria-hidden="true"></i>CKBSPORTS</div><h1>Stat <em>Sniper</em></h1></header><div class="session-bar" id="sessionBar"><button id="dailyQuick">Daily</button><button id="unlimitedQuick">Unlimited</button></div><div class="session-bar position-bar" id="positionBar" role="group" aria-label="Position"><button type="button" data-position="QB" aria-pressed="false">QB</button><button type="button" data-position="RB" aria-pressed="false">RB</button><button type="button" data-position="WR" aria-pressed="false">WR</button></div><div id="expandedSettings" hidden><label>Season<select id="expandedSeason"></select></label><label>Statistic<select id="expandedCategory"></select></label></div><div hidden inert><label>STAT CATEGORY<select id="mode" onchange="positionChanged();closeMenu()"><option value="QB">PASSING YARDS</option><option value="RB">RUSHING YARDS</option><option value="WR">RECEIVING YARDS</option></select></label></div><a class="menu-trigger home-trigger" href="index.html" aria-label="Back to game library" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></a><button class="menu-trigger help-trigger" id="helpButton" aria-label="How to play" title="How to play">?</button><button type="button" class="menu-trigger sn-theme-shortcut" aria-label="Toggle light or dark mode" title="Toggle appearance" onclick="toggleTheme()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg></button><button class="menu-trigger" id="menuTrigger" aria-label="Open settings" aria-expanded="false" aria-controls="settingsMenu"><i></i><i></i><i></i></button><div id="settingsMenu" class="menu-panel" hidden><h2>Settings</h2><label id="dateLabel" hidden>Daily archive<input type="date" id="daySelect"></label><label id="difficultyLabel">Difficulty<select id="difficulty"><option value="easy">EASY</option><option value="normal" selected>NORMAL</option><option value="hard">HARD</option><option value="expert">EXPERT</option></select></label><button id="historyButton" class="cap-setting-row"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5m0 14h16M8 15v-4m4 4V7m4 8v-6"/></svg><span>History &amp; records</span><strong aria-hidden="true">›</strong></button><label>Run length<select id="length" onchange="requestStart();closeMenu()"><option value="5">5 PICKS</option><option value="3">3 PICKS</option><option value="7">7 PICKS</option></select></label><button id="restart" onclick="requestStart()" class="cap-setting-row"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5M4 17v-5h5M5 9a8 8 0 0 1 13-4l2 2M4 17l2 2a8 8 0 0 0 13-4"/></svg><span>New run</span><strong aria-hidden="true"></strong></button><hr><button id="themeToggle" onclick="toggleTheme()" class="cap-setting-row"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg><span>Appearance</span><strong id="ckb-theme-label">Dark</strong></button><div class="cap-setting-row"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6h4l5 4V5L7 9H3Zm12 0a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg><span>Sound effects</span><button type="button" class="cap-switch" aria-label="Sound effects" aria-pressed="true" data-sound-toggle>SOUND: ON</button></div><div class="cap-setting-row ckb-community-notice"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m1-15a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 4v2"/></svg><span>Community results</span><button type="button" class="cap-switch" aria-label="Community results" aria-pressed="true" data-community-toggle>COMMUNITY: ON</button></div>
 <p class="cap-setting-note">Share daily results automatically.</p><button type="button" id="privacyPrefs" class="cap-setting-row privacy-row"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/></svg><span>Privacy preferences</span><span aria-hidden="true">›</span></button><button onclick="full()" class="cap-setting-row"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg><span>Full screen</span><strong aria-hidden="true"></strong></button></div><div id="game" aria-live="polite"></div><span id="photoStatus" hidden></span></main><dialog id="publicDialog" aria-labelledby="dialogTitle"><div class="dialog-head"><h2 id="dialogTitle"></h2><button id="closeDialog" aria-label="Close">×</button></div><div id="dialogBody"></div></dialog><script>function ckbDailyDate(now=new Date()){return new Date(now.getTime()-5*3600000).toISOString().slice(0,10)}
 function ckbNextDaily(now=new Date()){return Date.parse(ckbDailyDate(now)+'T05:00:00Z')+86400000}
@@ -308,11 +311,11 @@ function renderSniperV0(){
   const cards=options.map((p,i)=>{
     const selected=locked&&chosen.at(-1)===p, team=p.team.split(' / ').at(-1);
     return `<button type="button" class="sn-card ${selected?'sn-selected':locked?'sn-faded':''}" aria-label="Pick ${esc(p.name)}" ${locked?'disabled':''} onclick="choose(${i})" style="--sn-team:${colors[team]||'#807785'}">
-      <span class="sn-team"><b>${esc(p.team)}</b><span>${esc(p.pos||mode)}</span></span>
+      <span class="sn-team"><b>${esc(p.team)}</b><span>${esc(p.pos||mode)} · ${esc(expandedMeta().season)}</span></span>
       <span class="art sn-art" data-photo="${esc(normalize(p.name))}" data-ckb-name="${esc(p.name)}" data-ckb-team="${esc(p.team)}"><svg viewBox="0 0 100 80" aria-hidden="true"><circle cx="50" cy="23" r="19" fill="currentColor"/><path d="M35 43 Q5 48 3 80 H97 Q95 48 65 43" fill="currentColor"/></svg></span>
       <span class="sn-name">${esc(p.name)}</span>
-      <span class="sn-val ${selected?'sn-revealed':''}">${selected?`<strong class="sn-mono">${fmt(p.yards)}</strong>`:'<i class="sn-hidden-value" aria-label="Hidden statistic"></i>'} ${esc(statUnit())}</span>
-      <span class="sn-cta">${selected?'PICKED':'PICK'}</span>
+      <span class="sn-val ${selected?'sn-revealed':''}">${selected?`<strong class="sn-mono">${fmt(p.yards)}</strong>`:'<span class="sn-hidden-value" aria-label="Hidden statistic">???</span>'} ${esc(statUnit())}</span>
+      <span class="sn-cta">${selected?'Picked':'Pick'}</span>
     </button>`
   }).join('');
   const slots=Array.from({length:limit},(_,i)=>{
@@ -322,7 +325,7 @@ function renderSniperV0(){
   $('game').innerHTML=`<div class="sniper-v0">
     <section class="sn-scope" aria-label="Target">
       <div class="sn-scope-top">
-        <div class="sn-stat-label"><span>${esc(expandedMeta().season)} NFL regular season</span><strong>${esc(statTitle())}</strong></div>
+        <div class="sn-objective"><div class="sn-season"><small>Season</small><b class="sn-mono">${esc(expandedMeta().season)}</b></div><div class="sn-stat-label"><span>NFL regular season · ${esc(mode)}</span><strong>${esc(statTitle().toLowerCase().replace(/(^| )\w/g,c=>c.toUpperCase()))}</strong></div></div>
         <div class="sn-nums">
           <div class="sn-num"><span>Your total</span><strong class="sn-mono ${bust?'sn-bust-num':''}">${fmt(total)}</strong></div>
           <div class="sn-num sn-target"><span>Target</span><strong class="sn-mono">${fmt(target)}</strong></div>
@@ -335,7 +338,7 @@ function renderSniperV0(){
       <div class="sn-scale sn-mono"><span>0</span><span class="sn-progress">Pick ${current} / ${limit}<span class="sn-dots" aria-hidden="true">${Array.from({length:limit},(_,i)=>`<i class="${i<n?'sn-done':i===n?'sn-now':''}"></i>`).join('')}</span></span><span>${fmt(max)}</span></div>
     </section>
     <section aria-label="Current player selection">
-      <div class="sn-round-head"><h2>Round ${current} · Choose a ${noun}</h2></div>
+      <div class="sn-round-head"><h2>Round ${current} · Choose a ${noun}</h2><span>Stat revealed after selection</span></div>
       <div class="sn-players">${cards}</div>
     </section>
     <section class="sn-dock" aria-label="Your picks">
@@ -346,7 +349,52 @@ function renderSniperV0(){
   attachPhotos();
 }
 
-function render(){syncSession();persist();if(!done){renderSniperV0();return}let remaining=target-total,score=done&&remaining>=0?Math.round(total/target*10000)/100:0;let left=`<div class="panel center scoreboard"><div><small class="expanded-season-label">${expandedMeta().season} NFL regular season</small><strong class="expanded-stat-label">${statTitle()}</strong><small>TARGET</small><div class="big accent targetnum">${fmt(target)}</div></div><div><small>YOUR TOTAL</small><div class="big ${remaining<0?'danger':''}">${fmt(total)}</div></div><div class="balance"><strong class="${remaining<0?'danger':'accent'}">${fmt(Math.abs(remaining))}</strong><small>${remaining<0?'OVER TARGET':statUnit()+' REMAINING'}</small></div><div class="meter"><i style="width:${Math.min(100,total/target*100)}%;background:${remaining<0?'#ff596a':''}"></i></div></div>`;if(done)left+=`<div class="panel center reveal result-panel"><small>FINAL RESULT</small><h2 class="${remaining<0?'danger':'good'}">${remaining<0?'BUST!':remaining===0?'BULLSEYE!':'LOCKED IN'}</h2><div class="big">${score.toFixed(2)}%</div><p>Optimal performance: ${remaining<0?'0.00':(total/optimal(rounds,target).total*100).toFixed(2)}%</p><p>Best accuracy: ${record('sniper-p2-'+gameType+'-'+mode+'-'+limit+'-'+difficulty+(ckbExpanded.decode(dataVersion)?'-'+expandedMeta().category:''),score).toFixed(2)}%</p></div>`;left+=`<div class="panel picks-panel"><h2 class="picks-heading">YOUR PICKS <small>${chosen.length}/${limit}</small></h2><div class="pick-history">${chosen.map(p=>pickedRow(p)).join('')||'<div class="picked-empty">No picks yet</div>'}</div></div>`;let right=done?review():`<div class="row"><small>PICK ${Math.min(limit,chosen.length+(locked?0:1))} / ${limit}</small></div><div class="grid three" style="margin-top:10px">${options.map((p,i)=>`<button class="choice" aria-label="Pick ${esc(p.name)}" ${locked?'disabled':''} onclick="choose(${i})">${player(p,locked&&chosen.at(-1)===p?fmt(p.yards)+' '+statUnit():'? '+statUnit())}<b>${locked&&chosen.at(-1)===p?'SELECTED':'PICK'}</b></button>`).join('')}</div><button class="primary" ${chosen.length&&!locked?'':'disabled'} onclick="bank()">LOCK IN TOTAL</button>`;$('game').innerHTML=`<div class="layout ${done?'finished':''}"><div>${left}</div><div class="pickarea">${right}</div></div>`;attachPhotos();if(done&&gameType==='daily')window.ckbCommunity?.mount($('game').querySelector('.result-panel'),{game:'stat-sniper',day,position:mode,challenge:ckbExpanded.decode(dataVersion)?[dataVersion,target,rounds.map(r=>r.map(p=>[p.name,p.yards]))]:[target,rounds.map(r=>r.map(p=>[p.name,p.yards]))],score})}
+function snResultCell(p,kind,extra=''){
+ if(!p)return '<div class="sn-result-cell sn-empty-cell">'+esc(extra||'—')+'</div>';
+ return '<div class="sn-result-cell '+kind+'"><div class="sn-cell-copy"><b>'+esc(p.name)+'</b><small>+'+fmt(p.yards)+' '+esc(statUnit())+'</small></div>'+(kind==='sn-match'?'<span class="sn-match-icon" aria-label="Matched optimal choice">✓</span>':'')+'</div>';
+}
+function render(){
+ syncSession();persist();if(!done){renderSniperV0();return}
+ const remaining=target-total,bust=remaining<0,score=bust?0:Math.round(total/target*10000)/100;
+ const best=optimal(rounds,target),seen=optimal(rounds.slice(0,chosen.length),target),isOptimal=!bust&&total===best.total;
+ if(isOptimal)best.picks=[...chosen];
+ const performance=bust||!best.total?0:total/best.total*100;
+ const personalBest=record('sniper-p2-'+gameType+'-'+mode+'-'+limit+'-'+difficulty+(ckbExpanded.decode(dataVersion)?'-'+expandedMeta().category:''),score);
+ const status=bust?'BUST!':remaining===0?'BULLSEYE!':'LOCKED IN',statusClass=bust?'sn-result-bust':remaining===0?'sn-result-perfect':'sn-result-safe';
+ const max=Math.max(1,Math.ceil(target*1.2),total);
+ const rows=Array.from({length:Math.max(chosen.length,best.picks.length)},(_,i)=>{
+   const a=chosen[i],b=best.picks[i],same=!!(a&&b&&a.name===b.name);
+   return '<div class="sn-route-row"><span class="sn-route-number">'+(i+1)+'</span>'+snResultCell(a,'',i>=chosen.length?'Not played':'—')+snResultCell(b,same?'sn-match':'sn-alt',i===best.picks.length?'Lock in':'—')+'</div>';
+ }).join('');
+ const changes=best.picks.map((p,i)=>chosen[i]?.name===p.name?null:'Pick '+(i+1)+': '+p.name+' (+'+fmt(p.yards)+' '+statUnit()+')').filter(Boolean);
+ const detail=best.picks.length?(isOptimal?'You found an optimal route.':changes.length?'The best route uses '+changes.join('; ')+'.':'The best route locks in earlier.')+' Lock in after pick '+best.picks.length+' for '+fmt(best.total)+' '+statUnit()+', '+fmt(target-best.total)+' short of the target.':'No legal non-bust route.';
+ $('game').innerHTML=`<div class="sniper-v0 sn-results ${statusClass}">
+ <section class="sn-scope sn-final-banner" aria-label="Final summary">
+ <div class="sn-scope-top">
+ <div class="sn-objective"><div class="sn-season"><small>Season</small><b class="sn-mono">${esc(expandedMeta().season)}</b></div><div class="sn-stat-label"><div class="sn-result-label"><span>NFL regular season · ${esc(mode)}</span><b class="sn-status-pill">${status}</b></div><strong>${esc(statTitle().toLowerCase().replace(/(^| )\w/g,c=>c.toUpperCase()))}</strong></div></div>
+ <div class="sn-nums"><div class="sn-num"><span>Your total</span><strong class="sn-mono ${bust?'sn-bust-num':''}">${fmt(total)}</strong></div><div class="sn-num sn-target"><span>Target</span><strong class="sn-mono">${fmt(target)}</strong></div><div class="sn-num sn-left"><span>${bust?'Over target':'Remaining'}</span><strong class="sn-mono ${bust?'sn-bust-num':''}">${bust?'+':''}${fmt(Math.abs(remaining))}</strong></div></div></div>
+ <div class="sn-gauge ${bust?'sn-bust':''}" role="meter" aria-label="Final total versus target" aria-valuemin="0" aria-valuemax="${max}" aria-valuenow="${total}"><div class="sn-fills"><div class="sn-fill" style="width:${total/max*100}%"></div></div><div class="sn-mark" style="left:${target/max*100}%" title="Target: ${fmt(target)}"></div></div>
+ <div class="sn-scale"><span>0</span><span class="sn-progress">${chosen.length} / ${limit} PICKS · ${bust?'BUST':remaining===0?'BULLSEYE':'LOCKED IN'} <span class="sn-dots">${Array.from({length:limit},(_,i)=>'<i class="'+(i<chosen.length?'sn-done':'')+'"></i>').join('')}</span></span><span>${fmt(max)}</span></div>
+ </section>
+ <div class="sn-result-grid">
+ <div class="sn-result-stack">
+ <section class="sn-result-panel result-panel" aria-label="Final result">
+ <div class="sn-final-score"><div><small>Final result</small><h2>${status}</h2></div><div><strong>${score.toFixed(2)}%</strong><span>Accuracy</span></div></div>
+ <div class="sn-performance"><div><span>Optimal performance</span><b>${performance.toFixed(2)}%</b></div><div><span>Best accuracy</span><b>${personalBest.toFixed(2)}%</b></div></div>
+ </section>
+ <section class="sn-result-panel sn-picks-result"><div class="sn-panel-head"><h3>Your Picks</h3><span class="sn-pick-chip">${chosen.length} / ${limit}</span></div><div class="sn-picked-list">${chosen.map(p=>`<div class="sn-picked-item"><span class="sn-picked-team">${esc(p.team)}</span><b>${esc(p.name)}</b><strong>+${fmt(p.yards)}</strong></div>`).join('')||'<p>No picks yet.</p>'}</div></section>
+ </div>
+ <section class="sn-result-panel sn-route" aria-label="Optimal route">
+ <div class="sn-panel-head"><h3>The Optimal Route</h3><span class="sn-route-chip">One player per round</span></div>
+ ${isOptimal?'<p class="sn-optimal-note">You found an optimal route!</p>':''}
+ <div class="sn-optimal-kpis"><div><small>Best total</small><strong class="sn-success">${fmt(best.total)}</strong></div><div><small>Best miss</small><strong>${fmt(target-best.total)}</strong></div><div><small>Best accuracy</small><strong>${(best.total/target*100).toFixed(2)}%</strong></div></div>
+ <div class="sn-route-table"><div class="sn-route-row sn-route-header"><span>Pick</span><span>Your choice</span><span>Optimal choice</span></div>${rows}</div>
+ <details class="sn-route-details"><summary>Route details</summary><p>${esc(detail)} One player per round; no skipping rounds.</p>${chosen.length<limit?`<p>Best using only rounds you saw: <b>${fmt(seen.total)}</b> ${esc(statUnit())}, which is ${fmt(target-seen.total)} short of the target.</p>`:''}</details>
+ ${gameType==='daily'?`<div class="daily-countdown" data-challenge-day="${day}"><span class="countdown-label">NEXT DAILY IN</span><time aria-label="Time until the next midnight EST daily challenge">--:--:--</time><a href="stat-sniper.html?mode=daily" hidden>PLAY TODAY’S DAILY</a></div>`:''}<div class="sn-result-actions"><button type="button" class="sn-share-action" onclick="shareResult()">Share Result</button><button type="button" class="sn-replay-action" onclick="againPublic()">${gameType==='daily'?'Play Unlimited':'Play Again'}</button></div>
+ </section></div></div>`;
+ if(gameType==='daily')window.ckbCommunity?.mount($('game').querySelector('.result-panel'),{game:'stat-sniper',day,position:mode,challenge:ckbExpanded.decode(dataVersion)?[dataVersion,target,rounds.map(r=>r.map(p=>[p.name,p.yards]))]:[target,rounds.map(r=>r.map(p=>[p.name,p.yards]))],score});
+}
+
 function choose(i){if(done||locked||!options[i])return;locked=true;const p=options[i];chosen.push(p);total+=p.yards;beep(total>target);const finish=total>=target||chosen.length>=limit,v=version;render();setTimeout(()=>{if(v!==version)return;locked=false;if(finish)done=true;else options=rounds[chosen.length];render()},finish?1050:650)}function bank(){if(chosen.length&&!locked&&!done&&confirm('Lock in your current total and end this run?')){done=true;render()}}
 document.addEventListener('keydown',e=>{if($('publicDialog').open||['INPUT','TEXTAREA','SELECT','BUTTON'].includes(e.target.tagName)||e.target.isContentEditable||e.ctrlKey||e.metaKey||e.altKey||e.repeat||!$('settingsMenu').hidden)return;if(['1','2','3'].includes(e.key))choose(+e.key-1)});function fitStage(){}
 function closeMenu(){document.getElementById('settingsMenu').hidden=true;document.getElementById('menuTrigger').setAttribute('aria-expanded','false')}
@@ -380,14 +428,30 @@ ${r.kind==='daily'?'Daily '+r.date:'Unlimited'} · ${r.mode} · ${r.difficulty} 
 ${resultText(r)}` }
 function logResult(){if(!runId)return;if(gameType==='unlimited')safeSave(PREFIX+'-unlimited-settings',{length:$('length').value,difficulty});let h=getHistory(),r=resultRecord(),i=h.findIndex(x=>x.id===runId);if(r&&i<0){h.unshift(r);safeSave(PREFIX+'-history',h.slice(0,400))}else if(!r&&i>=0){h.splice(i,1);safeSave(PREFIX+'-history',h)}}
 function showDialog(title,html){$('dialogTitle').textContent=title;$('dialogBody').innerHTML=html;closeMenu();let d=$('publicDialog');if(!d.open){if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','');$('closeDialog').focus()}}
-function showHelp(){showDialog('HOW TO PLAY',`<p>Choose one of three players each round. Their displayed season statistic is hidden until you pick. Daily statistics and seasons rotate; Unlimited lets you choose both above the game. Fumbles include rushing and receiving fumbles, not just fumbles lost. Get as close as possible to the target without exceeding it. Lock in early if you want to stop; going over is a bust. The results show your accuracy and the best possible route.</p><p><b>Daily:</b> One fixed challenge daily. Previous days are available in settings. Progress saves automatically on this browser.</p><p><b>Unlimited:</b> New randomized runs with adjustable settings.</p><button class="dialog-action" onclick="document.getElementById('publicDialog').close()">PLAY</button>`);safeSave(PREFIX+'-seen-help',true)}
+let helpStep=0;
+const sniperTutorial=[
+ {title:'Aim for the target',desc:'Choose one of three players per round. Their selected season statistic is hidden. Your goal is to finish as close to the target as possible without going over.',art:'<div class="tutor-numbers"><div><small>Your total</small><b>64</b></div><div><small>Target</small><b>100</b></div></div><div class="tutor-meter"><i></i><b></b></div>'},
+ {title:'Pick or lock in',desc:'Each pick reveals and adds that player’s stat. You can lock in any time after your first pick. Going over the target is a bust, and hitting the target ends the game automatically.',art:'<div class="tutor-slots"><b>+24</b><b>+40</b><b>3</b><b>4</b><b>5</b></div><div class="tutor-lock">Lock in total</div>'},
+ {title:'Review the optimal route',desc:'Compare your accuracy to the best legal combination, including early lock-ins. Daily rotates positions and season categories. Archive dates are available in settings. Unlimited lets you choose the season, statistic, difficulty and run length. Fumbles include rushing and receiving fumbles, not only fumbles lost.',art:'<div class="tutor-big">98.00%</div><div>Example accuracy</div><div class="tutor-meter"><i style="width:98%"></i><b style="left:100%"></b></div>'}
+];
+function showHelp(i=0){helpStep=i;const p=sniperTutorial[i];showDialog('How to play','<div class="tutorial-art">'+p.art+'</div><h3 class="tutorial-title">'+p.title+'</h3><p class="tutorial-copy">'+p.desc+'</p><div class="tutorial-dots">'+sniperTutorial.map((_,j)=>'<i class="'+(j<=i?'active':'')+'"></i>').join('')+'</div><div class="tutorial-footer"><span>Step '+(i+1)+' of 3</span><button data-step="skip">Skip</button>'+(i?'<button data-step="back">Back</button>':'')+'<button class="primary" data-step="next">'+(i===2?'Play now':'Next →')+'</button></div>')}
+function closeTutorial(){safeSave(PREFIX+'-seen-help',true);safeSave(PREFIX+'-ui-v3-tutorial',true);$('publicDialog').close()}
+$('dialogBody').addEventListener('click',e=>{const a=e.target.closest('[data-step]')?.dataset.step;if(a==='skip'||a==='next'&&helpStep===2)closeTutorial();else if(a==='next')showHelp(helpStep+1);else if(a==='back')showHelp(helpStep-1)});
+
+$('publicDialog').addEventListener('cancel',()=>{if($('dialogTitle').textContent==='How to play'){safeSave(PREFIX+'-seen-help',true);safeSave(PREFIX+'-ui-v3-tutorial',true)}});
+function maybeSniperTutorial(){
+ if(done||chosen.length||$('publicDialog').open||safeRead(PREFIX+'-ui-v3-tutorial'))return;
+ const consent=document.getElementById('ckb-consent-panel');
+ if(consent&&!consent.hidden){const watch=new MutationObserver(()=>{if(consent.hidden){watch.disconnect();maybeSniperTutorial()}});watch.observe(consent,{attributes:true,attributeFilter:['hidden']});return}
+ showHelp(0);
+}
 function showHistory(){let h=getHistory();let rows=h.slice(0,100).map(r=>`<div class="history-entry"><small>${esc(r.kind==='daily'?'DAILY · '+r.date:'UNLIMITED · '+r.at.slice(0,10))}</small><b>${esc(resultText(r))}</b>${r.kind==='daily'?`<button data-date="${esc(r.date)}" data-position="${esc(r.mode)}" class="history-open">VIEW DAILY</button>`:''}</div>`).join('');let records=`<p>Daily best accuracy: <b>${Math.max(0,...h.filter(r=>r.kind==='daily').map(r=>Number(r.accuracy)||0)).toFixed(2)}%</b> · Unlimited best: <b>${Math.max(0,...h.filter(r=>r.kind==='unlimited').map(r=>Number(r.accuracy)||0)).toFixed(2)}%</b></p>`;showDialog('HISTORY & RECORDS',`<div class="history-totals"><div><small>DAILY COMPLETED</small><b>${h.filter(r=>r.kind==='daily').length}</b></div><div><small>UNLIMITED COMPLETED</small><b>${h.filter(r=>r.kind==='unlimited').length}</b></div></div>${records}<p>Best accuracy by statistic:</p>${Object.entries(h.reduce((a,r)=>{const k=r.mode+' · '+(ckbExpanded.labels[r.category]||ckbExpanded.legacy(r.mode).label);a[k]=Math.max(a[k]||0,Number(r.accuracy)||0);return a},{})).map(([k,v])=>`<p>${esc(k)}: <b>${v.toFixed(2)}%</b></p>`).join('')}<p>Recent results saved on this browser (up to 400).</p>${rows||'<p>No completed games yet.</p>'}`);document.querySelectorAll('.history-open').forEach(b=>b.onclick=()=>{$('publicDialog').close();enterSession('daily',b.dataset.date,b.dataset.position)})}
 async function shareResult(){let r=resultRecord();if(!r)return;window.ckbAnalytics?.event("result_share_clicked",{game_mode:gameType,position:mode,season:expandedMeta().season,stat_category:expandedMeta().category});let text=shareText(r);try{if(navigator.share){await navigator.share({text});return}if(navigator.clipboard){await navigator.clipboard.writeText(text);showDialog('RESULT COPIED','<p>Ready to paste into a message or post.</p>');return}}catch(e){if(e.name==='AbortError')return}showDialog('SHARE RESULT',`<textarea readonly rows="6" style="width:100%">${esc(text)}</textarea><p>Select and copy your result.</p>`);$('dialogBody').querySelector('textarea').select()}
-function initPublic(){let v=safeRead(PREFIX+'-session');if(v&&['daily','unlimited'].includes(v.gameType)&&['QB','RB','WR'].includes(v.mode)){gameType=v.gameType;day=goodDate(v.day)?v.day:todayUTC();const assigned=gameType==='daily'?ckbRotation.position('stat-sniper',day):null;const p=assigned||v.mode;mode=p;SAVE=saveKey(p);$('mode').value=p;}else{let prior=safeRead('ckb-sniper-phase1');if(prior&&!safeRead(SAVE))safeSave(SAVE,prior)}if(!restore()){if(gameType==='daily'){$('length').value='5';difficulty='normal'}start()}syncSession(); $('daySelect').onchange=()=>enterSession('daily',$('daySelect').value,mode);$('dailyQuick').onclick=()=>{if(gameType!=='daily'||day!==todayUTC())enterSession('daily',todayUTC(),mode)};$('unlimitedQuick').onclick=()=>{if(gameType!=='unlimited')enterSession('unlimited',todayUTC(),mode)};$('difficulty').onchange=()=>{let next=validDifficulty($('difficulty').value);if(gameType==='daily'||locked||(chosen.length&&!(done)&&!confirmReset())){$('difficulty').value=difficulty;return}difficulty=next;start()};$('helpButton').onclick=showHelp;$('historyButton').onclick=showHistory;$('closeDialog').onclick=()=>{const d=$('publicDialog');if(typeof d.close==='function')d.close();else d.removeAttribute('open')};loadPhotos()}
+function initPublic(){let v=safeRead(PREFIX+'-session');if(v&&['daily','unlimited'].includes(v.gameType)&&['QB','RB','WR'].includes(v.mode)){gameType=v.gameType;day=goodDate(v.day)?v.day:todayUTC();const assigned=gameType==='daily'?ckbRotation.position('stat-sniper',day):null;const p=assigned||v.mode;mode=p;SAVE=saveKey(p);$('mode').value=p;}else{let prior=safeRead('ckb-sniper-phase1');if(prior&&!safeRead(SAVE))safeSave(SAVE,prior)}if(!restore()){if(gameType==='daily'){$('length').value='5';difficulty='normal'}start()}syncSession(); $('daySelect').onchange=()=>enterSession('daily',$('daySelect').value,mode);$('dailyQuick').onclick=()=>{if(gameType!=='daily'||day!==todayUTC())enterSession('daily',todayUTC(),mode)};$('unlimitedQuick').onclick=()=>{if(gameType!=='unlimited')enterSession('unlimited',todayUTC(),mode)};$('difficulty').onchange=()=>{let next=validDifficulty($('difficulty').value);if(gameType==='daily'||locked||(chosen.length&&!(done)&&!confirmReset())){$('difficulty').value=difficulty;return}difficulty=next;start()};$('helpButton').onclick=()=>showHelp(0);$('historyButton').onclick=showHistory;$('closeDialog').onclick=()=>{if($('dialogTitle').textContent==='How to play'){closeTutorial();return}const d=$('publicDialog');if(typeof d.close==='function')d.close();else d.removeAttribute('open')};loadPhotos()}
 
 function assetLabel(){const b=$('assetToggle');if(b)b.textContent=imagesEnabled?'IMAGES: ON':'IMAGES: OFF';const r=$('retryPhotosButton');if(r){r.disabled=!imagesEnabled;r.hidden=!imagesEnabled}}
-bootStats();
+bootStats().then(()=>{if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',maybeSniperTutorial,{once:true});else maybeSniperTutorial()});
 </script><script>
 /* The game date changes at 05:00 UTC (midnight EST), regardless of browser time zone. */
 (()=>{function tick(){const now=new Date(),today=ckbDailyDate(now),next=ckbNextDaily(now),seconds=Math.max(0,Math.ceil((next-now.getTime())/1000)),fmt=n=>String(n).padStart(2,'0'),value=fmt(Math.floor(seconds/3600))+':'+fmt(Math.floor(seconds%3600/60))+':'+fmt(seconds%60);document.querySelectorAll('.daily-countdown').forEach(el=>{const t=el.querySelector('time');if(t&&t.textContent!==value)t.textContent=value;const link=el.querySelector('a');if(link)link.hidden=!el.dataset.challengeDay||el.dataset.challengeDay===today;});}tick();setInterval(tick,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});const target=document.querySelector('main');if(target)new MutationObserver(records=>{if(records.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&(n.matches?.('.daily-countdown')||n.querySelector?.('.daily-countdown')))))tick()}).observe(target,{childList:true,subtree:true});})();
-</script><script src="sounds.js"></script><script>document.getElementById('privacyPrefs').addEventListener('click',()=>{closeMenu();const b=document.getElementById('ckb-privacy-settings');const p=document.getElementById('ckb-consent-panel');if(p){p.hidden=false;p.querySelector('button')?.focus()}else if(b)b.click();else location.href='privacy.html'});</script><section class="ckb-site-guide" aria-label="Game instructions"><h2>How to play Stat Sniper</h2><p>Test your knowledge of NFL player statistics in daily or unlimited challenges. Use your football knowledge to make each selection.</p><p><a href="index.html">Explore all NFL games</a> · <a href="about.html">About CKBsports</a></p><nav class="ckb-site-links" aria-label="Site information"><a href="index.html">Games</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="cookies.html">Cookies</a><a href="terms.html">Terms</a><a href="credits.html">Data credits</a><button type="button" data-ckb-privacy>Privacy settings</button></nav></section></body></html>
+</script><script src="sounds.js"></script><script>document.getElementById('privacyPrefs').addEventListener('click',()=>{closeMenu();const b=document.getElementById('ckb-privacy-settings');const p=document.getElementById('ckb-consent-panel');if(p){p.hidden=false;p.querySelector('button')?.focus()}else if(b)b.click();else location.href='privacy.html'});</script><section class="ckb-site-guide" aria-label="Game instructions"><h2>How to play Stat Sniper</h2><p>Pick one of three NFL players each round to reveal their selected season statistic. Add their stats and aim as close to the target as possible without going over. You can lock in after any pick. The results compare your total with the optimal legal route.</p><h2>Strategy</h2><p>Balance large totals against your remaining margin, and consider locking in early when another selection risks a bust. Daily rotates positions and statistical categories, while Unlimited lets you choose your own settings.</p><p><a href="index.html">Explore all NFL games</a> · <a href="about.html">About CKBsports</a></p><nav class="ckb-site-links" aria-label="Site information"><a href="index.html">Games</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="cookies.html">Cookies</a><a href="terms.html">Terms</a><a href="credits.html">Data credits</a><button type="button" data-ckb-privacy>Privacy settings</button></nav></section></body></html>
