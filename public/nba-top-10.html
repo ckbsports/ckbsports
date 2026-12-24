@@ -97,36 +97,188 @@ input{border-width:1.5px;background:var(--panel);padding:14px 16px;font-size:20p
 @media(prefers-reduced-motion:reduce){.slot.just-found,.summary.score-pop .score{animation:none}}
 
 #todaybutton{border:0;background:transparent;padding:4px 0;font-size:12px;font-weight:700;color:var(--blue)}.histitem{min-height:16px}.recordrow{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 0;gap:12px}.note-link{color:var(--muted)}button:disabled{opacity:.5;cursor:default}
-</style></head><body><main>
+/* CKB TOP 10 ARENA V3 */
+:root{--bg:#f4f6ff;--panel:#fff;--alt:#ebf1ff;--ink:#282f3b;--muted:#555c69;--line:#d3dbea;--brand:#4b3fe2;--blue:#4b3fe2;--button-ink:#f5f1ff;--green:#006948;--greenbg:#e0f7eb;--red:#b41340;--redbg:#ffedf2;--shadow:0 2px 8px #172e4410;--ui:Poppins,system-ui,sans-serif;--display:"Cantata One",Georgia,serif;--mono:"Source Code Pro",ui-monospace,monospace;--banner-a:#ebf1ff;--banner-b:#e0e8fc}
+body.dark{--bg:#070e19;--panel:#0c1420;--alt:#17202f;--ink:#dfe5f6;--muted:#a4abba;--line:#414855;--brand:#a8a4ff;--blue:#a8a4ff;--button-ink:#1e009f;--green:#7ff3be;--greenbg:#006c4a38;--red:#ff6e84;--redbg:#a7013838;--shadow:0 2px 8px #0003;--banner-a:#17202f;--banner-b:#111a27}
+html,body{font-family:var(--ui);background:var(--bg);color:var(--ink);min-height:100%}html:has(body.dark){background:#070e19}body{min-height:100dvh}
+main{max-width:1088px;margin:0 auto;padding:0 24px 26px}
+header{align-items:center;min-height:75px;border-bottom:1px solid var(--line);margin:0 0 17px;gap:6px}
+.brandname{font:600 10px/1.3 var(--ui);letter-spacing:.16em;color:var(--brand)}.brandname .dots{display:none}
+header h1{font:400 29px/1.15 var(--display);letter-spacing:-.035em;margin:3px 0 0;color:var(--ink)}header h1 span{color:var(--brand)}
+.icon{width:37px;height:37px;border-radius:10px}.icon svg{width:19px;height:19px}
+.panel{background:none;border:0;box-shadow:none;padding:0}
+.topline{padding:0 0 12px;font:600 11px var(--ui);letter-spacing:.05em}
+.topline .linkbtn{font-size:12px;padding:5px 9px}
+#play{display:flex;flex-direction:column;gap:15px}
+.top10-banner{border:1px solid var(--line);border-radius:20px;padding:22px 24px;background:linear-gradient(135deg,var(--banner-a),var(--banner-b));display:flex;flex-direction:column;gap:22px;min-width:0}
+.top10-banner-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;min-width:0}
+.category{text-align:left;margin:0;flex:1;min-width:0}.category .eyebrow{font:600 10px/1.4 var(--ui);letter-spacing:.095em;color:var(--brand);text-transform:uppercase}
+.category h2{font:400 clamp(24px,3.2vw,36px)/1.2 var(--display);letter-spacing:-.035em;margin:7px 0 0;overflow-wrap:anywhere;color:var(--ink)}
+.top10-counters{display:flex;gap:8px;flex:none}.top10-stat{display:grid;gap:6px;padding:10px 14px;border:1px solid var(--line);border-radius:13px;background:var(--panel);min-width:0}
+.top10-stat .statlabel{font:600 10px/1.4 var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.top10-stat .num{font:700 28px/1.1 var(--mono);color:var(--brand);letter-spacing:-.045em;white-space:nowrap}
+.top10-strike-head{display:flex;align-items:center;justify-content:space-between;gap:7px}
+#strikecount{font:600 12px var(--mono);color:var(--ink);white-space:nowrap}
+.strike-dots{display:flex;gap:5px}.strike-dot{display:grid;place-items:center;width:26px;height:26px;border:1px solid var(--line);background:var(--alt);color:var(--muted);border-radius:50%;font:600 18px/1 Arial,sans-serif}.strike-dot.used{color:var(--red);background:var(--redbg);border-color:var(--red)}
+.top10-banner .bar{height:10px;background:var(--line)}.top10-banner .bar i{background:var(--brand)}
+.top10-controls{padding:13px;border:1px solid var(--line);border-radius:16px;background:var(--panel);display:flex;gap:10px;align-items:center;min-width:0;box-shadow:var(--shadow)}
+.top10-controls form{flex:1;display:flex;gap:8px;min-width:0;margin:0}.top10-controls input{width:100%;min-width:0;border:1px solid var(--line);border-radius:999px;background:var(--alt);padding:11px 16px;color:var(--ink);font:500 15px/1.4 var(--ui)}
+.top10-controls input.good{border-color:var(--green)}.top10-controls input.bad{border-color:var(--red)}
+.top10-controls .submit{border-radius:999px;background:var(--brand);border-color:var(--brand);color:var(--button-ink);font:600 13px var(--ui);padding:8px 20px}
+#expertToggle{display:flex;align-items:center;justify-content:center;gap:8px;flex:none;padding:9px 12px;border:1px solid var(--line);border-radius:999px;background:var(--alt);font:600 12px var(--ui);color:var(--ink);white-space:nowrap;min-height:43px}
+#expertToggle[aria-pressed=true]{border-color:var(--brand);color:var(--brand)}#expertToggle:disabled{cursor:default;opacity:1}
+#expertToggle svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.8;fill:none}#expertToggle .expert-offmark{display:none}#expertToggle[aria-pressed=true] .expert-offmark{display:block}
+#expertStatus{font:700 10px var(--mono);border-radius:999px;padding:4px 6px;background:var(--panel);color:var(--muted)}
+#expertToggle[aria-pressed=true] #expertStatus{background:var(--brand);color:var(--button-ink)}
+#feedback{margin:0;min-height:18px;font:500 12px/1.4 var(--ui);padding:0 3px}
+.board{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,auto));grid-auto-flow:column;gap:9px 13px;margin:0}
+.slot{min-height:71px;padding:9px 12px;gap:10px;grid-template-columns:31px 49px minmax(0,1fr) auto;background:var(--panel);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);align-items:center;min-width:0}
+.slot:not(.found):not(.missed) .art img{padding:3px}
+.slot .rank{font:700 19px var(--mono);color:var(--brand);letter-spacing:0}
+.slot .art,.resultboard .art{width:49px;height:49px;align-self:center;border-radius:50%;background:var(--alt);position:relative;display:grid;place-items:center;overflow:hidden}
+.slot .art img{object-fit:contain;object-position:center center;display:block;width:100%;height:100%;margin:0}
+.slot.found .art img,.slot.missed .art img{object-position:center bottom;width:112%;max-width:none;position:absolute;left:50%;bottom:0;transform:translateX(-50%);padding:0}
+.slot .art.expert-art{background:var(--alt);border:1px solid var(--line);font:600 22px var(--mono);color:var(--muted)}
+.slot .unknown{font:600 14px/1.3 var(--ui);letter-spacing:0;color:var(--ink)}.slot .team{font:500 11px/1.4 var(--mono);color:var(--muted);margin-top:3px}
+.slot .name{font:600 14px/1.35 var(--ui);color:var(--ink);overflow-wrap:anywhere}.slot .value{font:700 16px/1.15 var(--mono);letter-spacing:-.04em}.slot .value small{font:500 10px var(--mono);margin-top:3px}
+.slot.found{background:var(--greenbg);border:1px solid color-mix(in srgb,var(--green) 35%,var(--line));padding-bottom:9px}.slot.found .rank{color:var(--green)}
+.slot.missed{background:var(--panel);border-color:color-mix(in srgb,var(--red) 35%,var(--line));padding-bottom:9px}.slot.missed .rank{color:var(--red)}
+.resultboard .slot{min-height:74px}
+#play>.actions{margin:3px 0 0}#play>.actions button{border-radius:999px;padding:9px 17px;font:600 12px var(--ui);border:1px solid var(--line);background:var(--panel)}
+#source{font:400 11px var(--ui);margin-top:10px}
+.summary{background:linear-gradient(135deg,var(--banner-a),var(--banner-b));border:1px solid var(--line);border-radius:20px;padding:20px 16px;margin:0 0 10px}
+.summary .score{font:700 59px/1.1 var(--mono);color:var(--brand)}.summary .score small{font-size:25px}.summary h2{font:400 25px/1.2 var(--display);margin:10px 0 5px}.summary .pill{font:600 12px var(--ui);letter-spacing:.03em}.summary p{font-size:12px}
+#endfill{background:var(--brand)}
+.community{gap:12px}.community>section{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:16px}.community h3{font:600 15px var(--ui)}.community .percentile{font:700 38px var(--mono);color:var(--brand)}.metrics div{background:var(--alt)}.metrics strong{font-family:var(--mono)}.histitem.current i{background:var(--brand)}.histitem.current{color:var(--brand)}
+#results>.actions .primary{border-radius:999px;background:var(--brand);border-color:var(--brand);color:var(--button-ink)}
+dialog{border-radius:18px;background:var(--panel);color:var(--ink);font:400 14px var(--ui)}dialog h3{font:400 23px var(--display)}dialog button,dialog select{font-family:var(--ui)}dialog p,dialog li{font-size:13px}
+.top10-guide{margin:22px 0 0;padding:17px 0 5px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:16px;color:var(--muted)}.top10-guide h3{font:600 14px var(--ui);color:var(--ink);margin:0 0 6px}.top10-guide p{font:400 12px/1.6 var(--ui);margin:0}
+@media(max-width:740px){main{padding:0 12px 20px}header{min-height:65px;margin-bottom:11px}header h1{font-size:24px}.icon{width:31px;height:31px}.icon svg{width:17px;height:17px}.top10-banner{padding:15px;gap:15px;border-radius:15px}.top10-banner-top{align-items:stretch;flex-direction:column;gap:12px}.category h2{font-size:25px}.top10-counters{display:grid;grid-template-columns:1fr 1fr}.top10-stat{padding:8px 11px;gap:5px}.top10-stat .num{font-size:24px}.strike-dot{width:22px;height:22px;font-size:16px}.top10-controls{padding:9px;gap:8px;flex-wrap:wrap;border-radius:13px}.top10-controls form{flex:1 1 100%}.top10-controls input{padding:9px 13px;font-size:14px}#expertToggle{min-height:34px;padding:6px 11px;font-size:11px}.top10-controls .submit{padding:8px 15px}.board{gap:6px 7px}.slot{grid-template-columns:21px 34px minmax(0,1fr);min-height:64px;gap:5px;padding:7px 5px;border-radius:10px}.slot .rank{font-size:16px}.slot .art,.resultboard .art{width:34px;height:34px}.slot .name{font-size:11px}.slot .team{font-size:9px}.slot .unknown{font-size:12px}.slot .value{font-size:11px;grid-column:3;text-align:left;margin:0}.slot .value small{font-size:9px;display:inline;margin-left:3px}.slot:has(.value){grid-template-rows:auto auto;row-gap:0}.slot:has(.value) .rank,.slot:has(.value) .art{grid-row:1/3}.slot.found,.slot.missed{padding-bottom:7px}.resultboard .slot{min-height:70px}.top10-guide{grid-template-columns:1fr}.community{grid-template-columns:1fr}.summary h2{font-size:21px}}
+@media(max-width:350px){main{padding:0 8px 15px}.slot{grid-template-columns:17px 28px minmax(0,1fr);gap:3px;padding:6px 3px}.slot .art,.resultboard .art{width:28px;height:28px}.slot .name{font-size:10px}.slot .unknown{font-size:11px}.slot .team{font-size:8px}}
+#helpdialog{width:min(92vw,490px);padding:20px}
+.top10-tutor-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.top10-tutor-head h3{margin:0;font:400 22px var(--display)}
+#tutorialSkip{border-radius:999px;padding:6px 11px;background:var(--alt);font:600 12px var(--ui)}
+.top10-tutor-art{min-height:140px;border:1px solid var(--line);border-radius:13px;padding:19px;background:linear-gradient(135deg,var(--banner-a),var(--banner-b));display:grid;place-items:center;text-align:center;color:var(--brand);margin-bottom:15px}
+.top10-tutor-art b{font:700 33px var(--mono)}.top10-tutor-art .strike-dots{justify-content:center}.top10-tutor-art .strike-dot{width:34px;height:34px;font-size:23px}
+#tutorialTitle{font:600 20px/1.35 var(--ui);color:var(--ink);margin:0 0 7px;text-align:center}
+#tutorialCopy{font:400 13px/1.6 var(--ui);color:var(--muted);text-align:center;margin:0 0 10px}
+.top10-tutor-controls{display:flex;align-items:center;gap:8px;margin-top:16px}.top10-tutor-controls #tutorialStep{margin-right:auto;font:500 11px var(--ui);color:var(--muted)}
+.top10-tutor-controls button{padding:8px 13px;border-radius:999px;font:600 12px var(--ui)}#tutorialNext{background:var(--brand);color:var(--button-ink);border-color:var(--brand)}
+#challengeNote{display:block;font:400 11px/1.5 var(--ui);color:var(--muted);text-align:center}
+
+/* CKB TOP 10 RESULTS V4 */
+#results{display:flex;flex-direction:column;gap:24px}
+#results .top10-banner{margin:0;text-align:left;box-shadow:none}
+#results .category h2{font:400 clamp(24px,3.2vw,36px)/1.2 var(--display);margin:7px 0 0}
+#results .result-kicker{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#results .result-badge{font:600 10px var(--ui);text-transform:uppercase;letter-spacing:.06em;padding:5px 9px;border:1px solid color-mix(in srgb,var(--brand) 30%,var(--line));background:color-mix(in srgb,var(--brand) 10%,var(--panel));color:var(--brand);border-radius:99px}
+#results .strike-dot.used{background:var(--red);color:var(--panel);border-color:var(--red)}
+#results #endstrikecount{font:600 12px var(--mono);color:var(--red)}
+#results .result-workspace{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start;gap:20px}
+#results .result-left{display:grid;gap:20px;min-width:0}
+#results .result-card{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:var(--shadow)}
+#results .result-card h3{font:600 16px/1.3 var(--ui);margin:0;color:var(--ink)}
+#results .result-card .result-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#results .result-card .result-heading small{font:500 11px/1.4 var(--ui);color:var(--muted)}
+#results .result-scoreline{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+#results .result-tag{font:600 11px/1.4 var(--ui);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+#results .score{font:700 32px/1.2 var(--mono);color:var(--brand);letter-spacing:-.04em;margin:4px 0 0}
+#results .score small{font:600 22px/1.2 var(--mono);color:var(--brand)}
+#results .result-completion{text-align:right}
+#results .result-completion b{display:block;font:700 29px/1.2 var(--mono);color:var(--ink)}
+#results .result-completion span{font:400 12px var(--ui);color:var(--muted)}
+#results .result-mode-line{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:14px 0;padding:12px 0;border-block:1px solid var(--line);font:400 12px var(--ui);color:var(--muted)}
+#results .result-mode-line strong{font:600 12px var(--mono);color:var(--ink)}
+#results .result-mode-line #resultStrikes{color:var(--red)}
+#results .result-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:11px}
+#results .result-metrics>div{min-width:0;padding:9px 7px;text-align:left;background:var(--alt);border:1px solid var(--line);border-radius:9px;font:500 10px/1.4 var(--ui);color:var(--muted)}
+#results .result-metrics strong{display:block;margin-top:5px;font:700 17px/1.2 var(--mono);color:var(--brand)}
+#results #percentile{color:var(--green)}
+#results #perfectRate{color:var(--ink)}
+#results .result-note{font:400 11px/1.45 var(--ui);color:var(--muted);margin:10px 0 0}
+#results .result-user-chip,#results .result-reveal-chip{font:600 11px var(--mono);padding:6px 9px;border-radius:99px;background:var(--alt);color:var(--brand);white-space:nowrap}
+#results .result-reveal-chip{background:var(--greenbg);color:var(--green)}
+#results .hist{height:145px;margin:14px 0 0;gap:5px;align-items:flex-end}
+#results .histitem{font:600 10px var(--mono);color:var(--muted);min-width:0}
+#results .histitem i{border-radius:5px 5px 0 0;background:var(--line);margin-bottom:7px;min-height:0}
+#results .histitem.current,#results .histitem.current i{color:var(--brand)}
+#results .histitem.current i{background:var(--brand)}
+#results .result-picks{display:grid;gap:9px;margin-top:12px}
+#results .result-pick{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--alt);border:1px solid var(--line);border-radius:10px;padding:10px}
+#results .result-pick.best{background:var(--greenbg);border-color:color-mix(in srgb,var(--green) 35%,var(--line))}
+#results .result-pick .result-tag{font-size:10px}
+#results .result-pick.best .result-tag,#results .result-pick.best>strong{color:var(--green)}
+#results .result-pick.worst .result-tag{color:var(--red)}
+#results .result-pick-name{display:block;font:600 12px/1.4 var(--ui);overflow-wrap:anywhere}
+#results .result-pick>strong{font:700 17px var(--mono);white-space:nowrap}
+#results .resultboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:8px;margin:15px 0 0}
+#results .result-answer{display:grid;grid-template-columns:16px 33px minmax(0,1fr);align-items:center;gap:6px;border:1px solid var(--line);background:var(--alt);border-radius:10px;padding:9px 7px;min-width:0;min-height:81px}
+#results .result-answer.found{background:var(--greenbg);border-color:color-mix(in srgb,var(--green) 40%,var(--line))}
+#results .result-answer .rank{font:700 13px var(--mono);color:var(--muted)}
+#results .result-answer.found .rank{color:var(--green)}
+#results .result-answer .art{width:33px;height:33px;grid-row:auto}
+#results .result-answer .art img{object-fit:contain;object-position:center bottom;width:100%;height:100%;display:block}
+#results .result-answer .name{font:600 12px/1.3 var(--ui);overflow-wrap:anywhere;color:var(--ink)}
+#results .result-answer .answer-meta{display:flex;flex-wrap:wrap;gap:2px 7px;font:500 10px/1.3 var(--mono);color:var(--muted);margin-top:3px}
+#results .result-answer .answer-status{font:600 10px/1.4 var(--ui);color:var(--red)}
+#results .result-answer.found .answer-status{color:var(--green)}
+#results .result-answer .answer-rate{font:500 10px var(--ui);color:var(--muted)}
+#results .result-actions{border-top:1px solid var(--line);margin-top:16px;padding-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#results .result-actions button{padding:10px 8px;border-radius:999px;font:600 13px var(--ui);background:var(--alt);border:1px solid var(--line);color:var(--ink)}
+#results .result-actions .primary{background:var(--brand);border-color:var(--brand);color:var(--button-ink)}
+#results #nextDaily{font:600 12px var(--mono);color:var(--muted);text-align:center;margin:12px 0 0}
+#results .score-pop #endFound{animation:score-reveal .45s both}
+@media(max-width:940px){#results .result-workspace{grid-template-columns:minmax(0,1fr);gap:14px}#results .result-left{grid-template-columns:1fr 1fr;gap:14px}#results .result-left .result-card:first-child{grid-row:span 2}#results .result-card{padding:16px}#results .result-answer{grid-template-columns:20px 40px minmax(0,1fr);padding:10px}#results .result-answer .art{width:40px;height:40px}}
+@media(max-width:620px){#results{gap:14px}#results .result-left{grid-template-columns:1fr}#results .result-left .result-card:first-child{grid-row:auto}#results .resultboard{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}#results .result-answer{min-height:60px}#results .result-answer .name{font-size:13px}}
+@media(prefers-reduced-motion:reduce){#results .score-pop #endFound{animation:none}}
+
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cantata+One&family=Poppins:wght@400;500;600;700&family=Source+Code+Pro:wght@500;600;700&display=swap" rel="stylesheet"></head><body><main>
 <header>
 <a class="icon" href="index.html" title="CKBsports home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg></a>
-<div class="brand"><div class="brandname"><span class="dots"><i></i><i></i></span>CKBSPORTS</div><h1>Top <span>10</span></h1></div>
+<div class="brand"><div class="brandname"><span class="dots"><i></i><i></i></span>CKBSPORTS</div><h1>NBA Top <span>10</span></h1></div>
 <div class="icons"><button class="icon" id="help" aria-label="How to play"><svg viewBox="0 0 24 24"><path d="M9 8a3 3 0 1 1 5 2.2c-1.2.9-2 1.4-2 3.3"/><path d="M12 18h.01"/></svg></button><button class="icon" id="theme" aria-label="Toggle light or dark mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button><button class="icon" id="menu" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div>
 </header>
 <section class="panel">
 <div class="topline"><span id="dateLabel">NBA · Daily</span><button class="linkbtn" id="todaybutton" hidden>Today’s challenge</button></div>
 <div id="play">
-<div class="category"><div class="eyebrow">Name the top ten</div><h2 id="question">Loading challenge…</h2></div>
-<div class="progress-head"><span>Found <span class="num" id="count">0/10</span></span></div>
-<div class="bar" role="progressbar" aria-label="Correct answers" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><i id="fill"></i></div>
-<form id="guessform"><input id="entry" disabled aria-label="Player name" placeholder="Enter a player name..." autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go"><button class="submit" id="submit" type="submit" disabled>Guess</button></form>
+<section class="top10-banner"><div class="top10-banner-top"><div class="category"><div class="eyebrow">Name the top ten</div><h2 id="question">Loading challenge…</h2></div><div class="top10-counters"><div class="top10-stat"><span class="statlabel">Found</span><span class="num" id="count">0/10</span></div><div class="top10-stat" aria-label="Strikes used"><div class="top10-strike-head"><span class="statlabel">Strikes</span><span id="strikecount">0 / 3</span></div><div class="strike-dots" id="strikeDots" aria-hidden="true"><span class="strike-dot">×</span><span class="strike-dot">×</span><span class="strike-dot">×</span></div></div></div></div><div class="bar" role="progressbar" aria-label="Correct answers" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><i id="fill"></i></div></section>
+<div class="top10-controls"><form id="guessform"><input id="entry" disabled aria-label="Player name" placeholder="Enter a player name..." autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go"><button class="submit" id="submit" type="submit" disabled>Guess</button></form><button type="button" id="expertToggle" aria-pressed="false" disabled aria-label="Expert mode, hide team clues"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/><path class="expert-offmark" d="M4 3 20 21"/></svg>Expert Mode <span id="expertStatus">OFF</span></button></div>
 <div id="feedback" role="status" aria-live="polite"></div>
 <div class="board" id="board" aria-label="Ranked answer list"></div>
 <div class="actions"><button class="linkbtn" id="giveup" disabled>Finish &amp; reveal answers</button></div>
 </div>
 <div id="results" hidden>
-<div class="summary"><div class="eyebrow" id="endlabel">Challenge complete</div><div class="score" id="score"></div><span class="pill" id="tier"></span><h2 id="endquestion"></h2><p id="enddetail"></p></div>
-<div class="bar" aria-hidden="true"><i id="endfill"></i></div>
-<div class="community"><section><h3>Community results</h3><div class="percentile" id="percentile"></div><div class="commcaption">of players beaten or tied</div><div class="metrics"><div>Daily average<strong id="average"></strong></div><div>Vs. average<strong id="delta"></strong></div></div></section><section><h3>Score distribution</h3><div class="commcaption" id="communityStatus" role="status">Loading community results…</div><div id="hist" class="hist"></div></section></div>
-<div class="resulttop">Complete rankings <small id="guesslabel">Community guess rates</small></div>
-<div class="board resultboard" id="resultboard"></div>
-<div class="actions"><button class="primary" id="share">Share results</button></div><div id="sharestatus" class="fineprint" role="status"></div>
+<section class="summary top10-banner">
+<div class="top10-banner-top"><div class="category"><div class="result-kicker"><span class="eyebrow">Name the top ten</span><span class="result-badge" id="endlabel">Final result</span></div><h2 id="endquestion"></h2></div>
+<div class="top10-counters"><div class="top10-stat"><span class="statlabel">Found</span><span class="num" id="endFound">0 / 10</span></div><div class="top10-stat"><div class="top10-strike-head"><span class="statlabel">Strikes</span><span id="endstrikecount">0 / 3</span></div><div class="strike-dots" id="endStrikeDots" aria-hidden="true"></div></div></div></div>
+<div class="bar" role="progressbar" aria-label="Correct answers" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><i id="endfill"></i></div>
+</section>
+<div class="result-workspace">
+<div class="result-left">
+<section class="result-card">
+<div class="result-scoreline"><div><div class="result-tag">Your score</div><div class="score" id="score"></div><div class="result-note" id="tier"></div></div><div class="result-completion"><b id="completion"></b><span>Completion</span></div></div>
+<div class="result-mode-line"><span>Expert Mode: <strong id="resultMode"></strong></span><span>Strikes Used: <strong id="resultStrikes"></strong></span></div>
+<div class="result-heading"><h3>Community results</h3><small id="communityCount"></small></div>
+<div class="result-metrics"><div>Avg. found<strong id="average">—</strong></div><div>Beat / tied<strong id="percentile">—</strong></div><div>10/10 rate<strong id="perfectRate">—</strong></div></div>
+<p class="result-note" id="communityStatus" role="status"></p><p class="result-note">Combined across modes and historical rules.</p>
+</section>
+<section class="result-card"><div class="result-heading"><h3>Score distribution</h3><span class="result-user-chip" id="yourScore"></span></div><div class="hist" id="hist" aria-label="Community score distribution"></div><p class="result-note" id="histNote"></p></section>
+<section class="result-card"><h3>Pick highlights</h3><div class="result-picks" id="pickHighlights"></div></section>
 </div>
-<p class="fineprint" id="source"></p>
+<section class="result-card">
+<div class="result-heading"><h3>Complete rankings</h3><span class="result-reveal-chip" id="enddetail"></span></div>
+<div class="board resultboard" id="resultboard"></div>
+<p class="result-note" id="guesslabel"></p>
+<div class="result-actions"><button id="share" type="button">Share result</button><button class="primary" id="openArchive" type="button">Play archive</button></div>
+<p id="nextDaily"></p><div id="sharestatus" class="fineprint" role="status"></div>
+</section></div>
+</div>
+<p class="fineprint" id="source"></p><section class="top10-guide" aria-label="Game instructions"><div><h3>How to play Top 10</h3><p>Name the ten players in the ranking in any order. Each wrong answer costs one of your three strikes. Finish all ten or reveal your result when you run out of strikes.</p></div><div><h3>Expert mode</h3><p>Hide team logos and other team clues before your first guess for a tougher challenge. Correct answers still reveal the player and their statistic. There is no time limit.</p></div></section>
 </section>
 </main>
-<dialog id="helpdialog"><h3>How to play</h3><ul><li>Name all ten players in today's ranking. Answer in any order.</li><li>The logo represents the team or franchise for that challenge, not necessarily the player's current team. Season rankings use regular-season totals, not per-game averages.</li><li>Type a first, last or full name and press Enter. Ambiguous names need more detail.</li><li>No time limit or wrong-guess penalty. Your progress is saved on this device.</li><li>Complete all ten or choose to finish and see the full ranking.</li></ul><p>Only today’s completed challenge can contribute to community results. Previous days are available in the archive. <span id="challengeNote"></span></p><div class="actions"><button data-close>Got it</button></div></dialog>
+<dialog id="helpdialog"><div class="top10-tutor-head"><h3>How to play</h3><button id="tutorialSkip" type="button">Skip</button></div><div id="tutorialArt" class="top10-tutor-art"></div><h2 id="tutorialTitle"></h2><p id="tutorialCopy"></p><span id="challengeNote"></span><div class="top10-tutor-controls"><span id="tutorialStep"></span><button id="tutorialBack" type="button">Back</button><button id="tutorialNext" type="button">Next</button></div></dialog>
 <dialog id="settings"><h3>Settings</h3><div class="settingsrow"><span>Appearance</span><button id="themesetting"></button></div><div class="settingsrow"><span>Correct answer sound</span><button id="soundsetting"></button></div><div class="settingsrow"><span>Daily archive</span><select id="archive" aria-label="Daily archive"></select></div><div class="settingsrow"><span>Personal records</span><button id="recordsButton">View</button></div><div class="settingsrow"><span>Privacy &amp; community</span><button id="privacyPrefs">Settings</button></div><p>Daily results and preferences are saved on this device.</p><div class="actions"><button data-close>Close</button></div></dialog>
 <dialog id="finishdialog"><h3>Reveal the answers?</h3><p>Finish this attempt and view the entire ranking. You won't be able to add more answers to this attempt.</p><div class="actions"><button data-close>Keep playing</button><button class="primary" id="confirmfinish">Finish</button></div></dialog>
 <dialog id="records"><h3>Personal records</h3><div id="recordstats"></div><div class="actions"><button data-close>Close</button></div></dialog>
-<script src="nba-top-10.js?v=headshots-v1" defer></script></body></html>
+<script src="nba-top-10.js?v=arena-results-v4" defer></script></body></html>
