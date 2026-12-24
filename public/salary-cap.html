@@ -76,7 +76,14 @@ html[data-theme=dark] .cap-end-grade{background:#a8a4ff;color:#1e009f}
 @media(max-width:820px){.cap-end{gap:13px}.cap-end .cap-end-card{padding:14px;border-radius:14px;gap:12px}.cap-end .cap-end-summary{padding:10px;gap:10px}.cap-end-hero{padding:15px;gap:13px;border-radius:12px}.cap-end-hero-body{flex-wrap:wrap;align-items:flex-start;gap:12px}.cap-end-score-wrap{width:100%;justify-content:flex-start}.cap-end-score{font-size:28px}.cap-end-workspace{grid-template-columns:1fr;gap:12px}.cap-end-stack{gap:12px}.cap-end-line{grid-template-columns:30px minmax(0,1fr) minmax(0,1fr);gap:5px}.cap-end-cell{padding:8px 6px;flex-wrap:wrap}.cap-end-cell-stat{margin-left:auto}.cap-end-line-head{font-size:9px}.cap-end-slot{font-size:11px}.cap-end-statstrip small{font-size:9px}.cap-end-statstrip strong{font-size:clamp(18px,4vw,25px)}}
 @media(max-width:370px){.cap-end-cell b{font-size:11px}.cap-end-cell small{font-size:10px}.cap-end-cell strong{font-size:13px}.cap-end .cap-end-card{padding:11px}.cap-end-hero{padding:12px}.cap-end-grade{width:44px;height:44px}.cap-end-score{font-size:25px}}
 
-</style></head>
+</style><style id="ckb-result-portraits-v1">
+.cap-end .cap-end-cell:not(.cap-end-empty){display:grid;grid-template-columns:38px minmax(0,1fr) auto;justify-content:initial;gap:8px}
+.cap-end .cap-end-cell .cap-end-avatar{width:38px;height:38px;border-radius:8px;align-self:center}
+.cap-end .cap-end-cell .cap-end-avatar img{display:block;visibility:visible;opacity:1;object-position:center bottom;object-fit:contain}
+.cap-end .cap-end-cell-name{min-width:0}
+@media(max-width:820px){.cap-end .cap-end-cell:not(.cap-end-empty){grid-template-columns:32px minmax(0,1fr);gap:5px}.cap-end .cap-end-cell .cap-end-avatar{width:32px;height:34px}.cap-end .cap-end-cell-stat{grid-column:2;justify-self:start;margin-left:0}.cap-end .cap-end-cell.cap-end-empty .cap-end-cell-stat{grid-column:auto}}
+</style>
+</head>
 <body><main>
 <header><a class="icon home" href="index.html" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10h-7v-7h-4v7H3z"/></svg></a><div class="brand">CKBSPORTS</div><h1>Salary <span>Cap</span></h1><div class="tools"><button class="icon" id="help" aria-label="How to play">?</button><button class="icon" id="theme" aria-label="Toggle light/dark mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button><button class="icon" id="settings" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div></header>
 <div class="previewline"><div class="eyebrow">NFL · DAILY</div><div class="controls"><div class="mode"><button id="daily" data-kind="daily" class="active">Daily</button><button id="unlimited" data-kind="unlimited">Unlimited</button></div><select id="sample" aria-label="Daily archive" hidden></select></div></div>
@@ -196,7 +203,7 @@ function capEndTrends(){
 }
 function capEndCell(x,matched,optimal=false){
  if(!x)return '<div class="cap-end-cell cap-end-empty"><div><b>Unfilled slot</b><small>0 '+esc(c.unit)+'</small></div><strong>0</strong></div>';
- return '<div class="cap-end-cell '+(matched&&!optimal?'cap-end-match':'')+'"><div class="cap-end-cell-name"><b>'+esc(x.name)+'</b><small>'+esc(x.team)+' · $'+x.price+'M</small></div><span class="cap-end-cell-stat"><strong>'+stat(x.value)+'</strong>'+(matched&&optimal?'<span aria-label="Matched optimal choice" class="cap-end-check">✓</span>':'')+'</span></div>';
+ return '<div class="cap-end-cell '+(matched&&!optimal?'cap-end-match':'')+'"><span class="cap-end-avatar">'+photo(x)+'</span><div class="cap-end-cell-name"><b>'+esc(x.name)+'</b><small>'+esc(x.team)+' · $'+x.price+'M</small></div><span class="cap-end-cell-stat"><strong>'+stat(x.value)+'</strong>'+(matched&&optimal?'<span aria-label="Matched optimal choice" class="cap-end-check">✓</span>':'')+'</span></div>';
 }
 function results(){
  const t=total(state.picks),s=score(t,state.picks.length),g=grade(s),spent=cost(state.picks),valueWinner=c.players.reduce((a,b)=>b.value/b.price>a.value/a.price?b:a);
