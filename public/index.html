@@ -113,7 +113,7 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 8
 
 
 @container (max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}.grid.hub{grid-template-columns:repeat(2,1fr)}}
-@container (max-width:680px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}.desc{display:none}.btn.ghost span{display:none}}
+@container (max-width:680px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}.desc{font-size:12px;display:block}.btn.ghost span{display:none}}
 @container (max-width:380px){.body{padding:11px}.title{font-size:15px}.btn{height:36px;font-size:13px}}
 
 /* Thumbnails art */
@@ -270,26 +270,26 @@ const icons={
 };
 icons.home='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>';
 const sports=[{id:'home',name:'Home',live:true,hub:true},{id:'nfl',name:'NFL',live:true},{id:'nba',name:'NBA',live:true},{id:'mlb',name:'MLB'},{id:'soccer',name:'Soccer'}];
-const HUB_LIMIT=4;
+const HUB_LIMIT=7;
 const person='<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg>';
 const games=[
-  {id:'one-has-to-go',name:'One Has To Go',desc:'Eliminate players one by one until only the best remains.',c:'--g1',pos:[],
+  {id:'one-has-to-go',name:'One Has To Go',desc:"Eliminate 11 players to answer the daily debate.",c:'--g1',pos:[],
    art:`<div class="art ohtg"><div class="pcard">${person}</div><div class="pcard">${person}</div><div class="pcard">${person}</div></div>`},
-  {id:'stat-sniper',name:'Stat Sniper',desc:'Pick players to hit an exact statistical target.',c:'--g2',pos:[],
+  {id:'stat-sniper',name:'Stat Sniper',desc:"Get close to the target without going over.",c:'--g2',pos:[],
    art:`<div class="art target"><svg viewBox="0 0 120 120" fill="none"><circle cx="54" cy="66" r="44" fill="var(--thumb-paper)"/><circle cx="54" cy="66" r="44" stroke="currentColor" stroke-opacity=".35" stroke-width="3"/><circle cx="54" cy="66" r="29" stroke="currentColor" stroke-opacity=".55" stroke-width="7"/><circle cx="54" cy="66" r="11" fill="currentColor" fill-opacity=".75"/><path d="M54 66L104 16" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M86 14h20v20" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`},
-  {id:'start-bench-cut',name:'Start Bench Cut',desc:'Decide who you start, bench and cut in every matchup.',c:'--g3',pos:[],
+  {id:'start-bench-cut',name:'Start Bench Cut',desc:"Give three players three different roles.",c:'--g3',pos:[],
    art:`<div class="art"><div class="sbc"><div>START</div><div>BENCH</div><div>CUT</div></div></div>`},
-  {id:'salary-cap',name:'Salary Cap',desc:'Draft the best roster under a $100M cap.',c:'--g4',pos:[],
+  {id:'salary-cap',name:'Salary Cap',desc:"Build a five-player roster under today\u2019s cap.",c:'--g4',pos:[],
    art:`<div class="art"><div class="cap"><b>$100M</b><div class="meter"><i></i><i></i><i></i><i></i></div></div></div>`},
-  {id:'connections',name:'NFL Connections',desc:'Find four groups of four connected players.',c:'--g5',pos:[],
+  {id:'connections',name:'NFL Connections',desc:"Sort 16 players into four hidden groups.",c:'--g5',pos:[],
    art:`<div class="art"><div class="conn">${'aaaabbbbccccdddd'.split('').map((x,i)=>`<i class="${i<4?x:''}"></i>`).join('')}</div></div>`},
-  {id:'name-rush',name:'Name Rush',desc:'Name as many qualifying players as you can in 60s.',c:'--g6',pos:[],
+  {id:'name-rush',name:'Name Rush',desc:"Race the clock to name players in 60 seconds.",c:'--g6',pos:[],
    art:`<div class="art"><div class="rush"><div class="h"><span>FOUND 8/20</span><span class="mono">0:32</span></div><div class="b"><i></i></div><div class="in"></div><div class="row"><i></i><i></i></div></div></div>`},
-  {id:'top-10',name:'NFL Top 10',desc:'Complete a ranked list of ten players.',c:'--g7',pos:[],
+  {id:'top-10',name:'NFL Top 10',desc:"Find ten NFL leaders before three strikes.",c:'--g7',pos:[],
    art:`<div class="art"><div class="top"><div class="h"><span>TOP 10</span><span>6/10</span></div><div class="cols">${[1,1,1,0,1,1,0,1,0,0].map(f=>`<i class="${f?'f':''}"></i>`).join('')}</div></div></div>`}
 ].map(g=>({...g,sport:"nfl"}));
-games.push({id:"nba-top-10",sport:"nba",name:"NBA Top 10",desc:"Complete a ranked list of ten NBA players.",c:"--g7",pos:[],art:games.find(g=>g.id==="top-10").art});
-games.push({id:"nba-one-has-to-go",sport:"nba",name:"NBA One Has To Go",desc:"Eliminate NBA players until only your pick remains.",c:"--g1",pos:[],art:games.find(g=>g.id==="one-has-to-go").art});
+games.push({id:"nba-top-10",sport:"nba",name:"NBA Top 10",desc:"Name the NBA top ten with or without team clues.",c:"--g7",pos:[],art:games.find(g=>g.id==="top-10").art});
+games.push({id:"nba-one-has-to-go",sport:"nba",name:"NBA One Has To Go",desc:"Compare NBA players across positions in a 12-player debate.",c:"--g1",pos:[],art:games.find(g=>g.id==="one-has-to-go").art});
 const check='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>';
 const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const inf='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6.5 8.5C3 8.5 3 15.5 6.5 15.5S11 12 12 12s2 3.5 5.5 3.5 3.5-7 0-7S13 12 12 12 10 8.5 6.5 8.5z"/></svg>';
@@ -353,11 +353,11 @@ const plural=n=>`${n} game${n===1?'':'s'}`;
 
 function hubSection(s,offset){
   const all=gamesFor(s.id);
-  const pick=[...all.filter(g=>!isDone(g)),...all.filter(isDone)].slice(0,HUB_LIMIT);
-  return `<section class="hub-sec" aria-labelledby="h-${s.id}">
+  const pick=[...all.filter(g=>!isDone(g)),...all.filter(isDone)];
+  return `${offset===0?'<h1 style="font-size:clamp(20px,3vw,28px);margin:12px 0">Daily NFL &amp; NBA games</h1>':""}<section class="hub-sec" aria-labelledby="h-${s.id}">
     <div class="sec-head">
       <h2 id="h-${s.id}"><span class="sic" aria-hidden="true">${icons[s.id]}</span>${s.name} <span>&middot; ${plural(all.length)}</span></h2>
-      <button class="view-all" data-s="${s.id}" aria-label="View all ${s.name} games">View all ${arrow}</button>
+      <button class="view-all" data-s="${s.id}" aria-label="Filter ${s.name} games">Filter games ${arrow}</button>
     </div>
     <div class="grid-wrap"><div class="grid hub">${pick.map((g,i)=>tile(g,offset+i)).join('')}</div></div>
   </section>`;
