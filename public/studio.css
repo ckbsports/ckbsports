@@ -101,3 +101,5 @@ html[data-game] #bar2 > div > :is(h1,small) {
 }
 html[data-game] #bar2 > div > h1 {letter-spacing:-.055em;font-weight:800}
 html[data-game] #bar2 > div > small {letter-spacing:.16em}
+
+.hub2 a,.options2 a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;color:inherit;text-decoration:none;border:1px solid transparent;border-radius:10px;font-weight:700}.hub2 a[aria-current]{background:var(--panel,#8882);border-color:var(--line,#8884)}.hub2{gap:6px;flex-wrap:nowrap}.options2 a{justify-content:start;border-color:var(--line,#8884)}@media(max-width:480px){.hub2 a{font-size:12px;padding:8px 10px}}

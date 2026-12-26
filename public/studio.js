@@ -14,14 +14,13 @@ const g=games[slug],home=slug==='index',read=k=>{try{return localStorage.getItem
 const root=document.documentElement
 function colors(){root.dataset.studio=read('ckbGameTheme')==='light'?'light':'dark'}
 colors();document.addEventListener('click',()=>setTimeout(colors),true)
-const nav='<button data-view="records">Personal records</button><button data-view="archive">Daily archive</button><button data-view="insights">Community insights</button><button data-view="feedback">Feedback</button>'
+const nav='<a href="/">Games</a><a href="/insights">Insights</a><a href="/records">Records</a><a href="/archive">Archive</a><button data-view="feedback">Feedback</button>' 
 const modal=document.createElement('dialog');modal.id='studio';document.body.append(modal)
 const close='<button class="x2" aria-label="Close" data-close>×</button>'
 function show(title,content){modal.innerHTML=close+'<small>CKBSPORTS</small><h2>'+title+'</h2>'+content;if(!modal.open)modal.showModal();modal.scrollTop=0;modal.querySelector('button').focus()}
 const now=()=>new Date(Date.now()-5*36e5).toISOString().slice(0,10)
 const fmt=d=>new Date(d+'T12:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})
 const label=k=>(k.includes('one-has')?(k.startsWith('nba')?'NBA · ':'NFL · '):'')+games[k][0]
-if(home){const n=document.createElement('nav');n.className='hub2';n.innerHTML=nav;q('header').after(n)}
 const footer=document.createElement('div');footer.className='foot2';footer.innerHTML='<a href="/">Games</a>'+['About','Contact','Privacy','Cookies','Terms','Credits'].map(x=>'<a href="/'+x.toLowerCase()+'">'+x+'</a>').join('')+'<button data-view="feedback">Feedback</button><button data-view="privacy">Privacy settings</button>'
 if(g||home){document.querySelectorAll('.ckb-site-links').forEach(el=>el.hidden=true);document.body.append(footer)}
 const theme={'stat-sniper':'themeToggle','start-bench-cut':'themeTop','one-has-to-go':'quickTheme'}[slug]||'theme'
@@ -122,4 +121,11 @@ document.addEventListener('click',async e=>{
  }catch{list.textContent='Community results are temporarily unavailable.'}}
 
 })
+
+if(home){
+ const feedbackFromLink=()=>{if(location.hash==='#feedback'){const button=document.querySelector('.foot2 button[data-view="feedback"]');if(button){button.click();history.replaceState(history.state,'',location.pathname+location.search)}}};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',feedbackFromLink,{once:true});else feedbackFromLink();
+ window.addEventListener('hashchange',feedbackFromLink);
+}
+
 })()

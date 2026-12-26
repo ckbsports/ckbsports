@@ -12,7 +12,10 @@ const dayNumber=d=>Math.round((Date.parse(d+'T00:00:00Z')-Date.parse(cutover+'T0
 const mod=(a,b)=>((a%b)+b)%b;
 // Keep the 2016–2026 rotation frozen. Add future seasons via a new version of these rules.
 const bands=[[2024,2025,2026],[2020,2021,2022,2023],[2016,2017,2018,2019]], weights=[0,1,0,2,1,0,1,2,0,1,0,2,1,0,1,0,2,1,0,0];
-const dailyYear=(day,game)=>{const n=dayNumber(day)+(game==='cap'?7:0);const band=bands[weights[mod(n,20)]];return band[mod(hash('year-v1|'+day+'|'+game),band.length)]};
+// V2 affects only NEW daily Stat Sniper challenges. Preserve all published dates,
+ // Salary Cap's original rules and unlimited's full historical season pool.
+const sniperRecentStart='2026-12-27',sniperRecentYears=[2021,2022,2023,2024,2025,2026];
+const dailyYear=(day,game)=>{const n=dayNumber(day)+(game==='cap'?7:0);const band=bands[weights[mod(n,20)]];const original=band[mod(hash('year-v1|'+day+'|'+game),band.length)];if(game==='sniper'&&day>=sniperRecentStart&&original<2021)return sniperRecentYears[mod(hash('sniper-year-v2|'+day),sniperRecentYears.length)];return original};
 function rows(snapshot,pos,field,positive=false){const idx=data.fields.indexOf(field)+2;if(idx<2)return [];return snapshot.pools[pos].filter(row=>Number.isFinite(row[idx])&&row[idx]>=(positive?0.00001:0)).map(row=>({name:row[0],team:row[1],pos,yards:field==='fantasy_points_ppr'?Math.round(row[idx]*100):row[idx]}));}
 function options(game,pos){return game==='cap'?Object.keys(objectives):cats[pos]}
 function available(snapshot,game,pos,cat){if(!snapshot)return false;if(game==='cap')return positions.every((p,i)=>rows(snapshot,p,objectives[cat].fields[i],true).length>=(p==='QB'?5:6));const a=rows(snapshot,pos,cat);return a.length>=21&&a.filter(p=>p.yards>0).length>=10&&new Set(a.map(p=>p.yards)).size>=3;}

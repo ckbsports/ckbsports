@@ -7,7 +7,7 @@ function read(k,def){try{return JSON.parse(localStorage.getItem(KEY+k))??def}cat
 function write(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch{}}
 function safeGet(k){try{return localStorage.getItem(k)}catch{return null}}
 function safeSet(k,v){try{localStorage.setItem(k,v)}catch{}}
-let mode=new URLSearchParams(location.search).get('mode')==='unlimited'?'unlimited':'daily',group='mixed',activeDay=dayNow(),state,busy=false,toastTimer,communityToken=0;
+let mode=new URLSearchParams(location.search).get('mode')==='unlimited'?'unlimited':'daily',group='mixed',activeDay=window.ckbArchiveDay||dayNow(),state,busy=false,toastTimer,communityToken=0;
 if(activeDay<LAUNCH_DAY)mode='unlimited';
 function slot(){return mode==='daily'?'-daily-'+activeDay+'-ALL':'-unlimited-'+group}
 function pos(){return group==='mixed'?'ALL':group}
@@ -27,7 +27,7 @@ function valid(s){
  return s.active.length>=1&&s.active.length<=4&&s.done===(s.active.length===1)&&union.length===12&&new Set(union).size===12&&union.every(id=>P.has(id)&&s.all.includes(id))&&s.undo.every(z=>z&&[z.active,z.deck,z.out].every(Array.isArray)&&[...z.active,...z.deck,...z.out].length===12&&new Set([...z.active,...z.deck,...z.out]).size===12&&[...z.active,...z.deck,...z.out].every(id=>s.all.includes(id)));
 }
 function load(force=false){
- busy=false;communityToken++;if(mode==='daily'){activeDay=dayNow();group='mixed';if(activeDay<LAUNCH_DAY){mode='unlimited';toast('Daily challenges begin '+LAUNCH_DAY)}}
+ busy=false;communityToken++;if(mode==='daily'){activeDay=window.ckbArchiveDay||dayNow();group='mixed';if(activeDay<LAUNCH_DAY){mode='unlimited';toast('Daily challenges begin '+LAUNCH_DAY)}}
  const old=read(slot(),null);state=(!force||mode==='daily')&&valid(old)?old:fresh();render();
 }
 function extra(){return {puzzle_date:mode==='daily'?activeDay:undefined,stat_category:SAMPLES[state.promptIndex].tag,era:SAMPLES[state.promptIndex].type}}
@@ -35,9 +35,9 @@ function persist(){
  const done=state.active.length===1;
  if(done&&!state.done){state.done=true;state.at=new Date().toISOString()}
  write(slot(),state);
- if(done&&mode==='daily'&&state.at&&dayNow(Date.parse(state.at))===activeDay){
-  const h=read('-history',[]),records=Array.isArray(h)?h:[];
-  if(!records.some(r=>r.date===activeDay))write('-history',[...records,{kind:'daily',mode:'ALL',date:activeDay,at:state.at}].slice(-365));
+ if(done&&state.at){
+ const records=read('-history',[]),date=mode==='daily'?activeDay:dayNow(Date.parse(state.at)),kind=mode==='daily'&&dayNow(Date.parse(state.at))!==activeDay?'archive':mode;
+ if(!records.some(r=>r.id===state.runId||kind==='daily'&&r.kind==='daily'&&r.date===date))write('-history',[...records,{id:state.runId,kind,mode:'ALL',date,at:state.at,winner:P.get(state.active[0])?.name}].slice(-365));
  }
  window.ckbAnalytics?.observe(state.runId,mode,pos(),state.out.length,done,undefined,undefined,extra());
 }
@@ -101,7 +101,7 @@ function renderResult(){
  $('result').innerHTML='<div class="hero">'+card(win,0,true)+'</div><div class="result-columns'+(mode==='unlimited'?' solo':'')+'"><div class="nba-result-left"><section class="panel"><h3>'+(p.negative?'Top five matching your prompt':'Your remaining top five')+'</h3><div class="ranking">'+top+'</div></section><section class="nba-result-actions" id="resultActions"><div class="result-actions"><button class="btn secondary" id="share">Share Result</button>'+(mode==='unlimited'?'<button class="btn primary" id="again">Play Again</button>':'')+'<button class="btn '+(mode==='daily'?'primary':'nba-play-daily secondary')+'" id="switchResult">'+(mode==='daily'?'Play Unlimited':'Play Daily')+'</button></div></section></div>'+results+'</div><details class="full-order"><summary>View full rankings</summary><ol>'+order.map(id=>'<li>'+esc(P.get(id).name)+'</li>').join('')+'</ol></details>';
  $('share').onclick=shareResult;if(mode==='unlimited')$('again').onclick=()=>load(true);$('switchResult').onclick=()=>switchMode(mode==='daily'?'unlimited':'daily');if(mode==='daily'){$('resultActions').append($('counter'));$('refreshCommunity').onclick=loadCommunity;loadCommunity()}updateCountdown();
 }
-function switchMode(m){if(busy||m===mode)return;mode=m;group='mixed';load()}
+function switchMode(m){if(busy||m===mode)return;if(window.ckbRouteGame?.(dayNow(),m))return;mode=m;group='mixed';load()}
 function newUnlimited(){if(busy)return;if(mode==='daily'){mode='unlimited';group='mixed'}load(true)}
 function theme(v){document.documentElement.classList.toggle('dark',v);safeSet('ckbGameTheme',v?'dark':'light');$('theme').innerHTML=v?'<svg viewBox="0 0 24 24"><path d="M20.4 15.1A8.7 8.7 0 0 1 8.9 3.6 9 9 0 1 0 20.4 15.1z"/></svg>':'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>';$('menuTheme').textContent=v?'Light mode':'Dark mode'}
 function toggleTheme(){theme(!document.documentElement.classList.contains('dark'))}
@@ -116,7 +116,7 @@ document.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>{if(busy||gro
 $('grid').onclick=e=>{const b=e.target.closest('[data-index]');if(b)eliminate(Number(b.dataset.index))};$('undo').onclick=undo;$('newgame').onclick=newUnlimited;
 $('help').onclick=()=>$('helpDialog').showModal();$('settings').onclick=()=>$('settingsDialog').showModal();$('theme').onclick=toggleTheme;$('menuTheme').onclick=toggleTheme;
 $('home').onclick=()=>{location.href='index.html'};$('menuNew').onclick=()=>{$('settingsDialog').close();newUnlimited()};
-$('privacy').onclick=()=>{$('settingsDialog').close();window.ckbOpenPrivacy?.()};$('newDaily').onclick=()=>{if(!busy){mode='daily';group='mixed';load()}};
+$('privacy').onclick=()=>{$('settingsDialog').close();window.ckbOpenPrivacy?.()};$('newDaily').onclick=()=>{if(!busy){if(window.ckbRouteGame?.(dayNow(),'daily'))return;mode='daily';group='mixed';load()}};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));document.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;if(/^[1-4]$/.test(e.key)&&state.active.length>1)eliminate(Number(e.key)-1)});
 window.addEventListener('storage',e=>{if(e.key==='ckbGameTheme')theme(e.newValue!=='light');if(e.key==='ckb-community-enabled-v1'&&state?.done&&mode==='daily')loadCommunity()});
 theme(safeGet('ckbGameTheme')!=='light');load();setInterval(updateCountdown,1000);

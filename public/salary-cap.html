@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en" data-theme="light">
-<head>
+<head><script src="/archive-context.js"></script>
 <script src="player-images-nfl.js?v=20261223"></script>
 <script src="player-headshots.js?v=20261223"></script>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NFL Salary Cap – Daily Football Roster Builder | CKBsports</title><meta name="description" content="Draft a five-player NFL lineup within the salary cap. New objectives daily, special challenges and community results."><link rel="canonical" href="https://ckbsports.app/salary-cap.html"><link rel="icon" href="/favicon.ico"><script src="analytics.js"></script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2251363825023188" crossorigin="anonymous"></script><script src="salary-cap-schedule.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NFL Salary Cap – Daily Football Roster Builder | CKBsports</title><meta name="description" content="Draft a five-player NFL lineup within the salary cap. New objectives daily, special challenges and community results."><link rel="canonical" href="https://ckbsports.app/salary-cap.html"><link rel="icon" href="/favicon.ico"><script src="analytics.js"></script><script>if(location.protocol==='https:'&&['ckbsports.app','www.ckbsports.app'].includes(location.hostname)){const ad=document.createElement('script');ad.async=true;ad.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2251363825023188";ad.crossOrigin='anonymous';document.head.append(ad)}</script><script src="salary-cap-schedule.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cantata+One&family=Poppins:wght@400;500;600;700&family=Source+Code+Pro:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}html{min-height:100%;color-scheme:light;--bg:#f2efe5;--paper:#fbf9f0;--alt:#eae6da;--ink:#292b25;--muted:#73736b;--line:#d8d4c9;--brand:#4c72af;--green:#387f60;--good:#dceade;--bad:#b36e62;--badbg:#f1e2da;--gold:#93650e;--goldbg:#eee3c5;--btn:#30352e;--btntext:#fffdf3;--shadow:0 4px 12px #292b2510}
@@ -111,7 +111,7 @@ const $=id=>document.getElementById(id),POS=['QB','RB','WR'],SLOTS={QB:1,RB:2,WR
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>n.toLocaleString('en-US'),read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const STORE='ckbsports-cap-v2',LEGACY='ckb-salary-cap-v7',today=()=>new Date(Date.now()-18000000).toISOString().slice(0,10),preview=new URLSearchParams(location.search).get('preview')==='1',cutover=DATA[0].day;
-let day=Math.max(0,DATA.findIndex(x=>x.day===today())),mode=new URLSearchParams(location.search).get('mode')==='unlimited'?'unlimited':'daily',c,state,legal,best,community,requestToken=0,runId='',sound=localStorage.getItem('ckbsports-sound-enabled')!=='off';
+let day=DATA.findIndex(x=>x.day===(window.ckbArchiveDay||today())),mode=new URLSearchParams(location.search).get('mode')==='unlimited'?'unlimited':'daily',c,state,legal,best,community,requestToken=0,runId='',sound=localStorage.getItem('ckbsports-sound-enabled')!=='off';
 const prefix=preview?STORE+'-test':STORE;
 const consent=()=>{try{return localStorage.getItem('ckb-community-enabled-v1')==='on'}catch{return false}};
 const testing=()=>preview||(location.protocol!=='https:'||!['ckbsports.app','www.ckbsports.app'].includes(location.hostname));
@@ -142,6 +142,16 @@ function makeUnlimited(){
 }
 function load(reset=false){
  requestToken++;community=null;
+ if(mode==='daily'&&day<0&&!preview){
+  const requested=window.ckbArchiveDay||today();
+  document.querySelector('.previewline .eyebrow').textContent='NFL · '+requested;
+  $('objective').hidden=true;$('game').hidden=true;
+  let unavailable=document.getElementById('capUnavailable');
+  if(!unavailable){unavailable=document.createElement('section');unavailable.id='capUnavailable';unavailable.className='panel';unavailable.style.cssText='max-width:720px;margin:30px auto;padding:24px;text-align:center';document.querySelector('.previewline').after(unavailable)}
+  unavailable.innerHTML='<h2>Daily challenge unavailable</h2><p>No Salary Cap challenge was published for '+requested+'.</p><p>'+ (DATA.some(x=>x.day===today())?'<a href="/salary-cap?mode=daily">Play today’s challenge</a> · ':'') +'<a href="/salary-cap?mode=unlimited">Play unlimited</a> · <a href="/archive">Daily archive</a></p>';
+  return;
+ }
+ if(preview&&day<0)day=0;
  if(mode==='daily'){c=DATA[day];if(!c||(!preview&&c.day>today())){mode='unlimited';load(true);return}}
  else{const saved=!reset&&read(prefix+'-unlimited');if(saved?.challenge?.players?.length===17&&saved.challenge.id?.startsWith('unlimited-'))c=saved.challenge;else makeUnlimited()}
  legal=allLineups();best=legal[0];if(!best){mode='unlimited';load(true);return}
@@ -256,15 +266,15 @@ function render(){
 function open(title,body){$('modalTitle').textContent=title;$('modalBody').innerHTML=body;if(!$('modal').open)$('modal').showModal()}
 function toast(t){$('toast').textContent=t;$('toast').hidden=false;setTimeout(()=>$('toast').hidden=true,2200)}
 async function share(){if(!testing())window.ckbAnalytics?.event('result_share_clicked',params());const s=score(total(state.picks),state.picks.length),txt='CKBsports · Salary Cap\n'+c.title+'\n'+s+'/1000 · '+grade(s)[1]+'\n$'+cost(state.picks)+'M / $'+c.cap+'M\nckbsports.app';try{if(navigator.share){await navigator.share({text:txt});return}await navigator.clipboard.writeText(txt);toast('Results copied')}catch{open('Share results','<textarea readonly style="width:100%;height:110px">'+esc(txt)+'</textarea>')}}
-function newUnlimited(){mode='unlimited';load(true);window.scrollTo({top:0,behavior:'smooth'})}
+function newUnlimited(){if(window.ckbRouteGame?.(today(),'unlimited'))return;if(!state){location.assign('/salary-cap?mode=unlimited');return;}mode='unlimited';load(true);window.scrollTo({top:0,behavior:'smooth'})}
 $('game').addEventListener('click',e=>{const el=e.target.closest('button');if(!el)return;if(el.dataset.pick!==undefined)choose(Number(el.dataset.pick));switch(el.dataset.action){case 'clear':if(!state.done){state.picks=state.picks.filter(i=>lookup(i).pos!==POS[state.stage]);render()}break;case 'lock':lock();break;case 'share':share();break;case 'next':newUnlimited();break;case 'refresh-community':fetchCommunity();break}});
 function archive(){
  const dates=DATA.filter(x=>x.day<=today()||preview);
  const history=(read(LEGACY+'-history')||[]).filter(x=>x.kind==='daily'&&x.date<cutover).slice(0,60);
  open('Daily archive','<p>Choose a previous daily challenge. Archived results do not count as today’s completion.</p>'+dates.slice().reverse().map(x=>'<button class="setting" data-archive="'+DATA.indexOf(x)+'">'+x.day+'<b>'+esc(x.title)+'</b></button>').join('')+(history.length?'<h3>Earlier daily results</h3>'+history.map(x=>'<div class="detailrow"><span>'+esc(x.date)+'</span><b>'+fmt(x.score)+' / 1,000</b></div>').join(''):''));
 }
-$('daily').onclick=()=>{const idx=DATA.findIndex(x=>x.day===today());if(idx<0&&!preview){toast('No daily challenge scheduled. Try unlimited.');return}day=idx<0?0:idx;mode='daily';load()};
-$('unlimited').onclick=()=>{mode='unlimited';load()};
+$('daily').onclick=()=>{if(window.ckbRouteGame?.(today(),'daily'))return;const idx=DATA.findIndex(x=>x.day===today());if(idx<0&&!preview){toast('No daily challenge scheduled. Try unlimited.');return}day=idx<0?0:idx;mode='daily';load()};
+$('unlimited').onclick=()=>{if(window.ckbRouteGame?.(today(),'unlimited'))return;if(!state){location.assign('/salary-cap?mode=unlimited');return;}mode='unlimited';load()};
 function theme(){const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('ckbGameTheme',t)}catch{}}
 document.documentElement.dataset.theme=localStorage.getItem('ckbGameTheme')==='light'?'light':'dark';$('theme').onclick=theme;
 let tutorialStep=0;
@@ -290,7 +300,7 @@ function maybeShowSalaryTutorial(){return;
 }
 function settings(){open('Settings','<button class="setting" data-setting="archive">Daily archive <b>›</b></button><button class="setting" data-setting="history">History &amp; records <b>›</b></button>'+ (mode==='unlimited'||preview?'<button class="setting" data-setting="reset">New run <b>›</b></button>':'')+'<button class="setting" data-setting="theme">Appearance <b>'+document.documentElement.dataset.theme+'</b></button><button class="setting" data-setting="sound">Sound effects <b>'+(sound?'On':'Off')+'</b></button><button class="setting" data-setting="community">Community results <b>'+(consent()?'On':'Off')+'</b></button><button class="setting" data-setting="data">Statistics &amp; data <b>›</b></button><button class="setting" data-setting="fullscreen">Fullscreen <b>›</b></button><button class="setting" data-setting="privacy">Privacy preferences <b>›</b></button>')}
 $('settings').onclick=settings;
-$('modalBody').onclick=e=>{const ar=e.target.closest('[data-archive]');if(ar){day=Number(ar.dataset.archive);mode='daily';$('modal').close();load();return}
+$('modalBody').onclick=e=>{const ar=e.target.closest('[data-archive]');if(ar){const selected=Number(ar.dataset.archive);if(window.ckbRouteGame?.(DATA[selected]?.day,'daily'))return;day=selected;mode='daily';$('modal').close();load();return}
  const a=e.target.closest('[data-setting]')?.dataset.setting;
  if(a==='archive')archive();
  if(a==='history'){const h=read(LEGACY+'-history')||[];open('History & records',h.length?'<p>Best score: '+fmt(Math.max(...h.map(x=>Number(x.score)||0)))+' / 1,000 · '+h.filter(x=>x.score===1000).length+' perfect drafts</p>'+h.slice(0,60).map(x=>'<div class="detailrow"><span>'+esc(x.date)+' · '+esc(x.kind)+'</span><b>'+fmt(x.score)+' / 1,000</b></div>').join(''):'<p>No completed drafts yet.</p>')}
@@ -305,5 +315,5 @@ $('close').onclick=()=>{if($('modalTitle').textContent==='How to play')dismissTu
 window.addEventListener('storage',e=>{if(e.key==='ckb-community-enabled-v1'&&state?.done)fetchCommunity();if(e.key==='ckbGameTheme')document.documentElement.dataset.theme=e.newValue==='light'?'light':'dark'});
 setInterval(resetCountdown,1000);
 if(!preview&&today()<cutover){location.replace('salary-cap-legacy.html'+location.search)}
-else{if(!preview&&mode==='daily'&&!DATA.some(x=>x.day===today()))mode='unlimited';load();if(preview)document.querySelector('.previewline .eyebrow').textContent='NFL · LOCAL PREVIEW';if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',maybeShowSalaryTutorial,{once:true});else maybeShowSalaryTutorial()}
+else{load();if(preview)document.querySelector('.previewline .eyebrow').textContent='NFL · LOCAL PREVIEW';if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',maybeShowSalaryTutorial,{once:true});else maybeShowSalaryTutorial()}
 </script></body></html>

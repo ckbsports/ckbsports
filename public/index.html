@@ -39,7 +39,8 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 8
 .sports::-webkit-scrollbar{display:none}
 .sport{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-weight:600;font-size:14px;color:var(--ink-2);white-space:nowrap;transition:background .15s,color .15s}
 .sport:hover{background:var(--surface-2);color:var(--ink)}
-.sport[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.sport[aria-current="page"]{background:var(--ink);color:var(--bg)}
+.sport{text-decoration:none;justify-content:center;min-height:42px;font-weight:700}
 .sport .soon{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.6}
 .sport svg{width:16px;height:16px}
 .actions{display:flex;gap:8px;align-items:center}
@@ -185,7 +186,7 @@ footer a:hover{color:var(--ink)}
 :focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 </style>
 <script src="analytics.js"></script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2251363825023188" crossorigin="anonymous"></script>
+<script>if(location.protocol==='https:'&&['ckbsports.app','www.ckbsports.app'].includes(location.hostname)){const ad=document.createElement('script');ad.async=true;ad.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2251363825023188";ad.crossOrigin='anonymous';document.head.append(ad)}</script>
 <style>
 :root{--card:var(--surface);--preview:var(--surface-2);--text:var(--ink);--muted:var(--ink-2);--green:var(--ok);color-scheme:light}
 [data-theme="dark"]{color-scheme:dark}
@@ -205,19 +206,19 @@ footer nav button{color:inherit;font:inherit;text-decoration:underline}
 @media(max-width:760px){.home-settings{top:54px;right:20px}.today{gap:12px 14px;padding:12px}.stat .v{font-size:17px}.stats{gap:10px}.stat .k{font-size:10px}.timer .v{font-size:17px}.prog-head b{white-space:nowrap}}
 @media(max-width:380px){.wrap{padding-inline:12px}.title{font-size:14px}.btn{font-size:12px}.btns .btn.ghost{padding-inline:8px}.stats{gap:8px}.stat .v{font-size:16px}.timer .v{font-size:15px}}
 </style>
-<script src="daily-position-rotation.js?v=20261223-v2"></script><link rel="stylesheet" href="/studio.css"><script defer src="/studio.js"></script></head>
+<script src="daily-position-rotation.js?v=20261223-v2"></script><link rel="stylesheet" href="/studio.css"><script defer src="/studio.js"></script><link rel="stylesheet" href="/navigation21.css"></head>
 <body>
-<header>
-  <div class="wrap bar">
-    <div class="logo" aria-label="CKBsports">CKBSPORTS</div>
-    <nav class="sports" role="tablist" aria-label="Sports" id="sports"></nav>
+<header class="ckb-main-header">
+  <div class="wrap bar ckb-main-header-inner">
+    <a class="logo" href="/" aria-label="CKBsports home"><i aria-hidden="true"></i>CKBSPORTS</a>
+    <nav class="sports" aria-label="Main navigation" id="main-nav"><a class="sport" href="/" aria-current="page">Games</a><a class="sport" href="/insights">Insights</a><a class="sport" href="/records">Records</a><a class="sport" href="/archive">Archive</a></nav>
     <div class="actions">
       
       <button class="icon-btn" id="theme" aria-label="Toggle dark mode">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" id="theme-ic"></svg>
+        <span id="theme-ic" aria-hidden="true">☾</span>
       </button>
       <button type="button" class="icon-btn" id="home-menu-toggle" aria-label="Settings" aria-expanded="false" aria-controls="home-settings">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <span aria-hidden="true">☰</span>
       </button>
     </div>
 <section id="home-settings" class="home-settings" aria-label="Settings" hidden>
@@ -369,6 +370,7 @@ function sportView(s){
       <h1>${s.name} <span>&middot; ${plural(gamesFor(s.id).length)}</span></h1>
       <div class="filters" role="group" aria-label="Filter games">${btn('all','All')}${btn('todo','To play')}${btn('done','Done')}</div>
     </div>
+    <button type="button" class="view-all" style="margin-bottom:12px" data-s="home">Back to all games</button>
     <div class="grid-wrap"><div class="grid">${list.length?list.map((g,i)=>tile(g,i)).join(''):'<p class="empty-games">'+(filter==='done'?'No games completed yet.':'All available daily challenges complete.')+'</p>'}</div></div>`;
 }
 function render(){
@@ -396,7 +398,6 @@ function ckbRenderProgress(){
   renderSegs();render();
 }
 function renderSports(){
-  document.getElementById('sports').innerHTML=sports.map(s=>`<button class="sport" role="tab" aria-selected="${s.id===current}" data-s="${s.id}">${icons[s.id]}${s.name}${s.live?'':'<span class="soon">Soon</span>'}</button>`).join('');
   document.getElementById('next-sports').innerHTML=sports.filter(s=>!s.live).map(s=>`<button class="ns" data-s="${s.id}"><span class="ic">${icons[s.id]}</span><span><b>${s.name} Games</b><span>In development</span></span></button>`).join('');
 }
 function setSport(id){
@@ -415,7 +416,7 @@ const sun='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1
 const moon='<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>';
 function setTheme(t,persist=true){
  document.documentElement.dataset.theme=t;document.documentElement.classList.toggle('light',t==='light');
- document.getElementById('theme-ic').innerHTML=t==='dark'?sun:moon;
+ document.getElementById('theme-ic').textContent=t==='dark'?'☀':'☾';document.getElementById('theme').setAttribute('aria-label',t==='dark'?'Switch to light mode':'Switch to dark mode');
  if(persist)try{localStorage.setItem('ckbGameTheme',t)}catch(e){}
 }
 setTheme(document.documentElement.dataset.theme,false);

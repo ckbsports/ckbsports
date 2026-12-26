@@ -1,3 +1,4 @@
+import {insightsHistory} from './insights-history.mjs';
 import {nbaOhtgCommunity} from './nba-one-has-to-go-community.mjs';
 import {salaryCapV2Community} from './salary-cap-v2-community.mjs';
 import {nameRushCommunity} from './name-rush-community.mjs';
@@ -24,5 +25,6 @@ export async function community(request,db){const u=new URL(request.url);if(!db)
  }catch(e){console.error('community request failed',String(e));return json({error:'Community service unavailable'},503)}}
 import {services,cleanup} from './site-services.mjs';
 export default {async fetch(request,env){
+ if(new URL(request.url).pathname==='/api/insights-history')return insightsHistory(request,env.COMMUNITY_DB);
  if(['/api/feedback','/api/insights','/api/connections-community'].includes(new URL(request.url).pathname))return services(request,env.COMMUNITY_DB);
  if(new URL(request.url).pathname==='/api/salary-cap-v2-community')return salaryCapV2Community(request,env.COMMUNITY_DB);if(new URL(request.url).pathname==='/api/nba-top-10-community')return nbaTop10Community(request,env.COMMUNITY_DB);if(new URL(request.url).pathname==='/api/top-10-community')return top10Community(request,env.COMMUNITY_DB);if(new URL(request.url).pathname==='/api/name-rush-community')return nameRushCommunity(request,env.COMMUNITY_DB);if(new URL(request.url).pathname==='/api/nba-one-has-to-go-community')return nbaOhtgCommunity(request,env.COMMUNITY_DB);if(new URL(request.url).pathname==='/api/community')return community(request,env.COMMUNITY_DB);return env.ASSETS.fetch(request)},async scheduled(event,env,ctx){ctx.waitUntil(cleanup(env.COMMUNITY_DB));ctx.waitUntil(env.COMMUNITY_DB.prepare("DELETE FROM community_results WHERE day < date('now','-90 days')").run())}};
