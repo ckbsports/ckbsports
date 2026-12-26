@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {scoreBands,scoreMax} from '../public/insights-score-bands.mjs';
+const sample=[{score:0,n:6},...[26.5,84.5,86.4,87.9,92.3,95.5,95.8,97.5,98.4].map(score=>({score,n:1}))];
+assert.deepEqual(scoreBands(sample,100).bands.map(b=>b.n),[6,1,0,0,3,5,0]);
+assert.equal(scoreBands(sample,100).count,15);
+assert.equal(scoreBands([{score:0,n:3},{score:100,n:1}],100).average,25);
+const bins=(a,max)=>scoreBands(a.map(score=>({score,n:1})),max).bands.map(b=>b.n);
+assert.deepEqual(bins([0,19.99,20,39.99,40,60,80,90,99.99,100],100),[2,2,1,1,1,2,1]);
+assert.deepEqual(bins([0,199,200,400,600,800,900,999,1000],1000),[2,1,1,1,1,2,1]);
+assert.deepEqual(bins([0,2,4,6,8,9,10],10),[1,1,1,1,1,1,1]);
+assert.deepEqual(bins([0,1,2,3,4],4),[1,1,1,1,0,0,1]);
+assert.deepEqual(bins([0,3,4,12,15,16],16),[2,1,0,1,0,1,1]);
+assert.equal(scoreBands([{score:100.1,n:1},{score:-1,n:2},{score:1,n:0}],100).count,0);
+assert.equal(scoreMax('name-rush','2026-12-26','known',new Map([['2026-12-26',{hash:'known',max:16}]])),16);
+assert.equal(scoreMax('name-rush','2026-12-26','unknown',new Map()),null);
+assert.equal(scoreMax('one-has-to-go','2026-12-26','x'),null);
+for(const [id,max] of Object.entries({'salary-cap':1000,'stat-sniper':100,'top-10':10,'nba-top-10':10,connections:4}))assert.equal(scoreMax(id,'',''),max);
+console.log('All score range tests passed.');
