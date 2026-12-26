@@ -6,7 +6,7 @@ import worker from './community-worker.mjs';
 import {DAYS} from './top-10-schedule.mjs';
 const file=p=>readFileSync(new URL(p,import.meta.url),'utf8');
 const manifest=JSON.parse(file('../public/data/top-10/manifest.json'));
-assert.deepEqual(manifest.days,DAYS);assert.equal(Object.keys(DAYS).length,31);
+assert.deepEqual(manifest.days,DAYS);assert.equal(Object.keys(DAYS).length,94);
 for(const [day,id] of Object.entries(DAYS)){const c=JSON.parse(file('../public/data/top-10/'+day+'.json'));assert.equal(c.id,id);assert.equal(c.day,day);assert.equal(c.answers.length,10);assert.equal(new Set(c.answers.map(p=>p.name)).size,10);assert.deepEqual(c.answers.map(p=>p.rank),[1,2,3,4,5,6,7,8,9,10]);}
 const sqlite=new DatabaseSync(':memory:');sqlite.exec(file('./schema.sql'));
 const db={prepare(sql){return {bind(...args){const s=sqlite.prepare(sql);return {async run(){return {meta:{changes:s.run(...args).changes}}},async all(){return {results:s.all(...args)}}}}}}};
@@ -29,25 +29,25 @@ const d=await (await get()).json();assert.equal(d.count,3);assert.equal(d.histog
 assert.equal(await (await worker.fetch(new Request('https://ckbsports.app/top-10.html'),env)).text(),'asset');
 // Exercise the browser controller in a DOM stub, without third-party network requests.
 const html=file('../public/top-10.html'),script=file('../public/top-10.js'),els={},store=new Map(),events=[];
-function element(){return {style:{},dataset:{},classList:{add(){},remove(){},toggle(){}},parentElement:{setAttribute(){}},replaceChildren(){this.innerHTML=''},append(){},querySelectorAll(){return []},addEventListener(k,f){this[k]=f},focus(){},select(){},showModal(){},close(){},textContent:'',innerHTML:'',value:''}}
+function element(){return {setAttribute(){},style:{},dataset:{},classList:{add(){},remove(){},toggle(){}},parentElement:{setAttribute(){}},replaceChildren(){this.innerHTML=''},append(){},querySelectorAll(){return []},addEventListener(k,f){this[k]=f},focus(){},select(){},showModal(){},close(){},textContent:'',innerHTML:'',value:''}}
 for(const match of html.matchAll(/id="([^"]+)"/g))els[match[1]]=element();
 const summary=element(),fakeDate=class extends Date{constructor(...a){super(...(a.length?a:[now]))}static now(){return now}};
 const document={getElementById:id=>els[id],querySelector:()=>summary,querySelectorAll:()=>[],createElement:element,body:element()};
-const win={addEventListener(){},scrollTo(){},ckbAnalytics:{observe(...a){events.push(a)},event(){}}};
-const context=vm.createContext({document,window:win,Date:fakeDate,Intl,URLSearchParams,AbortController,crypto,Audio:class{play(){return Promise.resolve()}},localStorage:{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v)},setInterval(){},setTimeout,clearTimeout,fetch:async(u,opts)=>u.startsWith('/api/')?worker.fetch(new Request('https://ckbsports.app'+u,opts),env):new Response(file('../public/'+u)),navigator:{}});
+store.set('ckb-community-enabled-v1','on');const win={ckbHeadshots:{html:()=>'',scan(){}},addEventListener(){},scrollTo(){},ckbAnalytics:{observe(...a){events.push(a)},event(){}}};
+const context=vm.createContext({location:{search:''},document,window:win,Date:fakeDate,Intl,URLSearchParams,AbortController,crypto,Audio:class{play(){return Promise.resolve()}},localStorage:{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v)},setInterval(){},setTimeout,clearTimeout,fetch:async(u,opts)=>u.startsWith('/api/')?worker.fetch(new Request('https://ckbsports.app'+u,{...opts,headers:{...opts?.headers,Origin:'https://ckbsports.app'}}),env):new Response(file('../public/'+u)),navigator:{}});
 vm.runInContext(script,context);await new Promise(r=>setTimeout(r,30));
 const c=JSON.parse(file('../public/data/top-10/'+day+'.json'));assert.equal(els.question.textContent,c.title);assert.equal(els.count.textContent,'0/10');assert.ok(!els.board.innerHTML.includes(c.answers[0].name));
-const guess=s=>{els.entry.value=s;els.guessform.submit({preventDefault(){}})};
+els.standardChoice.onclick();const guess=s=>{els.entry.value=s;els.guessform.submit({preventDefault(){}})};
 guess('not a player');assert.equal(els.count.textContent,'0/10');guess(c.answers[0].name);assert.equal(els.count.textContent,'1/10');guess(c.answers[0].name);assert.equal(els.count.textContent,'1/10');
 for(const p of c.answers.slice(1))guess(p.name);await new Promise(r=>setTimeout(r,30));
-assert.equal(els.results.hidden,false);assert.equal(els.score.innerHTML,'10<small>/10</small>');assert.equal(els.percentile.textContent,'100%');assert.equal(JSON.parse(store.get('ckb-top10-v1-daily-'+day+'-ALL')).done,true);assert.ok(events.some(e=>e[4]===true&&e[5]===10));
-els.archive.onchange({target:{value:'2026-12-18'}});await new Promise(r=>setTimeout(r,30));assert.equal(els.count.textContent,'0/10');els.confirmfinish.onclick();await new Promise(r=>setTimeout(r,30));assert.equal(els.score.innerHTML,'0<small>/10</small>');assert.equal(els.communityStatus.textContent,'No community results yet');
-const home=file('../public/index.html');const hc=home.slice(home.indexOf('const ckbProgressGames='),home.indexOf("if(typeof document!=='undefined'){ckbRenderProgress();"));
+assert.equal(els.results.hidden,false);assert.equal(els.score.innerHTML,'10 <small>/ 10</small>');assert.equal(els.percentile.textContent,'100%');assert.equal(JSON.parse(store.get('ckb-top10-v1-daily-'+day+'-ALL')).done,true);assert.ok(events.some(e=>e[4]===true&&e[5]===10));
+els.archive.onchange({target:{value:'2026-12-18'}});await new Promise(r=>setTimeout(r,30));assert.equal(els.count.textContent,'0/10');els.standardChoice.onclick();els.confirmfinish.onclick();await new Promise(r=>setTimeout(r,30));assert.equal(els.score.innerHTML,'0 <small>/ 10</small>');assert.equal(els.communityStatus.textContent,'Standard · No community results yet');
+const home=file('../public/index.html');const hc=home.slice(home.indexOf('const ckbProgressGames='),home.indexOf("const gameLinks="));
 const hEls={},hStore=new Map(),local={get length(){return hStore.size},key:i=>[...hStore.keys()][i],getItem:k=>hStore.get(k)??null,setItem:(k,v)=>hStore.set(k,v)};
-const h=vm.createContext({document:{getElementById:id=>hEls[id]??={textContent:''}},local,ckbDailyDate:(now=new Date())=>new Date(now.getTime()-18000000).toISOString().slice(0,10)});vm.runInContext(hc,h);
+const h=vm.createContext({ckbRotation:vm.runInNewContext(file('../public/daily-position-rotation.js'),{window:{}}),document:{getElementById:id=>hEls[id]??={textContent:''}},local,ckbDailyDate:(now=new Date())=>new Date(now.getTime()-18000000).toISOString().slice(0,10)});vm.runInContext(hc,h);
 assert.equal(vm.runInContext("ckbReadProgress(local,'2026-12-17').reduce((n,g)=>n+g.positions.length,0)",h),12);
 assert.equal(vm.runInContext("ckbReadProgress(local,'2026-12-19').reduce((n,g)=>n+g.positions.length,0)",h),13);
 local.setItem('ckb-top10-v1-daily-2026-12-19-ALL',JSON.stringify({done:true}));assert.equal(vm.runInContext("ckbReadProgress(local,'2026-12-19').find(g=>g.slug==='top-10').done[0]",h),true);
 const ids=vm.runInContext("ckbProgressGames.flatMap(g=>g.positions.map(p=>g.slug+':'+p))",h);local.setItem('ckb-daily-streak-ledger-v2',JSON.stringify({'2026-12-17':ids.filter(x=>!x.startsWith('top-10:')),'2026-12-18':ids}));
 vm.runInContext("ckbUpdateStreaks(local,'2026-12-19',0)",h);assert.equal(hEls['ckb-streak-all'].textContent,'2 days');
-console.log('PASS: 31 challenges, exact client/server hashes, route, genuine D1-style aggregates, deduplication, invalid inputs, archive, browser-controller gameplay, progress persistence, community reveal, homepage daily progress and historical streaks.');
+console.log('PASS: 94 challenges, exact client/server hashes, route, genuine D1-style aggregates, deduplication, invalid inputs, archive, browser-controller gameplay, progress persistence, community reveal, homepage daily progress and historical streaks.');

@@ -1,0 +1,103 @@
+@font-face{font-family:Jakarta;src:url(/jakarta.woff2);font-weight:200 800;font-display:swap}
+html[data-studio]{--paper:#faf8f3;--surface:#fff;--edge:#e4e1db;--ink2:#21232b;--dim2:#5f6571;--main2:var(--sport,#5343bb)}
+html[data-studio=dark]{--paper:#15171c;--surface:#20232b;--edge:#393e49;--ink2:#f6f6fa;--dim2:#c1c5d1;--main2:var(--night,#c4baff)}
+html[data-studio] body{background:var(--paper)!important;color:var(--ink2);font-family:Jakarta,sans-serif!important}
+html[data-studio] body :is(h1,h2,h3,button,a,input,textarea,select,p,.brand,.question,.playername,.sn-name){font-family:Jakarta,sans-serif!important}
+html[data-game] body{--bg:var(--paper);--card:var(--surface);--line:var(--edge);--muted:var(--dim2);--text:var(--ink2)}
+html[data-game] .old2,html[data-game] .menu-trigger,html[data-game] footer:not(.hybrid-footer),html[data-game] .site-links{display:none!important}
+html[data-game] button{transition:transform .16s,background-color .16s,box-shadow .16s}
+html[data-game] button:active:not(:disabled){transform:scale(.97)}
+html[data-studio] :focus-visible{outline:3px solid var(--main2)!important;outline-offset:2px}
+#bar2,.hub2,.foot2,.row2,.steps2,.demo2,.line2{display:flex;align-items:center;gap:8px}
+#bar2{margin:4px auto 18px;width:100%;max-width:1160px;text-align:left;padding:0 0 14px;border-bottom:1px solid var(--edge);position:relative}
+#bar2 div{flex:1}
+#bar2 h1{margin:1px 0 0;font-size:clamp(19px,3vw,31px);letter-spacing:-.055em;font-weight:800;line-height:1.24;color:var(--ink2)}
+#bar2 h1 span,#studio small,.line2 b{color:var(--main2)}
+#bar2 small,#studio small{display:block;letter-spacing:.16em;font-weight:800;font-size:10px;line-height:1.5}
+#bar2 small{color:var(--dim2)}
+#bar2 :is(button,a),#studio button,.hub2 button,#studio :is(input,select,textarea),#studio .options2 a{box-sizing:border-box;display:inline-flex;justify-content:center;align-items:center;background:var(--surface);border:1px solid var(--edge);color:var(--ink2);border-radius:13px;min-height:44px;font-weight:700;cursor:pointer;font-size:14px;padding:9px 14px;margin:0;text-decoration:none}
+#bar2 :is(button,a){width:44px;height:44px;padding:0;font-size:21px;flex:none}
+#bar2 svg{display:block}
+.hub2,.foot2{flex-wrap:wrap;justify-content:center;margin:16px auto}
+.hub2 button{font-size:12px}
+.foot2{margin:28px auto 60px;padding:20px 8px;border-top:1px solid var(--edge);max-width:1020px}
+.foot2 :is(a,button){font-size:12px;background:none;border:none;color:var(--dim2);padding:4px;text-decoration:underline;cursor:pointer;min-height:auto}
+#studio{position:fixed;inset:0;margin:auto;width:min(450px,94vw);height:fit-content;max-height:88dvh;overflow:auto;background:var(--surface);border:1px solid var(--edge);color:var(--ink2);padding:26px;border-radius:24px;text-align:left;box-sizing:border-box;box-shadow:0 30px 90px #0003;line-height:1.5}
+#studio::backdrop{background:#0d1125a8;backdrop-filter:blur(4px)}
+#studio h2{margin:4px 38px 20px 0;font-size:24px;color:inherit;letter-spacing:-.04em}
+#studio h3{font-size:21px;color:inherit;margin:6px 0}
+#studio p{color:var(--dim2);font-size:15px;line-height:1.6;margin:6px 0 18px}
+#studio .x2{position:absolute;right:14px;top:14px;width:44px;font-size:23px}
+#studio .go2{background:var(--sport,#5343bb);color:white;border:none;flex:1}
+#studio .demo2{padding:24px 10px;min-height:125px;justify-content:center;flex-wrap:wrap;background:linear-gradient(125deg,var(--sport),color-mix(in srgb,var(--sport),#101325 48%));border-radius:16px}
+.demo2 b{color:#222331;background:white;padding:10px;border-radius:10px;font-size:14px}
+.steps2{margin:20px 0}
+.steps2 i{height:5px;border-radius:8px;background:var(--edge);flex:1}
+.steps2 .lit{background:var(--main2);animation:reveal2 .28s ease-out}
+@keyframes reveal2{from{opacity:.3;transform:translateY(3px)}}
+.options2,#feedback2{display:grid;gap:7px;margin-top:12px}
+#studio :is(select,input,textarea){width:100%;cursor:auto}
+#studio textarea{min-height:110px}
+.line2{justify-content:space-between;padding:10px 0;border-top:1px solid var(--edge);font-size:14px}
+html[data-game] .modes2{position:static!important;display:flex!important;transform:none!important;width:fit-content!important;gap:3px!important;margin:0 auto 16px!important;background:var(--surface)!important;border:1px solid var(--edge);padding:4px!important;border-radius:16px!important}
+html[data-game] .modes2 button{font-size:13px!important;padding:8px 16px!important;color:var(--dim2)!important;background:transparent!important;border:none!important;border-radius:12px!important;min-height:40px!important}
+html[data-game] .modes2 :is(.active,.selected,.on,[aria-pressed=true]){background:var(--sport)!important;color:white!important}
+html[data-game] :is(.sn-card,.panel,.draft-roster,.ckb-tip,.top10-stat){border-radius:17px;border-color:var(--edge);box-shadow:0 4px 14px #10112206}
+html[data-game] .ckb-tip{display:block;background:var(--surface);color:var(--ink2);width:100%;box-sizing:border-box;margin:24px auto 14px;padding:14px;border:1px solid var(--edge)}
+.ckb-tip summary{display:flex;align-items:center;gap:12px;cursor:pointer}
+.ckb-tip summary svg{width:24px;height:24px;flex:none;color:var(--main2)}
+.ckb-tip .tip-label{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--main2)}
+.ckb-tip .tip-title{flex:1;text-align:left;font-size:14px;font-weight:700}
+.ckb-tip .tip-body{font-size:14px;line-height:1.6}
+html[data-game] :is(.top10-banner,.sn-scope,.match-banner,.challenge-hero,.game .nameall){background:linear-gradient(118deg,var(--sport),color-mix(in srgb,var(--sport),#11142e 44%))!important;color:white!important;border:0;border-radius:18px}
+html[data-game] :is(.sn-scope-top,.match-copy,.match-progress,.top10-banner .category,.nameall) :is(h2,h3,div,p,span,small,strong){color:white!important}
+html[data-game] :is(.sn-season,.sn-scope-top .sn-num,.sn-scope-top .sn-objective){background:transparent!important}
+html[data-game] :is(.sn-card .sn-cta,.top10-stat,.sn-val){background:color-mix(in srgb,var(--main2) 10%,var(--surface));color:var(--main2)}
+html[data-game] :is(.top10-stat){background:var(--surface)!important}
+html[data-game] :is(#standardChoice,#submit.primary,.sn-lock:not(:disabled),#next:not(:disabled)){background:var(--sport)!important;color:white!important}
+html[data-game=name-rush] .nameall{display:block;margin:0 0 18px;padding:18px;color:white}
+html[data-game=name-rush] #question{font-size:clamp(22px,3vw,34px);letter-spacing:-.04em;line-height:1.22}
+html[data-game=name-rush] .bar{background:var(--main2);transition:width .3s linear}
+html[data-game=name-rush] #cards:empty{display:grid;place-items:center;min-height:112px;border:1px dashed var(--edge);border-radius:14px;background:var(--paper)}
+html[data-game=name-rush] #cards:empty:after{content:'Correct guesses will appear here';font-size:13px;color:var(--dim2)}
+html[data-game=name-rush] .player,html[data-game=connections] .group{animation:reveal2 .3s}
+html[data-game=connections] .board{gap:6px}
+html[data-game=connections] .player{border-radius:13px;border:1px solid var(--edge);background:var(--surface);color:var(--ink2)}
+html[data-game=connections] .player:is([aria-pressed=true],.selected){background:var(--sport);color:white;border-color:var(--sport);transform:translateY(-2px)}
+html[data-game=connections] .mistakes{font-size:14px;font-weight:700;padding:10px;background:var(--surface);border-radius:12px}
+html[data-game=connections] .mistakes i{width:14px;height:14px}
+html[data-game=connections] .group{border-radius:14px}
+@media(hover:hover){#bar2 :is(button,a):hover,.hub2 button:hover,#studio button:hover{border-color:var(--main2);transform:translateY(-1px)}}
+@media(max-width:540px){#bar2{gap:4px;margin-bottom:12px}#bar2 :is(button,a){width:40px;height:44px}#bar2 h1{font-size:clamp(15px,4.4vw,20px)}#bar2 small{font-size:9px}.hub2{display:grid;grid-template-columns:1fr 1fr;margin:12px}.hub2 button{padding:6px}#studio{padding:20px}}
+@media(prefers-reduced-motion:reduce){html[data-studio] *{animation:none!important;transition:none!important}}
+html[data-game=stat-sniper] #bar2{grid-column:1/-1;grid-row:1}
+html[data-game=stat-sniper] .sn-nums{background:#16103755!important;color:white}
+html[data-game=stat-sniper] .sn-scope :is(.sn-scale,.sn-scale span,.sn-progress,.sn-stat-label,.sn-stat-label strong){color:white!important}
+html[data-game=name-rush] #play .nameall{padding:16px;background:linear-gradient(125deg,#b74202,#7f2804)!important;color:white;letter-spacing:.08em}
+html[data-game=name-rush] #play .nameall #question{color:white!important;text-transform:none;margin:6px auto;line-height:1.25;font-size:clamp(22px,3vw,32px)}
+html[data-game=name-rush] #play .nameall small{font-size:10px}
+html[data-game] footer:has(.ckb-tip){display:block!important}
+html[data-studio] .ckb-site-links[hidden]{display:none!important}
+@media(max-width:640px){html[data-studio] .wrap.bar #sports{margin:0;padding:0;min-width:0;width:100%;max-width:100%;overflow:auto}}
+html[data-game] .modes2{align-self:center}
+html[data-game] .modes2 button{min-height:44px!important}
+html[data-game] .ckb-site-guide{color:var(--dim2)}
+html[data-game] .ckb-site-guide h2{color:var(--ink2)}
+html[data-game] .sn-scope .sn-gauge,html[data-game] .sn-scope .sn-progress *{color:white!important}
+html[data-game] :is(.share-result,button#share,button#shareResult){background:var(--sport)!important;color:white!important;border-radius:13px!important;min-height:44px!important}
+html[data-game] #bar2 h1{font-family:Jakarta,sans-serif!important}
+html[data-game] #bar2 div{text-align:left}
+#studio .practice2{display:grid;place-items:center;gap:10px;color:white;text-align:center}
+#studio .practice2 strong{font-size:22px;color:white}
+#studio .practice2 small{color:white;letter-spacing:0;font-size:12px}
+#studio .practice2 button{background:white;color:#181920;min-width:135px}
+
+/* Anchor both header lines to the Home control across game-specific styles. */
+html[data-game] #bar2 > div {min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:1px}
+html[data-game] #bar2 > div > :is(h1,small) {
+  display:block!important;position:static!important;transform:none!important;
+  margin:0!important;padding:0!important;text-align:left!important;
+  width:100%!important;letter-spacing:normal;white-space:nowrap;
+}
+html[data-game] #bar2 > div > h1 {letter-spacing:-.055em;font-weight:800}
+html[data-game] #bar2 > div > small {letter-spacing:.16em}

@@ -20,7 +20,7 @@ function team(s,t){t=String(t||'').trim().toUpperCase().split(/\s*\/\s*/).at(-1)
  return (s==='NFL'?{LA:'LAR',JAC:'JAX',WSH:'WAS',OAK:'LV',SD:'LAC',STL:'LAR'}:{BKN:'BRK',CHA:'CHO',PHX:'PHO',NO:'NOP',GS:'GSW',SA:'SAS',UTAH:'UTA',WSH:'WAS'})[t]||t}
 function safe(s,url){
  if(typeof url!=='string'||!url)return '';
- try {const u=new URL(url);if(u.protocol!=='https:')return '';
+ try {const u=new URL(url);if(u.protocol!=='https:'||/(?:^|[\/_-])(?:no[_-]?(?:image|photo|headshot)|default|silhouette|generic|placeholder|unknown|undefined|null|0)(?:[._/-]|$)/i.test(u.pathname.split('/').pop()))return '';
  if(u.hostname==='a.espncdn.com'&&new RegExp('/i/headshots/'+s.toLowerCase()+'/players/').test(u.pathname))return u.href;
  if(s==='NFL'&&u.hostname==='static.www.nfl.com'&&u.pathname.startsWith('/image/'))return u.href;
  if(s==='NBA'&&u.hostname==='cdn.nba.com'&&u.pathname.startsWith('/headshots/nba/'))return u.href;
@@ -57,7 +57,7 @@ function resolve(p){
 }
 const cache=new Map(),rosters=new Map(),jerseys=new Map(),tokens=new WeakMap();
 function probe(url){if(cache.has(url))return cache.get(url);
- const promise=new Promise(resolve=>{const im=new Image();let settled=false;const done=ok=>{if(settled)return;settled=true;clearTimeout(timer);im.onload=im.onerror=null;resolve(ok)};const timer=setTimeout(()=>done(false),3500);im.onload=()=>done(!!im.naturalWidth);im.onerror=()=>done(false);im.src=url;});cache.set(url,promise);return promise}
+ const promise=new Promise(resolve=>{const im=new Image();let settled=false;const done=ok=>{if(settled)return;settled=true;clearTimeout(timer);im.onload=im.onerror=null;resolve(ok)};const timer=setTimeout(()=>done(false),3500);im.onload=()=>done(im.naturalWidth>2&&im.naturalHeight>2);im.onerror=()=>done(false);im.src=url;});cache.set(url,promise);return promise}
 const nbaTeams={BRK:'bkn',CHO:'cha',GSW:'gs',NOP:'no',NYK:'ny',PHO:'phx',SAS:'sa',UTA:'utah',WAS:'wsh'};
 function roster(t){if(!teamsNBA[t])return Promise.resolve([]);if(rosters.has(t))return rosters.get(t);
  const p=(async()=>{const c=new AbortController(),timer=setTimeout(()=>c.abort(),2500);try{const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/'+(nbaTeams[t]||t.toLowerCase())+'/roster',{signal:c.signal});if(!r.ok)return [];const d=await r.json();return (d.athletes||[]).flatMap(a=>a.items||[a])}catch{return []}finally{clearTimeout(timer)}})();rosters.set(t,p);return p;

@@ -30,19 +30,19 @@ const d=await (await get()).json();assert.equal(d.count,3);assert.equal(d.histog
 assert.equal(await (await worker.fetch(new Request('https://ckbsports.app/nba-top-10.html'),env)).text(),'asset');
 // Exercise the browser controller in a DOM stub, without third-party network requests.
 const html=file('../public/nba-top-10.html'),script=file('../public/nba-top-10.js'),els={},store=new Map(),events=[];
-function element(){return {style:{},dataset:{},classList:{add(){},remove(){},toggle(){}},parentElement:{setAttribute(){}},replaceChildren(){this.innerHTML=''},append(){},querySelectorAll(){return []},addEventListener(k,f){this[k]=f},focus(){},select(){},showModal(){},close(){},textContent:'',innerHTML:'',value:''}}
+function element(){return {setAttribute(){},style:{},dataset:{},classList:{add(){},remove(){},toggle(){}},parentElement:{setAttribute(){}},replaceChildren(){this.innerHTML=''},append(){},querySelectorAll(){return []},addEventListener(k,f){this[k]=f},focus(){},select(){},showModal(){},close(){},textContent:'',innerHTML:'',value:''}}
 for(const match of html.matchAll(/id="([^"]+)"/g))els[match[1]]=element();
 const summary=element(),fakeDate=class extends Date{constructor(...a){super(...(a.length?a:[now]))}static now(){return now}};
 const document={getElementById:id=>els[id],querySelector:()=>summary,querySelectorAll:()=>[],createElement:element,body:element()};
-const win={addEventListener(){},scrollTo(){},ckbAnalytics:{observe(...a){events.push(a)},event(){}}};
-const context=vm.createContext({document,window:win,Date:fakeDate,Intl,URLSearchParams,AbortController,crypto,Audio:class{play(){return Promise.resolve()}},localStorage:{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v)},setInterval(){},setTimeout,clearTimeout,fetch:async(u,opts)=>u.startsWith('/api/')?worker.fetch(new Request('https://ckbsports.app'+u,opts),env):new Response(file('../public/'+u)),navigator:{}});
+store.set('ckb-community-enabled-v1','on');const win={ckbHeadshots:{html:()=>'',scan(){}},addEventListener(){},scrollTo(){},ckbAnalytics:{observe(...a){events.push(a)},event(){}}};
+const context=vm.createContext({location:{search:''},document,window:win,Date:fakeDate,Intl,URLSearchParams,AbortController,crypto,Audio:class{play(){return Promise.resolve()}},localStorage:{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v)},setInterval(){},setTimeout,clearTimeout,fetch:async(u,opts)=>u.startsWith('/api/')?worker.fetch(new Request('https://ckbsports.app'+u,{...opts,headers:{...opts?.headers,Origin:'https://ckbsports.app'}}),env):new Response(file('../public/'+u)),navigator:{}});
 vm.runInContext(script,context);await new Promise(r=>setTimeout(r,30));
 const c=JSON.parse(file('../public/data/nba-top-10/'+day+'.json'));assert.equal(els.question.textContent,c.title);assert.equal(els.count.textContent,'0/10');assert.ok(!els.board.innerHTML.includes(c.answers[0].name));
-const guess=s=>{els.entry.value=s;els.guessform.submit({preventDefault(){}})};
+els.standardChoice.onclick();const guess=s=>{els.entry.value=s;els.guessform.submit({preventDefault(){}})};
 guess('not a player');assert.equal(els.count.textContent,'0/10');guess(c.answers[0].name);assert.equal(els.count.textContent,'1/10');guess(c.answers[0].name);assert.equal(els.count.textContent,'1/10');
 for(const p of c.answers.slice(1))guess(p.name);await new Promise(r=>setTimeout(r,30));
-assert.equal(els.results.hidden,false);assert.equal(els.score.innerHTML,'10<small>/10</small>');assert.equal(els.percentile.textContent,'100%');assert.equal(JSON.parse(store.get('ckb-nba-top10-v1-daily-'+day+'-ALL')).done,true);assert.ok(events.some(e=>e[4]===true&&e[5]===10));
-els.archive.onchange({target:{value:'2026-12-21'}});await new Promise(r=>setTimeout(r,30));assert.equal(els.count.textContent,'0/10');els.confirmfinish.onclick();await new Promise(r=>setTimeout(r,30));assert.equal(els.score.innerHTML,'0<small>/10</small>');assert.equal(els.communityStatus.textContent,'No community results yet');
+assert.equal(els.results.hidden,false);assert.equal(els.score.innerHTML,'10 <small>/ 10</small>');assert.equal(els.percentile.textContent,'100%');assert.equal(JSON.parse(store.get('ckb-nba-top10-v1-daily-'+day+'-ALL')).done,true);assert.ok(events.some(e=>e[4]===true&&e[5]===10));
+els.archive.onchange({target:{value:'2026-12-21'}});await new Promise(r=>setTimeout(r,30));assert.equal(els.count.textContent,'0/10');els.standardChoice.onclick();els.confirmfinish.onclick();await new Promise(r=>setTimeout(r,30));assert.equal(els.score.innerHTML,'0 <small>/ 10</small>');assert.equal(els.communityStatus.textContent,'Standard · No community results yet');
 
 // Same browser and date, distinct sport: results must not mix.
 const nflBase='https://ckbsports.app/api/top-10-community';
@@ -52,9 +52,9 @@ const nflGet=await worker.fetch(new Request(nflBase+'?'+new URLSearchParams({day
 assert.equal((await nflGet.json()).count,1);
 assert.equal((await (await get()).json()).count,3);
 assert.equal((await get({day,challenge:NFL_DAYS[day]})).status,400);
-const home=file('../public/index.html');const hc=home.slice(home.indexOf('const ckbProgressGames='),home.indexOf("if(typeof document!=='undefined'){ckbRenderProgress();"));
+const home=file('../public/index.html');const hc=home.slice(home.indexOf('const ckbProgressGames='),home.indexOf("const gameLinks="));
 const hEls={},hStore=new Map(),local={get length(){return hStore.size},key:i=>[...hStore.keys()][i],getItem:k=>hStore.get(k)??null,setItem:(k,v)=>hStore.set(k,v)};
-const h=vm.createContext({document:{getElementById:id=>hEls[id]??={textContent:''}},local,ckbDailyDate:(now=new Date())=>new Date(now.getTime()-18000000).toISOString().slice(0,10)});vm.runInContext(hc,h);
+const h=vm.createContext({ckbRotation:vm.runInNewContext(file('../public/daily-position-rotation.js'),{window:{}}),document:{getElementById:id=>hEls[id]??={textContent:''}},local,ckbDailyDate:(now=new Date())=>new Date(now.getTime()-18000000).toISOString().slice(0,10)});vm.runInContext(hc,h);
 assert.equal(vm.runInContext("ckbReadProgress(local,'2026-12-20').reduce((n,g)=>n+g.positions.length,0)",h),13);
 assert.equal(vm.runInContext("ckbReadProgress(local,'2026-12-21').reduce((n,g)=>n+g.positions.length,0)",h),14);
 local.setItem('ckb-nba-top10-v1-daily-2026-12-21-ALL',JSON.stringify({done:true}));
