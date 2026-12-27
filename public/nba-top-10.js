@@ -11,28 +11,33 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const rank=n=>n===10?'Hall of Fame':n>=8?'All-NBA':n>=6?'All-Star':n>=4?'Starter':n>=2?'Backup':'Rookie';
 const gameMode=()=>day===dayNow()?'daily':'archive';
 const key=()=>prefix+'-daily-'+day+'-ALL';
-function store(){if(!state||!current)return;safeSet(key(),JSON.stringify(state))}
+function store(){if(!state||!current)return;const old=read(key());if(old?.id===state.id&&old.expert===false&&(old.locked||old.started||old.done))state.expert=false;safeSet(key(),JSON.stringify(state))}
 const extra=()=>({sport:'nba',puzzle_date:day,stat_category:current.category,season:current.season,difficulty:current.difficulty,clue_mode:state?.expert?'expert':'standard',strikes:state?.strikes||0});
 function observe(){if(current&&state)window.ckbAnalytics?.observe(current.id,gameMode(),'ALL',state.found.length,state.done,state.done?state.found.length:undefined,state.done?state.found.length===10:undefined,extra())}
 function labelDate(d){return new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(d+'T12:00:00Z'))}
 function refreshArchive(){if(!manifest)return;let today=dayNow();$('archive').replaceChildren();for(const d of Object.keys(manifest.days).filter(d=>d<=today).sort().reverse()){const o=document.createElement('option');o.value=d;o.textContent=(d===today?'Today · ':'')+labelDate(d);$('archive').append(o)}$('archive').value=day||today}
-function updateDifficulty(){const n=state?.strikes||0,expert=!!state?.expert,btn=$('expertToggle');$('strikecount').textContent=n+' / 3';$('strikeDots').innerHTML=Array.from({length:3},(_,i)=>'<span class="strike-dot '+(i<n?'used':'')+'">×</span>').join('');btn.disabled=true;btn.setAttribute('aria-pressed',String(expert));btn.title=btn.disabled&&state?'Mode locked for this attempt':'Hide team clues';$('expertStatus').textContent=expert?'ON':'OFF'}
-function choose(expert){
- if(!current||!state||state.locked||state.done)return;
- const existing=read(key());
- if(existing?.id===current.id&&existing.locked){load(day);return}
- state.expert=expert;state.locked=true;store();render();$('entry').focus();
+function updateDifficulty(){
+ const n=state?.strikes||0,expert=!!state?.expert,visible=!!state?.cluesVisible,btn=$('expertToggle');
+ $('strikecount').textContent=n+' / 3';$('strikeDots').innerHTML=Array.from({length:3},(_,i)=>'<span class="strike-dot '+(i<n?'used':'')+'">×</span>').join('');
+ btn.disabled=!current||!state||state.done;btn.setAttribute('aria-pressed',String(visible));btn.setAttribute('aria-label',visible?'Hide team clues':'Show team clues');btn.dataset.expert=String(expert);
+ btn.title=expert?'Revealing clues switches this result to Standard':visible?'Hide team clues (Standard result)':'Show team clues (Standard result)';
+ $('clueAction').textContent=visible?'Hide team clues':'Show team clues';$('expertStatus').textContent=expert?'EXPERT':'STANDARD';$('clueNote').hidden=!state||state.done||!expert;
 }
-$('standardChoice').onclick=()=>choose(false);
-$('expertChoice').onclick=()=>choose(true);
+function toggleClues(){
+ if(!current||!state||state.done)return;
+ state.cluesVisible=!state.cluesVisible;
+ if(state.cluesVisible)state.expert=false;
+ store();render();$('entry').focus();
+}
+$('expertToggle').onclick=toggleClues;
 window.addEventListener('storage',e=>{if(current&&state&&e.key===key()&&e.newValue)load(day)});
-function uiLoading(msg){$('modeChoice').hidden=true;updateDifficulty();$('play').hidden=false;$('results').hidden=true;$('question').textContent=msg;$('count').textContent='0/10';$('fill').style.width='0%';$('fill').parentElement.setAttribute('aria-valuenow','0');$('board').replaceChildren();$('feedback').textContent='';$('entry').value='';$('entry').disabled=$('submit').disabled=$('giveup').disabled=true;$('source').textContent='';$('challengeNote').textContent=''}
+function uiLoading(msg){updateDifficulty();$('play').hidden=false;$('results').hidden=true;$('question').textContent=msg;$('count').textContent='0/10';$('fill').style.width='0%';$('fill').parentElement.setAttribute('aria-valuenow','0');$('board').replaceChildren();$('feedback').textContent='';$('entry').value='';$('entry').disabled=$('submit').disabled=$('giveup').disabled=true;$('source').textContent='';$('challengeNote').textContent=''}
 function validChallenge(c,d){return c&&c.day===d&&c.id===manifest.days[d]&&/^[a-f0-9]{64}$/.test(c.id)&&Array.isArray(c.answers)&&c.answers.length===10&&c.answers.every((p,i)=>p.rank===i+1&&typeof p.name==='string'&&typeof p.team==='string'&&Number.isFinite(p.value))&&new Set(c.answers.map(p=>norm(p.name))).size===10}
 async function load(d){if(window.ckbRouteGame?.(d,"daily"))return;const token=++loading;comToken++;lastHit=null;current=state=communityData=null;day=d;refreshArchive();$('todaybutton').hidden=d===dayNow();$('dateLabel').textContent='NBA · '+(d===dayNow()?'Daily':'Archive')+' · '+labelDate(d);
  uiLoading('Loading challenge…');
  if(!manifest?.days[d]||d>dayNow()){uiLoading('No daily challenge available');$('feedback').textContent='Choose a previous challenge in settings.';return}
  try{const r=await fetch('data/nba-top-10/'+encodeURIComponent(d)+'.json',{cache:'no-store'});if(!r.ok)throw Error('Challenge unavailable');const c=await r.json();if(token!==loading)return;if(!validChallenge(c,d))throw Error('Invalid challenge');current=c;
- const saved=read(key());state={id:c.id,found:[],done:false,at:null,strikes:0,expert:false,locked:false,wrong:[],rules:5,started:false,reason:null,legacy:false};if(saved?.id===c.id){state.found=Array.isArray(saved.found)?[...new Set(saved.found.filter(n=>Number.isInteger(n)&&n>=1&&n<=10))]:[];state.done=!!saved.done||state.found.length===10;state.at=typeof saved.at==='string'?saved.at:null;state.strikes=Number.isInteger(saved.strikes)?Math.max(0,Math.min(3,saved.strikes)):0;state.expert=saved.expert===true;state.started=!!saved.started||state.found.length>0||state.strikes>0;state.reason=['strikes','perfect','manual'].includes(saved.reason)?saved.reason:null;state.locked=!!saved.locked||state.started||state.done;
+ const saved=read(key());state={id:c.id,found:[],done:false,at:null,strikes:0,expert:true,cluesVisible:false,locked:true,wrong:[],rules:5,started:false,reason:null,legacy:false};if(saved?.id===c.id){state.found=Array.isArray(saved.found)?[...new Set(saved.found.filter(n=>Number.isInteger(n)&&n>=1&&n<=10))]:[];state.done=!!saved.done||state.found.length===10;state.at=typeof saved.at==='string'?saved.at:null;state.strikes=Number.isInteger(saved.strikes)?Math.max(0,Math.min(3,saved.strikes)):0;state.started=!!saved.started||state.found.length>0||state.strikes>0;const committed=!!saved.locked||state.started||state.done;state.expert=!committed||saved.expert===true;state.cluesVisible=committed?(typeof saved.cluesVisible==='boolean'?saved.cluesVisible:!state.expert):false;if(state.cluesVisible)state.expert=false;state.reason=['strikes','perfect','manual'].includes(saved.reason)?saved.reason:null;state.locked=true;
  state.rules=saved.rules===5?5:0;
  state.wrong=Array.isArray(saved.wrong)?saved.wrong.filter(x=>typeof x==='string').slice(0,3):[];
  state.legacy=!!saved.legacy||saved.done&&saved.strikes===undefined;if(state.strikes===3){state.done=true;state.reason='strikes'}}
@@ -42,12 +47,12 @@ async function load(d){if(window.ckbRouteGame?.(d,"daily"))return;const token=++
 function photo(p,known){if(known)return '<div class="art">'+window.ckbHeadshots.html({sport:'NBA',name:p.name,playerId:p.playerId,nbaId:p.nbaId,team:p.team,season:current.season,primary:p.photo,secondary:p.fallback})+'</div>';let src=known?(p.photo||p.logo):p.logo,fallback=known?p.logo:'';return '<div class="art"><img alt="" src="'+esc(src||'')+'" '+(!src?'hidden':'')+' data-fallback="'+esc(fallback||'')+'"><span class="team-fallback">'+esc(p.team)+'</span></div>'}
 function wireImages(root){root.querySelectorAll('img:not([data-ckb-player])').forEach(img=>{const fail=()=>{if(img.dataset.fallback&&img.src!==img.dataset.fallback){img.src=img.dataset.fallback;img.dataset.fallback=''}else img.hidden=true};img.addEventListener('error',fail);if(img.complete&&!img.naturalWidth)fail()})}
 function fmt(p){if(current.unit==='pick')return '#'+p.value;if(current.unit==='sec')return p.value.toFixed(2);if(['%','PPG','rating'].includes(current.unit))return p.value.toFixed(2);if(current.unit==='year')return String(p.value);return p.value.toLocaleString('en-US')}
-function slot(p,reveal=false,pct=null){const hit=state.found.includes(p.rank),known=hit||reveal,hideTeam=!known&&state.expert;let label=current.unit==='year'?'season':current.unit==='pick'?'pick':current.unit;
+function slot(p,reveal=false,pct=null){const hit=state.found.includes(p.rank),known=hit||reveal,hideTeam=!known&&!state.cluesVisible;let label=current.unit==='year'?'season':current.unit==='pick'?'pick':current.unit;
 return '<div class="slot '+(hit?'found':reveal?'missed':'')+(!reveal&&lastHit===p.rank?' just-found':'')+'" aria-label="Rank '+esc(p.displayRank||p.rank)+', '+(known?esc(p.name):hideTeam?'hidden player':esc(p.team)+' hidden')+'"><div class="rank">'+esc(p.displayRank||p.rank)+'</div>'+(hideTeam?'<div class="art expert-art" aria-hidden="true">?</div>':photo(p,known))+'<div>'+(known?'<div class="name">'+esc(p.name)+'</div>':'<div class="unknown">???</div>')+'<span class="team">'+(hideTeam?'No team clue':esc(p.hint||p.team))+(reveal?' · '+(hit?'Correct':'Missed'):'')+'</span>'+(reveal&&pct!==null?'<span class="guesspct">'+pct+'% found</span>':'')+'</div>'+(known?'<div class="value">'+fmt(p)+'<small>'+esc(label)+'</small></div>':'')+'</div>'}
 function endScreenV4(){const n=state.found.length,legacy=state.legacy,used=state.strikes;
  $('endlabel').textContent=n===10?'Perfect challenge':state.reason==='strikes'?'Three strikes':'Final result';
  $('endquestion').textContent=current.title;$('endFound').textContent=n+' / 10';$('score').innerHTML=n+' <small>/ 10</small>';$('tier').textContent=rank(n);
- $('completion').textContent=n*10+'%';$('resultMode').textContent=legacy?'Legacy rules':state.expert?'ON':'OFF';
+ $('completion').textContent=n*10+'%';$('resultMode').textContent=legacy?'Legacy rules':state.expert?'Expert':'Standard';
  $('resultStrikes').textContent=$('endstrikecount').textContent=legacy?'—':used+' / 3';
  $('endStrikeDots').innerHTML=legacy?'':Array.from({length:3},(_,i)=>'<span class="strike-dot '+(i<used?'used':'')+'">×</span>').join('');
  $('enddetail').textContent=n+' Found · '+(10-n)+' Missed';$('yourScore').textContent='You: '+n+'/10';
@@ -60,12 +65,9 @@ function resultsBoard(){const d=communityData;$('resultboard').innerHTML=current
  }).join('');wireImages($('resultboard'));$('guesslabel').textContent=d?.count?'Guess rates from completed community attempts.':''}
 function render(){if(!current||!state)return;updateDifficulty();document.querySelector('.summary').classList.remove('score-pop');let n=state.found.length;
  $('play').hidden=state.done;$('results').hidden=!state.done;$('question').textContent=current.title;$('count').textContent=n+'/10';$('fill').style.width=n*10+'%';$('fill').parentElement.setAttribute('aria-valuenow',n);
- const choosing=!state.done&&!state.locked;
- $('modeChoice').hidden=!choosing;
- document.querySelector('.top10-controls').style.display=choosing?'none':'';
- $('entry').disabled=$('submit').disabled=$('giveup').disabled=choosing||state.done;
- $('giveup').hidden=choosing;
- if(choosing){$('board').replaceChildren();return}
+ document.querySelector('.top10-controls').style.display='';
+ $('entry').disabled=$('submit').disabled=$('giveup').disabled=state.done;
+ $('giveup').hidden=state.done;
  if(!state.done){$('board').innerHTML=current.answers.map(p=>slot(p)).join('');wireImages($('board'));lastHit=null;return}
  endScreenV4();
 }
@@ -111,7 +113,7 @@ $('theme').onclick=toggleTheme;$('themesetting').onclick=toggleTheme;$('soundset
 const tutorialSteps=[
  {title:'Name all ten players',copy:'Guess in any order. A correct answer reveals the player at their rank. Use a first, last or full name; ambiguous names need more detail. There is no timer.',art:'<div><b>4 / 10</b><div>Players found</div></div>'},
  {title:'Three strikes and you’re out',copy:'Each distinct incorrect guess costs one strike. The third strike finishes your attempt and shows the full ranking. Blank, repeated and ambiguous guesses are not strikes.',art:'<div class="strike-dots"><span class="strike-dot used">×</span><span class="strike-dot used">×</span><span class="strike-dot">×</span></div>'},
- {title:'Try Expert Mode',copy:'Choose Standard for team clues or Expert to hide them. Your choice locks before the board opens and stays with this attempt.',art:'<div><b>?</b><div>No team clue</div></div>'}
+ {title:'Reveal team clues if needed',copy:'Start with clues hidden. You may show or hide them anytime. Once you reveal clues, your result counts as Standard; all guesses and strikes stay the same.',art:'<div><b>?</b><div>No team clue</div></div>'}
 ];
 let tutorialIndex=0;
 function showTutorial(i=0){tutorialIndex=i;const step=tutorialSteps[i];$('tutorialTitle').textContent=step.title;$('tutorialCopy').textContent=step.copy;$('tutorialArt').innerHTML=step.art;$('tutorialStep').textContent='Step '+(i+1)+' of 3';$('tutorialBack').hidden=i===0;$('tutorialNext').textContent=i===2?'Start playing':'Next';if(!$('helpdialog').open)$('helpdialog').showModal()}

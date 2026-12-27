@@ -254,7 +254,40 @@ details.ckb-tip{--tone:var(--brand,var(--accent,#6386ce));grid-column:1/-1;box-s
 .ckb-tip .tip-example{border-inline-start:3px solid var(--tone);padding-inline-start:16px}
 details.ckb-tip .tip-body p{color:inherit;font:400 14px/1.6 system-ui,sans-serif;margin:0;padding:0;text-align:left}
 @container(max-width:600px){.ckb-tip .tip-body{grid-template-columns:1fr;gap:15px;padding:2px 16px 18px}.ckb-tip>summary{padding:14px 12px;gap:10px}.ckb-tip .tip-title{font-size:15px}.ckb-tip .playbook{padding:7px}}
-</style><link rel="stylesheet" href="/studio.css"><script defer src="/studio.js"></script></head><body><main>
+</style><link rel="stylesheet" href="/studio.css"><script defer src="/studio.js"></script><style id="top10-prompt-refinement">
+/* Gameplay prompt only: neutral page surface and a stronger, centered headline. */
+html #play .top10-banner {
+  background: transparent !important;
+  border: 1px solid transparent;
+  color: var(--ink2,var(--ink)) !important;
+  box-shadow: none;
+}
+html #play .top10-banner .category .eyebrow {
+  color: var(--dim2,var(--muted)) !important;
+  font-weight: 800;
+  letter-spacing: .13em;
+}
+html #play .top10-banner #question {
+  font-family: Jakarta,system-ui,sans-serif !important;
+  font-size: clamp(30px,4.3vw,48px);
+  font-weight: 800;
+  line-height: 1.13;
+  letter-spacing: -.045em;
+  color: var(--ink2,var(--ink)) !important;
+  text-wrap: balance;
+}
+@media(max-width:740px){
+  html #play .top10-banner #question{font-size:clamp(26px,6.5vw,37px);line-height:1.16}
+}
+</style><style id="midgame-clue-style">
+#expertToggle[aria-pressed=false] .expert-offmark{display:block}
+#expertToggle[aria-pressed=true] .expert-offmark{display:none}
+#expertToggle[data-expert=true] #expertStatus{background:var(--brand);color:var(--button-ink)}
+#expertToggle[data-expert=false] #expertStatus{background:var(--panel);color:var(--muted)}
+.clue-note{text-align:right;color:var(--dim2,var(--muted));font-size:11px;margin:4px 0 6px;line-height:1.4}
+.clue-note[hidden]{display:none!important}
+@media(max-width:740px){#expertToggle{justify-content:center;min-height:43px}.clue-note{text-align:center}}
+</style></head><body><main>
 <header>
 <a class="icon" href="index.html" title="CKBsports home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg></a>
 <div class="brand"><div class="brandname"><span class="dots"><i></i><i></i></span>CKBSPORTS</div><h1>NBA Top <span>10</span></h1></div>
@@ -264,12 +297,8 @@ details.ckb-tip .tip-body p{color:inherit;font:400 14px/1.6 system-ui,sans-serif
 <div class="topline"><span id="dateLabel">NBA · Daily</span><button class="linkbtn" id="todaybutton" hidden>Today’s challenge</button></div>
 <div id="play">
 <section class="top10-banner"><div class="top10-banner-top"><div class="category"><div class="eyebrow">Name the top ten</div><h2 id="question">Loading challenge…</h2></div><div class="top10-counters"><div class="top10-stat"><span class="statlabel">Found</span><span class="num" id="count">0/10</span></div><div class="top10-stat" aria-label="Strikes used"><div class="top10-strike-head"><span class="statlabel">Strikes</span><span id="strikecount">0 / 3</span></div><div class="strike-dots" id="strikeDots" aria-hidden="true"><span class="strike-dot">×</span><span class="strike-dot">×</span><span class="strike-dot">×</span></div></div></div></div><div class="bar" role="progressbar" aria-label="Correct answers" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><i id="fill"></i></div></section>
-<section id="modeChoice" hidden style="text-align:center;padding:20px 8px">
- <h3>Choose your mode</h3><p>This choice locks for this challenge.</p>
- <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap">
- <button type="button" class="submit" id="standardChoice">Standard · Team clues</button>
- <button type="button" class="submit" id="expertChoice">Expert · No clues</button></div></section>
- <div class="top10-controls"><form id="guessform"><input id="entry" disabled aria-label="Player name" placeholder="Enter a player name..." autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go"><button class="submit" id="submit" type="submit" disabled>Guess</button></form><button type="button" id="expertToggle" aria-pressed="false" disabled aria-label="Expert mode, hide team clues"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/><path class="expert-offmark" d="M4 3 20 21"/></svg>Expert Mode <span id="expertStatus">OFF</span></button></div>
+<div class="top10-controls"><form id="guessform"><input id="entry" disabled aria-label="Player name" placeholder="Enter a player name..." autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go"><button class="submit" id="submit" type="submit" disabled>Guess</button></form><button type="button" id="expertToggle" aria-pressed="false" disabled aria-label="Team clues, off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/><path class="expert-offmark" d="M4 3 20 21"/></svg><span id="clueAction">Show team clues</span> <span id="expertStatus">EXPERT</span></button></div>
+<p id="clueNote" class="clue-note">Revealing team clues switches your result to Standard.</p>
 <div id="feedback" role="status" aria-live="polite"></div>
 <div class="board" id="board" aria-label="Ranked answer list"></div>
 <div class="actions"><button class="linkbtn" id="giveup" disabled>Finish &amp; reveal answers</button></div>
@@ -284,7 +313,7 @@ details.ckb-tip .tip-body p{color:inherit;font:400 14px/1.6 system-ui,sans-serif
 <div class="result-left">
 <section class="result-card">
 <div class="result-scoreline"><div><div class="result-tag">Your score</div><div class="score" id="score"></div><div class="result-note" id="tier"></div></div><div class="result-completion"><b id="completion"></b><span>Completion</span></div></div>
-<div class="result-mode-line"><span>Expert Mode: <strong id="resultMode"></strong></span><span>Strikes Used: <strong id="resultStrikes"></strong></span></div>
+<div class="result-mode-line"><span>Result mode: <strong id="resultMode"></strong></span><span>Strikes Used: <strong id="resultStrikes"></strong></span></div>
 <div class="result-heading"><h3>Community results</h3><small id="communityCount"></small></div>
 <div class="result-metrics"><div>Avg. found<strong id="average">—</strong></div><div>Beat / tied<strong id="percentile">—</strong></div><div>10/10 rate<strong id="perfectRate">—</strong></div></div>
 <p class="result-note" id="communityStatus" role="status"></p><p class="result-note">Standard and Expert scores are compared separately. Older attempts have their own group.</p>
@@ -300,11 +329,11 @@ details.ckb-tip .tip-body p{color:inherit;font:400 14px/1.6 system-ui,sans-serif
 <p id="nextDaily"></p><div id="sharestatus" class="fineprint" role="status"></div>
 </section></div>
 </div>
-<p class="fineprint" id="source"></p><section class="top10-guide" aria-label="Game instructions"><details class="ckb-tip"><summary><svg class="playbook" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="18" r="3"/><path d="M8 18C18 18 10 5 21 5m-4-3 4 3-4 4M3 4l5 5m0-5L3 9m13 7 5 5m0-5-5 5"/></svg><span class="tip-title"><span class="tip-label">Strategy guide</span>Check the cutoff</span><svg class="arrow-tip" aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="m4 7 6 6 6-6"/></svg></summary><div class="tip-body"><div><span class="tip-label">How to approach it</span><p>Choose your clue mode before play. Three distinct misses end the attempt. Read the qualification line before naming a player, especially for shooting percentages.</p></div><div class="tip-example"><span class="tip-label">Example</span><p>A hypothetical 200-attempt minimum rules out someone who went 0 for 2. Look for high-volume shooters. For draft lists, check whether the clue refers to the drafting team or the player’s eventual destination.</p></div></div></details><div><h3>How to play Top 10</h3><p>Name the ten players in the ranking in any order. Each distinct wrong answer costs one of your three strikes. Finish all ten or reveal your result when you run out of strikes.</p></div><div><h3>Expert mode</h3><p>Choose Expert before the board opens to hide team clues. Your choice locks immediately. Correct answers still reveal the player and their statistic. There is no time limit.</p></div></section>
+<p class="fineprint" id="source"></p><section class="top10-guide" aria-label="Game instructions"><details class="ckb-tip"><summary><svg class="playbook" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="18" r="3"/><path d="M8 18C18 18 10 5 21 5m-4-3 4 3-4 4M3 4l5 5m0-5L3 9m13 7 5 5m0-5-5 5"/></svg><span class="tip-title"><span class="tip-label">Strategy guide</span>Check the cutoff</span><svg class="arrow-tip" aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="m4 7 6 6 6-6"/></svg></summary><div class="tip-body"><div><span class="tip-label">How to approach it</span><p>Start without team clues and reveal them if needed. Three distinct misses end the attempt. Read the qualification line before naming a player, especially for shooting percentages.</p></div><div class="tip-example"><span class="tip-label">Example</span><p>A hypothetical 200-attempt minimum rules out someone who went 0 for 2. Look for high-volume shooters. For draft lists, check whether the clue refers to the drafting team or the player’s eventual destination.</p></div></div></details><div><h3>How to play Top 10</h3><p>Name the ten players in the ranking in any order. Each distinct wrong answer costs one of your three strikes. Finish all ten or reveal your result when you run out of strikes.</p></div><div><h3>Team clues</h3><p>Team clues start hidden. Reveal or hide them anytime; any reveal classifies your result as Standard. Correct answers still reveal the player and their statistic. There is no time limit.</p></div></section>
 </section>
 </main>
 <dialog id="helpdialog"><div class="top10-tutor-head"><h3>How to play</h3><button id="tutorialSkip" type="button">Skip</button></div><div id="tutorialArt" class="top10-tutor-art"></div><h2 id="tutorialTitle"></h2><p id="tutorialCopy"></p><span id="challengeNote"></span><div class="top10-tutor-controls"><span id="tutorialStep"></span><button id="tutorialBack" type="button">Back</button><button id="tutorialNext" type="button">Next</button></div></dialog>
 <dialog id="settings"><h3>Settings</h3><div class="settingsrow"><span>Appearance</span><button id="themesetting"></button></div><div class="settingsrow"><span>Correct answer sound</span><button id="soundsetting"></button></div><div class="settingsrow"><span>Daily archive</span><select id="archive" aria-label="Daily archive"></select></div><div class="settingsrow"><span>Personal records</span><button id="recordsButton">View</button></div><div class="settingsrow"><span>Privacy &amp; community</span><button id="privacyPrefs">Settings</button></div><p>Daily results and preferences are saved on this device.</p><div class="actions"><button data-close>Close</button></div></dialog>
 <dialog id="finishdialog"><h3>Reveal the answers?</h3><p>Finish this attempt and view the entire ranking. You won't be able to add more answers to this attempt.</p><div class="actions"><button data-close>Keep playing</button><button class="primary" id="confirmfinish">Finish</button></div></dialog>
 <dialog id="records"><h3>Personal records</h3><div id="recordstats"></div><div class="actions"><button data-close>Close</button></div></dialog>
-<script src="nba-top-10.js?v=arena-results-v5" defer></script></body></html>
+<script src="nba-top-10.js?v=midgame-clues-v1" defer></script></body></html>

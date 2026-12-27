@@ -32,13 +32,13 @@ let step=0
 function tutorial(i){
  step=i
  const answers=slug.includes('one-has')?[g[3],'Choose one of four to eliminate. A new player takes the open spot while the pool lasts.','After 11 eliminations, your last player is your answer. Compare your daily pick with the community.']:g.slice(3)
- if(!answers.length)answers.push('Name all ten players in the category in any order. Check the season and qualifications.','Choose Standard for team clues or Expert to hide them. Choose before you start guessing.','Each wrong answer costs a strike. Find all ten before your third strike.')
+ if(!answers.length)answers.push('Name all ten players in the category in any order. Check the season and qualifications.','Start with team clues hidden. Reveal or hide them any time; showing clues makes your result Standard.','Each wrong answer costs a strike. Find all ten before your third strike.')
  const samples=slug.includes('one-has')?['12 players|4 on screen','Keep|Eliminate|Keep|Keep','12 → 1|Your pick']:{
  'salary-cap':['$100M|5 open slots','QB|RB|RB|WR|WR','950|/ 1,000'],
  'stat-sniper':['Target|112 TD','62 + 25|87 TD','109 / 112|Lock in'],
  'start-bench-cut':['A|B|C','Start|Bench|Cut','Round 1|2|3'],
  connections:['A B C D|E F G H|I J K L|M N O P','A|F|K|P','4 groups|16 players'],
- 'name-rush':['01:00|Ready','Smith ✓|00:59','14 found|6 missed']}[slug]||['#1|#2|…|#10','Standard|Expert','×|×|○']
+ 'name-rush':['01:00|Ready','Smith ✓|00:59','14 found|6 missed']}[slug]||['#1|#2|…|#10','Clues hidden|Reveal clues','×|×|○']
  show(g[0],'<div class="demo2">'+samples[i].split('|').map(x=>'<b>'+x+'</b>').join('')+'</div><div class="steps2">'+[0,1,2].map(j=>'<i class="'+(j<=i?'lit':'')+'"></i>').join('')+'</div><small>STEP '+(i+1)+' OF 3</small><h3>'+['Your goal','How to play',slug.includes('one-has')||slug==='start-bench-cut'?'Your results':'How to score'][i]+'</h3><p>'+answers[i]+'</p><div class="row2"><button data-close>Skip</button><button data-prev '+(!i?'disabled':'')+'>Back</button><button class="go2" data-next>'+(i===2?'Play':'Next →')+'</button></div>')
  modal.querySelector('[data-next]').focus()
  const demo=modal.querySelector('.demo2')
@@ -49,7 +49,7 @@ function tutorial(i){
  'start-bench-cut':['Start A','A · B · C','A starts','Assign Bench and Cut to B and C.'],
  'connections':['Submit four','A · F · K · P','Group solved','12 players remain'],
  'name-rush':['Submit Smith','01:00 · 0 found','00:59 · 1 found','The clock is running.']
- })[slug]||['Try Expert','Team clue · DAL','Team clue hidden','Three strikes still apply.']
+ })[slug]||['Show team clues','Team clue hidden','Team clue · DAL','Standard result · Three strikes still apply.']
  demo.innerHTML='<strong>'+trial[1]+'</strong><button type="button">'+trial[0]+'</button><small aria-live="polite">Practice example</small>'
  demo.classList.add('practice2')
  demo.querySelector('button').onclick=e=>{const on=e.currentTarget.textContent===trial[0];demo.querySelector('strong').textContent=trial[on?2:1];demo.querySelector('small').textContent=on?trial[3]:'Practice example';e.currentTarget.textContent=on?'Reset example':trial[0]}
