@@ -206,7 +206,7 @@ footer nav button{color:inherit;font:inherit;text-decoration:underline}
 @media(max-width:760px){.home-settings{top:54px;right:20px}.today{gap:12px 14px;padding:12px}.stat .v{font-size:17px}.stats{gap:10px}.stat .k{font-size:10px}.timer .v{font-size:17px}.prog-head b{white-space:nowrap}}
 @media(max-width:380px){.wrap{padding-inline:12px}.title{font-size:14px}.btn{font-size:12px}.btns .btn.ghost{padding-inline:8px}.stats{gap:8px}.stat .v{font-size:16px}.timer .v{font-size:15px}}
 </style>
-<script src="daily-position-rotation.js?v=20261227-v3"></script><link rel="stylesheet" href="/studio.css"><script defer src="/studio.js"></script><link rel="stylesheet" href="/navigation21.css"></head>
+<script src="daily-position-rotation.js?v=20261227-v3"></script><link rel="stylesheet" href="/studio.css"><script defer src="/studio.js"></script><link rel="stylesheet" href="/navigation21.css"><link rel="stylesheet" href="/ckb-design.css"><script defer src="/ckb-design.js"></script></head>
 <body>
 <header class="ckb-main-header">
   <div class="wrap bar ckb-main-header-inner">
@@ -286,14 +286,14 @@ const games=[
    art:`<div class="art"><div class="conn">${'aaaabbbbccccdddd'.split('').map((x,i)=>`<i class="${i<4?x:''}"></i>`).join('')}</div></div>`},
   {id:'name-rush',name:'Name Rush',desc:"Race the clock to name players in 60 seconds.",c:'--g6',pos:[],
    art:`<div class="art"><div class="rush"><div class="h"><span>FOUND 8/20</span><span class="mono">0:32</span></div><div class="b"><i></i></div><div class="in"></div><div class="row"><i></i><i></i></div></div></div>`},
-  {id:'top-10',name:'NFL Top 10',desc:"Find ten NFL leaders before three strikes.",c:'--g7',pos:[],
+  {id:'top-10',name:'NFL Top 10',desc:"Find the NFL top ten with or without team clues.",c:'--g7',pos:[],
    art:`<div class="art"><div class="top"><div class="h"><span>TOP 10</span><span>6/10</span></div><div class="cols">${[1,1,1,0,1,1,0,1,0,0].map(f=>`<i class="${f?'f':''}"></i>`).join('')}</div></div></div>`}
 ].map(g=>({...g,sport:"nfl"}));
 games.push({id:"nba-top-10",sport:"nba",name:"NBA Top 10",desc:"Name the NBA top ten with or without team clues.",c:"--g7",pos:[],art:games.find(g=>g.id==="top-10").art});
 games.push({id:"nba-one-has-to-go",sport:"nba",name:"NBA One Has To Go",desc:"Compare NBA players across positions in a 12-player debate.",c:"--g1",pos:[],art:games.find(g=>g.id==="one-has-to-go").art});
 const replicaArt='<div class="art"><div class="top"><div class="h"><span>STAT REPLICA</span><span>94%</span></div><div class="cols"><i class="f"></i><i class="f"></i><i></i><i class="f"></i><i class="f"></i><i></i><i class="f"></i><i class="f"></i></div></div></div>';
 games.push({id:'stat-replica',sport:'nfl',name:'Stat Replica',desc:'Match a historical season across eight stat selections.',c:'--g8',pos:[],art:replicaArt},{id:'nba-stat-replica',sport:'nba',name:'Stat Replica',desc:'Match a historic NBA season across eight stat selections.',c:'--g8',pos:[],art:replicaArt});
-const approvedOrder=['stat-replica','one-has-to-go','top-10','name-rush','connections','salary-cap','stat-sniper','start-bench-cut','nba-stat-replica','nba-top-10','nba-one-has-to-go'];
+const approvedOrder=['stat-replica','stat-sniper','one-has-to-go','top-10','name-rush','connections','salary-cap','start-bench-cut','nba-stat-replica','nba-top-10','nba-one-has-to-go'];
 games.sort((a,b)=>approvedOrder.indexOf(a.id)-approvedOrder.indexOf(b.id));
 const check='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>';
 const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';

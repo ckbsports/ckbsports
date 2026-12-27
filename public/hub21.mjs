@@ -6,14 +6,14 @@ const $=id=>document.getElementById(id),app=$('app'),page=document.body.dataset.
 const today=new Date(Date.now()-18000000).toISOString().slice(0,10),shift=(d,n)=>new Date(Date.parse(d)+86400000*n).toISOString().slice(0,10),fmt=(d,opts={month:'short',day:'numeric'})=>new Date(d+'T12:00Z').toLocaleDateString('en-US',{...opts,timeZone:'UTC'}),number=n=>Number(n||0).toLocaleString('en-US'),sum=a=>a.reduce((s,v)=>s+v,0),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
 const games=[
  ['stat-replica','Stat Replica','NFL','SR','#006c73','ckb-stat-replica-v1'],
- ['nba-stat-replica','Stat Replica','NBA','SR','#006c73','ckb-nba-stat-replica-v1'],
- ['one-has-to-go','One Has To Go','NFL','OG','#97620c','ckb-elimination-p2'],
  ['stat-sniper','Stat Sniper','NFL','SS','#6e3ac4','ckb-sniper-p2'],
- ['start-bench-cut','Start Bench Cut','NFL','SB','#225eac','ckb-sbc-v1'],
- ['salary-cap','Salary Cap','NFL','SC','#08775c','ckb-salary-cap-v7'],
- ['connections','Connections','NFL','CO','#8552bb','ckb-connections-v1'],
- ['name-rush','Name Rush','NFL','NR','#b94b11','ckb-name-rush-v1'],
+ ['one-has-to-go','One Has To Go','NFL','OG','#97620c','ckb-elimination-p2'],
  ['top-10','Top 10','NFL','10','#244b7f','ckb-top10-v1'],
+ ['name-rush','Name Rush','NFL','NR','#b94b11','ckb-name-rush-v1'],
+ ['connections','Connections','NFL','CO','#8552bb','ckb-connections-v1'],
+ ['salary-cap','Salary Cap','NFL','SC','#08775c','ckb-salary-cap-v7'],
+ ['start-bench-cut','Start Bench Cut','NFL','SB','#225eac','ckb-sbc-v1'],
+ ['nba-stat-replica','Stat Replica','NBA','SR','#006c73','ckb-nba-stat-replica-v1'],
  ['nba-top-10','Top 10','NBA','10','#c24b11','ckb-nba-top10-v1'],
  ['nba-one-has-to-go','One Has To Go','NBA','OG','#97620c','ckb-nba-ohtg-v1']
 ].map(([id,name,sport,code,color,key])=>({id,name,sport,code,color,key,days:new Map(),scoreLimits:new Map(),states:new Map(),records:[]}));
