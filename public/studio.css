@@ -103,3 +103,19 @@ html[data-game] #bar2 > div > h1 {letter-spacing:-.055em;font-weight:800}
 html[data-game] #bar2 > div > small {letter-spacing:.16em}
 
 .hub2 a,.options2 a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;color:inherit;text-decoration:none;border:1px solid transparent;border-radius:10px;font-weight:700}.hub2 a[aria-current]{background:var(--panel,#8882);border-color:var(--line,#8884)}.hub2{gap:6px;flex-wrap:nowrap}.options2 a{justify-content:start;border-color:var(--line,#8884)}@media(max-width:480px){.hub2 a{font-size:12px;padding:8px 10px}}
+
+/* Exact existing homepage brand lockup, reused by information pages and feedback. */
+.ckb-wordmark{display:inline-flex;align-items:center;gap:16px;white-space:nowrap;color:var(--ink2,var(--text));font:800 16px/1.55 Jakarta,Arial,sans-serif;letter-spacing:.075em;text-decoration:none;flex:none}
+.ckb-wordmark i{display:block;width:9px;height:9px;background:#bba1e9;border-radius:50%;box-shadow:8px 0 #56c3bb;flex:0 0 9px}
+#studio.ckb-feedback-branded{width:min(672px,94vw);border-radius:16px;padding:24px;box-shadow:none}
+#studio.ckb-feedback-branded::backdrop{backdrop-filter:none}
+#studio.ckb-feedback-branded .ckb-wordmark{margin:2px 50px 12px 0}
+#studio.ckb-feedback-branded #feedback2{gap:10px}
+#studio.ckb-feedback-branded #feedback2 :is(select,input,textarea){background:var(--paper);border-radius:12px;text-align:left}
+#studio.ckb-feedback-branded #feedback2 textarea{min-height:130px}
+#studio.ckb-feedback-branded #feedback2 .go2{background:#087b55;color:#fff;border-radius:12px}
+@media(max-width:540px){#studio.ckb-feedback-branded{padding:18px}#studio.ckb-feedback-branded .ckb-wordmark{font-size:14px}}
+
+#studio.ckb-feedback-branded .ckb-feedback-theme{position:absolute;top:16px;right:60px;width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--edge);border-radius:12px;background:var(--paper);color:inherit;padding:0}
+#studio.ckb-feedback-branded .ckb-feedback-theme svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#studio.ckb-feedback-branded .ckb-wordmark{margin-right:100px}

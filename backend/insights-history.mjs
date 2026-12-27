@@ -3,7 +3,7 @@ const send=(body,status=200)=>Response.json(body,{status,headers:{'Cache-Control
 const day=()=>new Date(Date.now()-18000000).toISOString().slice(0,10);
 const date=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(Date.parse(s)).toISOString().slice(0,10)===s;
 const shift=(s,n)=>new Date(Date.parse(s)+n*86400000).toISOString().slice(0,10);
-const games="'one-has-to-go','one-has-to-go-prompt-v1','stat-sniper','start-bench-cut','salary-cap','salary-cap-v2','connections','name-rush','top-10','nba-top-10','nba-one-has-to-go','stat-replica','nba-stat-replica'";
+const games="'one-has-to-go','one-has-to-go-prompt-v1','stat-sniper','stat-sniper-v2','start-bench-cut','salary-cap','salary-cap-v2','connections','name-rush','top-10','nba-top-10','nba-one-has-to-go','stat-replica','nba-stat-replica'";
 export async function insightsHistory(request,db){
  if(request.method!=='GET')return send({error:'Method not allowed'},405);
  if(!db)return send({error:'Community unavailable'},503);

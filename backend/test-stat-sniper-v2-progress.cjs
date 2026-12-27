@@ -1,0 +1,13 @@
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
+const source=fs.readFileSync(__dirname+'/../public/index.html','utf8');
+const code=source.slice(source.indexOf('const ckbProgressGames='),source.indexOf('const gameLinks='));
+const storage=new Map(),local={get length(){return storage.size},key:i=>[...storage.keys()][i],getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)};
+const rotation=vm.runInNewContext(fs.readFileSync(__dirname+'/../public/daily-position-rotation.js','utf8'),{window:{}});
+const els={},ctx=vm.createContext({ckbRotation:rotation,document:{getElementById:id=>els[id]??={textContent:''}},ckbDailyDate:(now=new Date())=>new Date(now.getTime()-18000000).toISOString().slice(0,10),local});
+vm.runInContext(code,ctx);const day='2026-12-27',position=rotation.sniper(day).position;
+const get=()=>vm.runInContext('ckbReadProgress(local,"2026-12-27").find(g=>g.slug==="stat-sniper")',ctx);
+local.setItem('ckb-sniper-p2-daily-'+day+'-'+position,JSON.stringify({done:true}));assert.equal(get().done[0],false);
+local.setItem('ckb-sniper-p2-v2-daily-'+day+'-'+position,JSON.stringify({done:true,at:day+'T12:00:00Z'}));assert.equal(get().done[0],true);
+vm.runInContext('ckbUpdateStreaks(local,"2026-12-27",0)',ctx);assert.ok(JSON.parse(local.getItem('ckb-daily-streak-ledger-v2'))[day].includes('stat-sniper:'+position));
+assert.equal(rotation.position('stat-sniper','2027-06-25'),null);
+console.log('PASS: real scheduled position, new save namespace, legacy result does not mark new game complete, daily streak, schedule expiry.');

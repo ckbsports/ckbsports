@@ -1,5 +1,5 @@
 (()=>{
-const q=s=>document.querySelector(s),slug=location.pathname.split('/').pop().replace('.html','')||'index'
+const q=s=>document.querySelector(s),slug=(location.pathname.split('/').pop().replace('.html','')||'index').replace('stat-sniper-legacy','stat-sniper'),sniperV2=document.body.dataset.sniperVersion==='2'
 const games={
 'one-has-to-go':['One Has To Go','#936006','#ffcf67','Eliminate the player who fits the prompt least. Read the line below the question before you choose.'],
 'nba-one-has-to-go':['One Has To Go','#936006','#ffcf67','Compare guards, forwards and centers together. Keep the players who fit the prompt best.'],
@@ -19,7 +19,7 @@ colors();document.addEventListener('click',()=>setTimeout(colors),true)
 const nav='<a href="/">Games</a><a href="/insights">Insights</a><a href="/records">Records</a><a href="/archive">Archive</a><button data-view="feedback">Feedback</button>' 
 const modal=document.createElement('dialog');modal.id='studio';document.body.append(modal)
 const close='<button class="x2" aria-label="Close" data-close>×</button>'
-function show(title,content){modal.innerHTML=close+'<small>CKBSPORTS</small><h2>'+title+'</h2>'+content;if(!modal.open)modal.showModal();modal.scrollTop=0;modal.querySelector('button').focus()}
+function show(title,content){const branded=title==='Send feedback'||title==='Feedback sent';modal.classList.toggle('ckb-feedback-branded',branded);modal.innerHTML=close+(branded?'<a class="ckb-wordmark" href="/" aria-label="CKBsports home"><i aria-hidden="true"></i>CKBSPORTS</a>':'<small>CKBSPORTS</small>')+'<h2>'+title+'</h2>'+content;if(branded){const themeControl=(document.getElementById('theme')||document.getElementById('themeTop')||document.getElementById('themeToggle'));if(themeControl){const button=document.createElement('button');button.type='button';button.className='ckb-feedback-theme';const update=()=>{const light=read('ckbGameTheme')==='light';button.setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode');button.title=button.getAttribute('aria-label');button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(light?'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>')+'</svg>'};update();button.onclick=()=>{themeControl.click();colors();update()};modal.prepend(button)}}if(!modal.open)modal.showModal();modal.scrollTop=0;modal.querySelector('[data-close]').focus()}
 const now=()=>new Date(Date.now()-5*36e5).toISOString().slice(0,10)
 const fmt=d=>new Date(d+'T12:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})
 const label=k=>(k.includes('one-has')?(k.startsWith('nba')?'NBA · ':'NFL · '):'')+games[k][0]
@@ -55,7 +55,7 @@ function tutorial(i){
  demo.querySelector('button').onclick=e=>{const on=e.currentTarget.textContent===trial[0];demo.querySelector('strong').textContent=trial[on?2:1];demo.querySelector('small').textContent=on?trial[3]:'Practice example';e.currentTarget.textContent=on?'Reset example':trial[0]}
  }
 }
-if(g){
+if(g&&!sniperV2){
  root.dataset.game=slug;root.style.setProperty('--sport',g[1]);root.style.setProperty('--night',g[2])
  const old=q('header,.header'),bar=document.createElement('div');bar.id='bar2'
  const svg=d=>'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>'
@@ -117,7 +117,7 @@ document.addEventListener('click',async e=>{
  const list=q('#stats2')
  try{const res=await fetch('/api/insights');if(!res.ok)throw Error()
  const rows=await res.json(),counts={}
- for(const r of rows){const k=({'salary-cap-v2':'salary-cap','one-has-to-go-prompt-v1':'one-has-to-go'})[r.game]||r.game;if(Object.hasOwn(games,k))counts[k]=(counts[k]||0)+Number(r.attempts)}
+ for(const r of rows){const k=({'salary-cap-v2':'salary-cap','one-has-to-go-prompt-v1':'one-has-to-go','stat-sniper-v2':'stat-sniper'})[r.game]||r.game;if(Object.hasOwn(games,k))counts[k]=(counts[k]||0)+Number(r.attempts)}
  list.textContent=''
  for(const k of Object.keys(games).sort((a,b)=>(counts[b]||0)-(counts[a]||0))){const el=document.createElement('div'),n=document.createElement('b');el.className='line2';el.textContent=label(k);n.textContent=(counts[k]||0).toLocaleString();el.append(n);list.append(el)}
  }catch{list.textContent='Community results are temporarily unavailable.'}}

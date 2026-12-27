@@ -206,7 +206,7 @@ footer nav button{color:inherit;font:inherit;text-decoration:underline}
 @media(max-width:760px){.home-settings{top:54px;right:20px}.today{gap:12px 14px;padding:12px}.stat .v{font-size:17px}.stats{gap:10px}.stat .k{font-size:10px}.timer .v{font-size:17px}.prog-head b{white-space:nowrap}}
 @media(max-width:380px){.wrap{padding-inline:12px}.title{font-size:14px}.btn{font-size:12px}.btns .btn.ghost{padding-inline:8px}.stats{gap:8px}.stat .v{font-size:16px}.timer .v{font-size:15px}}
 </style>
-<script src="daily-position-rotation.js?v=20261223-v2"></script><link rel="stylesheet" href="/studio.css"><script defer src="/studio.js"></script><link rel="stylesheet" href="/navigation21.css"></head>
+<script src="daily-position-rotation.js?v=20261227-v3"></script><link rel="stylesheet" href="/studio.css"><script defer src="/studio.js"></script><link rel="stylesheet" href="/navigation21.css"></head>
 <body>
 <header class="ckb-main-header">
   <div class="wrap bar ckb-main-header-inner">
@@ -276,7 +276,7 @@ const person='<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8
 const games=[
   {id:'one-has-to-go',name:'One Has To Go',desc:"Eliminate 11 players to answer the daily debate.",c:'--g1',pos:[],
    art:`<div class="art ohtg"><div class="pcard">${person}</div><div class="pcard">${person}</div><div class="pcard">${person}</div></div>`},
-  {id:'stat-sniper',name:'Stat Sniper',desc:"Get close to the target without going over.",c:'--g2',pos:[],
+  {id:'stat-sniper',name:'Stat Sniper',desc:"Pick five players and match three statistical targets.",c:'--g2',pos:[],
    art:`<div class="art target"><svg viewBox="0 0 120 120" fill="none"><circle cx="54" cy="66" r="44" fill="var(--thumb-paper)"/><circle cx="54" cy="66" r="44" stroke="currentColor" stroke-opacity=".35" stroke-width="3"/><circle cx="54" cy="66" r="29" stroke="currentColor" stroke-opacity=".55" stroke-width="7"/><circle cx="54" cy="66" r="11" fill="currentColor" fill-opacity=".75"/><path d="M54 66L104 16" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M86 14h20v20" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`},
   {id:'start-bench-cut',name:'Start Bench Cut',desc:"Give three players three different roles.",c:'--g3',pos:[],
    art:`<div class="art"><div class="sbc"><div>START</div><div>BENCH</div><div>CUT</div></div></div>`},
@@ -312,7 +312,7 @@ const ckbProgressGames=[
  {slug:'nba-top-10',prefix:'ckb-nba-top10-v1',positions:['ALL'],complete:s=>s.done===true},
  {slug:'nba-one-has-to-go',prefix:'ckb-nba-ohtg-v1',positions:['ALL'],complete:s=>s.done===true&&Array.isArray(s.out)&&s.out.length===11&&s.active?.length===1}
 ];
-function ckbRotationGames(day){return ckbProgressGames.filter(g=>(!g.slug.includes('stat-replica')||(day>='2026-12-26'&&day<='2027-03-25'))&&(g.slug!=='connections'||day>='2026-12-13')&&(g.slug!=='name-rush'||(day>='2026-12-15'&&day<='2027-03-14'))&&(g.slug!=='top-10'||(day>='2026-12-18'&&day<='2027-03-21'))&&(g.slug!=='nba-top-10'||(day>='2026-12-21'&&day<='2027-03-21'))&&(g.slug!=='nba-one-has-to-go'||day>='2026-12-23')).map(g=>{const p=ckbRotation.position(g.slug,day);return p?{...g,positions:[p]}:g})}
+function ckbRotationGames(day){return ckbProgressGames.filter(g=>(g.slug!=='stat-sniper'||day<'2026-12-27'||!!ckbRotation.sniper(day))&&(!g.slug.includes('stat-replica')||(day>='2026-12-26'&&day<='2027-03-25'))&&(g.slug!=='connections'||day>='2026-12-13')&&(g.slug!=='name-rush'||(day>='2026-12-15'&&day<='2027-03-14'))&&(g.slug!=='top-10'||(day>='2026-12-18'&&day<='2027-03-21'))&&(g.slug!=='nba-top-10'||(day>='2026-12-21'&&day<='2027-03-21'))&&(g.slug!=='nba-one-has-to-go'||day>='2026-12-23')).map(g=>{const p=ckbRotation.position(g.slug,day);return p?{...g,positions:[p],...(g.slug==='stat-sniper'&&day>='2026-12-27'?{prefix:'ckb-sniper-p2-v2'}:{})}:g})}
 function ckbReadProgress(storage,day){
  const read=k=>{try{return JSON.parse(storage.getItem(k))}catch{return null}};
  let keys=[];try{for(let i=0;i<storage.length;i++){const k=storage.key(i);if(k)keys.push(k)}}catch{}
@@ -331,7 +331,7 @@ function ckbUpdateStreaks(storage,today,count){
  const ids=ckbProgressGames.flatMap(g=>g.positions.map(p=>g.slug+':'+p));
  if(raw&&typeof raw==='object')for(const [d,a] of Object.entries(raw))if(valid(d)&&Array.isArray(a))ledger[d]=[...new Set(a.filter(x=>ids.includes(x)))];
  // Backfill only historical records with evidence of the actual completion date.
- for(const g of ckbProgressGames){const h=read(g.prefix+'-history');if(!Array.isArray(h))continue;for(const r of h){if(!valid(r?.date)||r.date===today||!(r.kind==='daily'||r.mode==='daily')||typeof r.at!=='string'||!Number.isFinite(Date.parse(r.at))||ckbDailyDate(new Date(r.at))!==r.date)continue;const p=g.slug==='start-bench-cut'?r.position:g.slug==='salary-cap'?'DRAFT':r.mode;const id=g.slug+':'+p;if(!ids.includes(id))continue;(ledger[r.date]??=[]);if(!ledger[r.date].includes(id))ledger[r.date].push(id)}}
+ for(const g of ckbProgressGames){const h=[...(Array.isArray(read(g.prefix+'-history'))?read(g.prefix+'-history'):[]),...(g.slug==='stat-sniper'&&Array.isArray(read('ckb-sniper-p2-v2-history'))?read('ckb-sniper-p2-v2-history'):[])];for(const r of h){if(!valid(r?.date)||r.date===today||!(r.kind==='daily'||r.mode==='daily')||typeof r.at!=='string'||!Number.isFinite(Date.parse(r.at))||ckbDailyDate(new Date(r.at))!==r.date)continue;const p=g.slug==='start-bench-cut'?r.position:g.slug==='salary-cap'?'DRAFT':r.mode;const id=g.slug+':'+p;if(!ids.includes(id))continue;(ledger[r.date]??=[]);if(!ledger[r.date].includes(id))ledger[r.date].push(id)}}
  ledger[today]=ckbReadProgress(storage,today).flatMap(g=>g.positions.filter((_,i)=>g.done[i]).map(p=>g.slug+':'+p));
  try{storage.setItem('ckb-daily-streak-ledger-v2',JSON.stringify(ledger))}catch{}
  const prev=d=>new Date(Date.parse(d+'T00:00:00Z')-86400000).toISOString().slice(0,10);

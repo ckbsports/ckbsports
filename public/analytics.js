@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const ID='G-BV0N61W00H',KEY='ckb-analytics-consent-v1',LEDGER='ckb-analytics-events-v1';
-const game=location.pathname.replace(/\/+$/,'').split('/').pop().replace(/\.html$/,'')||'index';
+const game=location.pathname.replace(/\/+$/,'').split('/').pop().replace(/\.html$/,'').replace('stat-sniper-legacy','stat-sniper')||'index';
 function pageLocation(){const u=new URL(location.href);u.hash='';for(const key of [...u.searchParams.keys()])if(!/^(utm_(source|medium|campaign|id|term|content|source_platform|creative_format|marketing_tactic)|gclid|dclid|gbraid|wbraid|mode)$/.test(key))u.searchParams.delete(key);return u.href}
 let allowed=false,loaded=false,choice=null,ledger={},observed=new Map();
 function read(k){try{return localStorage.getItem(k)}catch{return null}}

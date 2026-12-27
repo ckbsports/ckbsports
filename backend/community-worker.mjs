@@ -1,3 +1,4 @@
+import {sniperV2Community} from './stat-sniper-v2-community.mjs';
 import {statReplicaCommunity} from './stat-replica-community.mjs';
 import {insightsHistory} from './insights-history.mjs';
 import {nbaOhtgCommunity} from './nba-one-has-to-go-community.mjs';
@@ -26,6 +27,7 @@ export async function community(request,db){const u=new URL(request.url);if(!db)
  }catch(e){console.error('community request failed',String(e));return json({error:'Community service unavailable'},503)}}
 import {services,cleanup} from './site-services.mjs';
 export default {async fetch(request,env){
+ if(new URL(request.url).pathname==='/api/stat-sniper-v2-community')return sniperV2Community(request,env.COMMUNITY_DB);
  if(new URL(request.url).pathname==='/api/stat-replica-community')return statReplicaCommunity(request,env.COMMUNITY_DB);
  if(new URL(request.url).pathname==='/api/insights-history')return insightsHistory(request,env.COMMUNITY_DB);
  if(['/api/feedback','/api/insights','/api/connections-community'].includes(new URL(request.url).pathname))return services(request,env.COMMUNITY_DB);

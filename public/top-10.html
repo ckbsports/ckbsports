@@ -233,6 +233,12 @@ dialog{border-radius:18px;background:var(--panel);color:var(--ink);font:400 14px
 @media(max-width:620px){#results{gap:14px}#results .result-left{grid-template-columns:1fr}#results .result-left .result-card:first-child{grid-row:auto}#results .resultboard{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}#results .result-answer{min-height:60px}#results .result-answer .name{font-size:13px}}
 @media(prefers-reduced-motion:reduce){#results .score-pop #endFound{animation:none}}
 
+
+/* Center only the daily challenge; retain established type, spacing tokens and counters. */
+#play .top10-banner-top{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch}
+#play .top10-banner-top .category{text-align:center}
+#play .top10-counters{justify-self:end}
+@media(max-width:740px){#play .top10-counters{justify-self:stretch}}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cantata+One&family=Poppins:wght@400;500;600;700&family=Source+Code+Pro:wght@500;600;700&display=swap" rel="stylesheet"><style>#modeChoice button{min-height:46px;border-radius:14px;padding:10px 18px}#expertChoice{background:var(--brand);color:var(--button-ink)}
 details.ckb-tip{--tone:var(--brand,var(--accent,#6386ce));grid-column:1/-1;box-sizing:border-box;margin:0 auto 14px;width:100%;max-width:1100px;color:var(--ink,var(--text,inherit));text-align:left;font:normal 14px/1.55 system-ui,sans-serif;letter-spacing:normal;text-transform:none;background:color-mix(in srgb,var(--tone) 7%,transparent);border-radius:15px;container-type:inline-size}
 .ckb-tip>summary{display:flex;gap:13px;align-items:center;list-style:none;cursor:pointer;padding:15px 17px;border-radius:15px;min-height:44px;box-sizing:border-box}

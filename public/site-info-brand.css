@@ -1,0 +1,24 @@
+
+/* Scoped CKBsports 2.1 information-page header; existing legal content untouched. */
+@font-face{font-family:Jakarta;src:url(jakarta.woff2) format("woff2");font-weight:200 800;font-display:swap}
+html.ckb-info-page{--bg:#15171c;--card:#20232b;--text:#f6f6fa;--muted:#c1c5d1;--brand:#75d6b0;--line:#393e49;font-family:Jakarta,Arial,sans-serif}
+html.ckb-info-page.light{--bg:#faf8f3;--card:#fffefa;--text:#20232b;--muted:#5f6571;--brand:#176b55;--line:#e4e1db}
+html.ckb-info-page body{font-family:Jakarta,Arial,sans-serif;font-size:15px;line-height:1.65}
+.ckb-info-page .ckb-info-header{padding:0;background:var(--card);border-bottom:1px solid var(--line);display:block}
+.ckb-info-header-inner{max-width:1090px;margin:auto;display:flex;align-items:center;gap:14px;min-height:70px;padding:10px 24px}
+.ckb-info-page .ckb-wordmark{color:var(--text);font:800 16px/1.55 Jakarta,Arial,sans-serif;letter-spacing:.075em;text-decoration:none}
+.ckb-info-page-name{font-weight:700;font-size:14px;color:var(--muted);border-left:1px solid var(--line);padding-left:14px;line-height:1.4}
+.ckb-info-actions{display:flex;gap:8px;margin-left:auto;flex-shrink:0}
+.ckb-info-page .ckb-info-icon{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--text);font:700 13px/1.3 Jakarta,Arial,sans-serif;text-decoration:none;letter-spacing:0}
+.ckb-info-page .ckb-info-icon svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.ckb-info-page .ckb-info-icon:hover{border-color:var(--brand)}
+.ckb-info-page main{max-width:800px;padding:18px 24px 44px}
+.ckb-info-page h1{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.04em;margin:20px 0 12px}
+.ckb-info-page h2{font-size:21px;letter-spacing:-.025em;font-weight:800}
+.ckb-info-page .panel{padding:18px 20px;border-radius:16px;background:var(--card);border-color:var(--line)}
+.ckb-info-page .panel h2{margin-top:0}
+.ckb-info-page p,.ckb-info-page li{overflow-wrap:anywhere}
+.ckb-info-page .ckb-site-links{border-top:1px solid var(--line);padding-top:18px;margin-top:32px;font-family:Jakarta,Arial,sans-serif;gap:8px 13px}
+.ckb-info-page .ckb-site-links a,.ckb-info-page .ckb-site-links button{color:var(--muted);text-decoration:none}
+.ckb-info-page .ckb-site-links a:hover,.ckb-info-page .ckb-site-links button:hover{color:var(--brand);text-decoration:underline}
+@media(max-width:620px){.ckb-info-header-inner{padding:8px 16px;min-height:60px;gap:8px}.ckb-info-page .ckb-wordmark{font-size:14px}.ckb-info-page-name{display:none}.ckb-info-page .ckb-info-icon{padding:8px;width:44px}.ckb-info-icon span{display:none}.ckb-info-page main{padding:14px 16px 35px}.ckb-info-page h1{margin-top:14px}.ckb-info-page h2{font-size:19px}.ckb-info-page .panel{padding:14px}.ckb-info-page .ckb-site-links{justify-content:flex-start}}
