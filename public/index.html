@@ -14,14 +14,14 @@ try{document.documentElement.dataset.theme=localStorage.getItem('ckbGameTheme')=
 :root{
   --bg:#F3EEE4; --surface:#FFFCF5; --surface-2:#ECE6DA; --line:#E0D8C9;
   --ink:#2A2530; --ink-2:#6B6472; --brand:#7A5C96; --brand-ink:#FFFCF5; --ok:#3F7A57;
-  --g1:#A9C6EC; --g2:#F3D88A; --g3:#CDB8DF; --g4:#B7DDBF; --g5:#E9B7A6; --g6:#BFE2C4; --g7:#C6C3F0;
+  --g1:#A9C6EC; --g2:#F3D88A; --g3:#CDB8DF; --g4:#B7DDBF; --g5:#E9B7A6; --g6:#BFE2C4; --g7:#C6C3F0; --g8:#B9DDDA;
   --thumb-ink:#2A2530; --thumb-line:rgba(42,37,48,.18); --thumb-paper:rgba(255,252,245,.78);
   --radius:18px;
 }
 [data-theme="dark"]{
   --bg:#141218; --surface:#1D1A22; --surface-2:#27232E; --line:#332E3B;
   --ink:#F1ECF5; --ink-2:#A39CAB; --brand:#B79BD3; --brand-ink:#141218; --ok:#7FC79A;
-  --g1:#5B7699; --g2:#9C8546; --g3:#7D6693; --g4:#55836A; --g5:#9A6556; --g6:#5E8A68; --g7:#6A66A0;
+  --g1:#5B7699; --g2:#9C8546; --g3:#7D6693; --g4:#55836A; --g5:#9A6556; --g6:#5E8A68; --g7:#6A66A0; --g8:#487e7b;
   --thumb-ink:#F6F1E8; --thumb-line:rgba(246,241,232,.22); --thumb-paper:rgba(20,18,24,.35);
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -291,11 +291,17 @@ const games=[
 ].map(g=>({...g,sport:"nfl"}));
 games.push({id:"nba-top-10",sport:"nba",name:"NBA Top 10",desc:"Name the NBA top ten with or without team clues.",c:"--g7",pos:[],art:games.find(g=>g.id==="top-10").art});
 games.push({id:"nba-one-has-to-go",sport:"nba",name:"NBA One Has To Go",desc:"Compare NBA players across positions in a 12-player debate.",c:"--g1",pos:[],art:games.find(g=>g.id==="one-has-to-go").art});
+const replicaArt='<div class="art"><div class="top"><div class="h"><span>STAT REPLICA</span><span>94%</span></div><div class="cols"><i class="f"></i><i class="f"></i><i></i><i class="f"></i><i class="f"></i><i></i><i class="f"></i><i class="f"></i></div></div></div>';
+games.push({id:'stat-replica',sport:'nfl',name:'Stat Replica',desc:'Match a historical season across eight stat selections.',c:'--g8',pos:[],art:replicaArt},{id:'nba-stat-replica',sport:'nba',name:'Stat Replica',desc:'Match a historic NBA season across eight stat selections.',c:'--g8',pos:[],art:replicaArt});
+const approvedOrder=['stat-replica','one-has-to-go','top-10','name-rush','connections','salary-cap','stat-sniper','start-bench-cut','nba-stat-replica','nba-top-10','nba-one-has-to-go'];
+games.sort((a,b)=>approvedOrder.indexOf(a.id)-approvedOrder.indexOf(b.id));
 const check='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>';
 const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const inf='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6.5 8.5C3 8.5 3 15.5 6.5 15.5S11 12 12 12s2 3.5 5.5 3.5 3.5-7 0-7S13 12 12 12 10 8.5 6.5 8.5z"/></svg>';
 
 const ckbProgressGames=[
+ {slug:"stat-replica",prefix:"ckb-stat-replica-v1",positions:["ALL"],complete:s=>s.done===true},
+ {slug:"nba-stat-replica",prefix:"ckb-nba-stat-replica-v1",positions:["ALL"],complete:s=>s.done===true},
  {slug:'one-has-to-go',prefix:'ckb-elimination-p2',positions:['QB','RB','WR'],complete:s=>Array.isArray(s.active)&&s.active.length===1&&Array.isArray(s.deck)&&s.deck.length===0&&Array.isArray(s.out)&&s.out.length===s.total-1},
  {slug:'stat-sniper',prefix:'ckb-sniper-p2',positions:['QB','RB','WR'],complete:s=>s.done===true},
  {slug:'start-bench-cut',prefix:'ckb-sbc-v1',positions:['QB','RB','WR'],complete:s=>s.done===true&&Array.isArray(s.results)&&s.results.length===3},
@@ -306,7 +312,7 @@ const ckbProgressGames=[
  {slug:'nba-top-10',prefix:'ckb-nba-top10-v1',positions:['ALL'],complete:s=>s.done===true},
  {slug:'nba-one-has-to-go',prefix:'ckb-nba-ohtg-v1',positions:['ALL'],complete:s=>s.done===true&&Array.isArray(s.out)&&s.out.length===11&&s.active?.length===1}
 ];
-function ckbRotationGames(day){return ckbProgressGames.filter(g=>(g.slug!=='connections'||day>='2026-12-13')&&(g.slug!=='name-rush'||(day>='2026-12-15'&&day<='2027-03-14'))&&(g.slug!=='top-10'||(day>='2026-12-18'&&day<='2027-03-21'))&&(g.slug!=='nba-top-10'||(day>='2026-12-21'&&day<='2027-03-21'))&&(g.slug!=='nba-one-has-to-go'||day>='2026-12-23')).map(g=>{const p=ckbRotation.position(g.slug,day);return p?{...g,positions:[p]}:g})}
+function ckbRotationGames(day){return ckbProgressGames.filter(g=>(!g.slug.includes('stat-replica')||(day>='2026-12-26'&&day<='2027-03-25'))&&(g.slug!=='connections'||day>='2026-12-13')&&(g.slug!=='name-rush'||(day>='2026-12-15'&&day<='2027-03-14'))&&(g.slug!=='top-10'||(day>='2026-12-18'&&day<='2027-03-21'))&&(g.slug!=='nba-top-10'||(day>='2026-12-21'&&day<='2027-03-21'))&&(g.slug!=='nba-one-has-to-go'||day>='2026-12-23')).map(g=>{const p=ckbRotation.position(g.slug,day);return p?{...g,positions:[p]}:g})}
 function ckbReadProgress(storage,day){
  const read=k=>{try{return JSON.parse(storage.getItem(k))}catch{return null}};
  let keys=[];try{for(let i=0;i<storage.length;i++){const k=storage.key(i);if(k)keys.push(k)}}catch{}
@@ -332,7 +338,7 @@ function ckbUpdateStreaks(storage,today,count){
  for(const [id,min] of [['any',1],['all',10]]){const n=d=>Math.max(0,(ledger[d]?.length||0)-(id==='all'&&d>='2026-12-13'?1:0)-(id==='all'&&d>='2026-12-15'&&d<='2027-03-14'?1:0)-(id==='all'&&d>='2026-12-18'&&d<='2027-03-21'?1:0)-(id==='all'&&d>='2026-12-21'&&d<='2027-03-21'?1:0));const qualifies=d=>{if(d<ckbRotation.start)return n(d)>=min;const required=ckbRotationGames(d).flatMap(g=>g.positions.map(p=>g.slug+':'+p));const completed=new Set(ledger[d]||[]);return id==='all'?required.length>0&&required.every(x=>completed.has(x)):required.some(x=>completed.has(x));};let d=qualifies(today)?today:prev(today),current=0,best=0,run=0,last='';while(qualifies(d)){current++;d=prev(d)}for(const date of Object.keys(ledger).sort()){if(qualifies(date)){run=last===prev(date)?run+1:1;best=Math.max(best,run);last=date}else{run=0;last=''}}document.getElementById('ckb-streak-'+id).textContent=current+' day'+(current===1?'':'s');document.getElementById('ckb-best-'+id).textContent='Best: '+best}
 }
 
-const gameLinks={"one-has-to-go": {"daily": "one-has-to-go.html?mode=daily", "unlimited": "one-has-to-go.html?mode=unlimited"}, "stat-sniper": {"daily": "stat-sniper.html?mode=daily", "unlimited": "stat-sniper.html?mode=unlimited"}, "start-bench-cut": {"daily": "start-bench-cut.html?mode=daily", "unlimited": "start-bench-cut.html?mode=unlimited"}, "salary-cap": {"daily": "salary-cap.html?mode=daily", "unlimited": "salary-cap.html?mode=unlimited"}, "connections": {"daily": "connections.html?mode=daily", "unlimited": null}, "name-rush": {"daily": "name-rush.html?mode=daily", "unlimited": null}, "top-10": {"daily": "top-10.html?mode=daily", "unlimited": null}, "nba-top-10": {"daily": "nba-top-10.html?mode=daily", "unlimited": null},"nba-one-has-to-go":{"daily":"nba-one-has-to-go.html?mode=daily","unlimited":"nba-one-has-to-go.html?mode=unlimited"}};
+const gameLinks={"stat-replica":{"daily":"stat-replica.html?mode=daily","unlimited":null},"nba-stat-replica":{"daily":"nba-stat-replica.html?mode=daily","unlimited":null},"one-has-to-go": {"daily": "one-has-to-go.html?mode=daily", "unlimited": "one-has-to-go.html?mode=unlimited"}, "stat-sniper": {"daily": "stat-sniper.html?mode=daily", "unlimited": "stat-sniper.html?mode=unlimited"}, "start-bench-cut": {"daily": "start-bench-cut.html?mode=daily", "unlimited": "start-bench-cut.html?mode=unlimited"}, "salary-cap": {"daily": "salary-cap.html?mode=daily", "unlimited": "salary-cap.html?mode=unlimited"}, "connections": {"daily": "connections.html?mode=daily", "unlimited": null}, "name-rush": {"daily": "name-rush.html?mode=daily", "unlimited": null}, "top-10": {"daily": "top-10.html?mode=daily", "unlimited": null}, "nba-top-10": {"daily": "nba-top-10.html?mode=daily", "unlimited": null},"nba-one-has-to-go":{"daily":"nba-one-has-to-go.html?mode=daily","unlimited":"nba-one-has-to-go.html?mode=unlimited"}};
 const isDone=g=>g.pos.length>0&&g.pos.every(p=>p[1]);
 const doneCount=g=>g.pos.filter(p=>p[1]).length;
 let filter='all',current='home';
@@ -354,7 +360,7 @@ const plural=n=>`${n} game${n===1?'':'s'}`;
 
 function hubSection(s,offset){
   const all=gamesFor(s.id);
-  const pick=[...all.filter(g=>!isDone(g)),...all.filter(isDone)];
+  const pick=all;
   return `${offset===0?'<h1 style="font-size:clamp(20px,3vw,28px);margin:12px 0">Daily NFL &amp; NBA games</h1>':""}<section class="hub-sec" aria-labelledby="h-${s.id}">
     <div class="sec-head">
       <h2 id="h-${s.id}"><span class="sic" aria-hidden="true">${icons[s.id]}</span>${s.name} <span>&middot; ${plural(all.length)}</span></h2>

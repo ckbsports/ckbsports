@@ -9,7 +9,9 @@ const games={
 connections:['NFL Connections','#7144ac','#cda9ff','Find four groups of four NFL players. Think teams, draft classes and career milestones.','Select four players and submit. Open Hints if you need a clue about an unsolved group.','Solve all four groups before you run out of mistakes. Hints are tracked separately.'],
 'name-rush':['Name Rush','#b84207','#ffab65','Read the category first. The 60-second clock starts with your first correct answer.','Type a matching player and submit. Try a surname to save time. Wrong guesses cost only time.','Each different correct player adds one. Review the names you missed when time runs out.'],
 'top-10':['NFL Top 10','#193969','#91bfff'],
-'nba-top-10':['NBA Top 10','#bc4506','#ff9955']}
+'nba-top-10':['NBA Top 10','#bc4506','#ff9955'],
+'stat-replica':['NFL Stat Replica','#006c73','#75d9cf'],
+'nba-stat-replica':['NBA Stat Replica','#006c73','#75d9cf']}
 const g=games[slug],home=slug==='index',read=k=>{try{return localStorage.getItem(k)}catch{}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch{}}
 const root=document.documentElement
 function colors(){root.dataset.studio=read('ckbGameTheme')==='light'?'light':'dark'}
@@ -86,7 +88,7 @@ document.addEventListener('click',async e=>{
  if(form.isConnected&&modal.open)show('Feedback sent','<p>Thank you for helping improve CKBsports.</p>')
  }catch{alert('Unable to send feedback. Please try again or email contact@ckbsports.app.')}finally{button.disabled=false}}}
  if(view==='records'){
- const prefixes=['elimination-p2','nba-ohtg-v1','salary-cap-v7','sniper-p2','sbc-v1','connections-v1','name-rush-v1','top10-v1','nba-top10-v1']
+ const prefixes=['elimination-p2','nba-ohtg-v1','salary-cap-v7','sniper-p2','sbc-v1','connections-v1','name-rush-v1','top10-v1','nba-top10-v1','stat-replica-v1','nba-stat-replica-v1']
  show('Personal records','<p>Completed daily challenges saved in this browser, by game.</p>'+Object.keys(games).map((k,i)=>{
  const dates=new Set()
  try{
@@ -104,9 +106,9 @@ document.addEventListener('click',async e=>{
  }catch{}
  return '<div class="line2">'+label(k)+'<b>'+dates.size+'</b></div>'}).join(''))}
  if(view==='archive'){
- show('Daily archive','<p>Choose an earlier puzzle from the four games with published archives.</p><select aria-label="Game" id="game2">'+['connections','name-rush','top-10','nba-top-10'].map(k=>'<option value="'+k+'">'+label(k)+'</option>').join('')+'</select><div class="options2" id="dates2"></div>')
+ show('Daily archive','<p>Choose an earlier puzzle from games with published archives.</p><select aria-label="Game" id="game2">'+['connections','name-rush','top-10','nba-top-10','stat-replica','nba-stat-replica'].map(k=>'<option value="'+k+'">'+label(k)+'</option>').join('')+'</select><div class="options2" id="dates2"></div>')
  const select=q('#game2'),list=q('#dates2')
- select.onchange=async()=>{const k=select.value;list.textContent='Loading…';try{const d=await(await fetch('/data/'+k+'/'+(k==='connections'?'daily':'manifest')+'.json')).json();if(select.value!==k)return
+ select.onchange=async()=>{const k=select.value;list.textContent='Loading…';try{const d=k.includes('stat-replica')?{days:Object.keys((await import('/stat-replica-catalog.mjs')).CATALOG[k])}:await(await fetch('/data/'+k+'/'+(k==='connections'?'daily':'manifest')+'.json')).json();if(select.value!==k)return
  const days=Array.isArray(d.days)?d.days:d.days?Object.keys(d.days):d.puzzles.map((_,i)=>new Date(Date.parse(d.start)+864e5*i).toISOString().slice(0,10))
  list.innerHTML=days.filter(x=>x<now()&&/^\d{4}-\d\d-\d\d$/.test(x)).sort().reverse().map(x=>'<a href="/'+k+'?day='+x+'">'+fmt(x)+' →</a>').join('')||'No earlier dates available.'}catch{list.textContent='Archive unavailable.'}}
  select.onchange()}

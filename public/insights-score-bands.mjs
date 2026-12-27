@@ -1,7 +1,7 @@
 // Percentage bins, lower-inclusive and upper-exclusive except a separate perfect-score bin.
 // Scores remain in their original units for personal records and comparisons.
 export const scoreMax=(game,day,hash,limits)=>{
- if(game==='stat-sniper')return 100;
+ if(['stat-sniper','stat-replica','nba-stat-replica'].includes(game))return 100;
  if(game==='salary-cap')return 1000;
  if(game==='top-10'||game==='nba-top-10')return 10;
  if(game==='connections')return 4;

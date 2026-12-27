@@ -1,9 +1,12 @@
+import {CATALOG as REPLICA_CATALOG} from './stat-replica-catalog.mjs';
 import {scoreMax,scoreBands} from './insights-score-bands.mjs';
 import {verifiedLabels,sbcBoard,sbcTitle} from './insight-labels.mjs';
 import {PLAYERS,SAMPLES,challengeForDay} from './nba-ohtg-engine.mjs';
 const $=id=>document.getElementById(id),app=$('app'),page=document.body.dataset.page,params=new URLSearchParams(location.search);
 const today=new Date(Date.now()-18000000).toISOString().slice(0,10),shift=(d,n)=>new Date(Date.parse(d)+86400000*n).toISOString().slice(0,10),fmt=(d,opts={month:'short',day:'numeric'})=>new Date(d+'T12:00Z').toLocaleDateString('en-US',{...opts,timeZone:'UTC'}),number=n=>Number(n||0).toLocaleString('en-US'),sum=a=>a.reduce((s,v)=>s+v,0),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
 const games=[
+ ['stat-replica','Stat Replica','NFL','SR','#006c73','ckb-stat-replica-v1'],
+ ['nba-stat-replica','Stat Replica','NBA','SR','#006c73','ckb-nba-stat-replica-v1'],
  ['one-has-to-go','One Has To Go','NFL','OG','#97620c','ckb-elimination-p2'],
  ['stat-sniper','Stat Sniper','NFL','SS','#6e3ac4','ckb-sniper-p2'],
  ['start-bench-cut','Start Bench Cut','NFL','SB','#225eac','ckb-sbc-v1'],
@@ -25,10 +28,10 @@ const on=(id,fn)=>$(id)?.addEventListener('change',e=>fn(e.target.value));
 const bind=(id,fn)=>$(id)?.addEventListener('click',e=>{if(e.target.dataset.val)fn(e.target.dataset.val)});
 const empty=s=>'<p class="empty">'+esc(s)+'</p>',visible=()=>games.filter(g=>(sport==='All'||sport===g.sport)&&(selectedGame==='All'||selectedGame===g.id));
 const gameLink=(g,d,label,replay=false)=>'<a class="action" href="/'+g.id+'?mode=daily'+(d?'&amp;day='+d:'')+(replay?'&amp;replay='+crypto.randomUUID():'')+'">'+label+'</a>';
-const fmtScore=(g,v)=>!Number.isFinite(v)?'—':g.id==='salary-cap'?number(v)+' / 1,000':g.id==='stat-sniper'?v.toFixed(1)+'%':g.id.includes('top-10')?v+' / 10':g.id==='connections'?v+' / 4':v+' names';
+const fmtScore=(g,v)=>!Number.isFinite(v)?'—':g.id==='salary-cap'?number(v)+' / 1,000':g.id==='stat-sniper'?v.toFixed(1)+'%':g.id.includes('stat-replica')?v.toFixed(2)+'%':g.id.includes('top-10')?v+' / 10':g.id==='connections'?v+' / 4':v+' names';
 const scoring=g=>!g.id.includes('one-has-to-go')&&g.id!=='start-bench-cut';
 function resultScore(g,r){if(g.id==='stat-sniper')return r.score??(r.bust?0:r.accuracy??(r.chosen&&r.target?Math.min(100,100*sum(r.chosen.map(p=>p.yards||0))/r.target):null));if(g.id==='connections')return r.groups??r.score??r.solved?.length;if(g.id==='name-rush')return r.found?.length??r.score;return r.score??(g.id.includes('top-10')?r.found?.length:null)}
-function classify(g,r,d,k){if(!r)return null;const complete=!!(r.done||r.active?.length===1||r.results?.length===3),started=!!(r.out?.length||r.chosen?.length||r.picks?.some(Boolean)||r.results?.length||r.guesses?.length||r.found?.length||r.deadline||r.locked||r.strikes||r.mistakes);return {complete,started,r,k,day:d}}
+function classify(g,r,d,k){if(!r)return null;const complete=!!(r.done||r.active?.length===1||r.results?.length===3),started=!!(r.out?.length||r.chosen?.length||r.picks?.some(Boolean)||r.results?.length||r.guesses?.length||r.found?.length||r.deadline||r.history?.length||r.locked||r.strikes||r.mistakes);return {complete,started,r,k,day:d}}
 function loadRecords(){
  for(const g of games){
   const rec=new Map(),state=g.states;g.records=[];
@@ -54,6 +57,7 @@ async function json(url){const r=await fetch(url,{cache:'no-store'});if(!r.ok)th
 async function catalog(){
 
  await Promise.all(games.map(async g=>{try{
+  if(REPLICA_CATALOG[g.id]){for(const [day,c] of Object.entries(REPLICA_CATALOG[g.id]))if(valid(day))g.days.set(day,c.title);return}
   if(g.id==='salary-cap'){for(const c of window.CKB_CAP_SCHEDULE||[])if(valid(c.day))g.days.set(c.day,c.title+' · '+(c.format||'$'+c.cap+'M budget'));return}
   if(g.id==='nba-one-has-to-go'){for(let d='2026-12-23';d<=today;d=shift(d,1)){const c=challengeForDay(d);if(c)g.days.set(d,SAMPLES[c.promptIndex].title)}return}
   if(['one-has-to-go','stat-sniper','start-bench-cut'].includes(g.id)){
@@ -75,7 +79,7 @@ function archive(){
  const all=visible().flatMap(g=>[...g.days.keys()].filter(d=>d<today).map(d=>({g,d}))),dates=[...new Set(all.map(x=>x.d))].sort().reverse();
  if(date===today&&dates.length){date=dates[0];month=date.slice(0,7)}
  const done=all.filter(({g,d})=>status(g,d)==='Completed').length;const match=(g,d)=>filter==='All'||status(g,d)===filter;
- $('subtitle').textContent='Revisit past daily challenges across all nine games.';
+ $('subtitle').textContent='Revisit past daily challenges across all available games.';
  $('tools').innerHTML=seg('view',['Calendar','List'],view);bind('view',v=>{view=v;archive()});
  const card=(g,d)=>{const st=status(g,d),s=g.states.get(d);return '<article class="archive-card" style="--c:'+g.color+'">'+tile(g,g.days.get(d))+'<span class="status '+(st==='Completed'?'good':st==='In progress'?'warning':'')+'">'+st+'</span><div class="actions wrap">'+(st==='Completed'&&!s.historyOnly?gameLink(g,d,'Review'):st==='Completed'?'<small>Only record retained</small>':gameLink(g,d,st==='In progress'?'Resume':'Play'))+(st==='Completed'?gameLink(g,d,'Replay',true):'')+'<a class="textlink" href="/insights?date='+d+'&amp;game='+g.id+'">Community results</a></div></article>'};
  const list=ds=>ds.map(d=>{const a=available(d).filter(g=>match(g,d));return a.length?'<section><div class="row"><h2>'+fmt(d,{month:'long',day:'numeric',year:'numeric'})+'</h2><small>'+a.length+' challenges</small></div>'+a.map(g=>card(g,d)).join('')+'</section>':''}).join('');
