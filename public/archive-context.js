@@ -15,7 +15,7 @@
  if(!archived)return;
  window.ckbArchiveDay=d;window.ckbPracticeReplay=!!q.get('replay');
  const replay=q.get('replay'),prefix='ckb-replay:'+game+':'+d+':'+(replay||'')+':',proto=Storage.prototype,get=proto.getItem,set=proto.setItem,del=proto.removeItem;
- const shared=k=>/^(ckbGameTheme|ckbsports-sound-enabled|ckb-community-enabled-v1|ckb-community-id-v1|ckb-shared-stats-v1)$/.test(k)||/privacy|consent|analytics|tutorial|cookie|v2-seen-/i.test(k);
+ const shared=k=>/^(ckbGameTheme|ckb-recording-mode-v1|ckbsports-sound-enabled|ckb-community-enabled-v1|ckb-community-id-v1|ckb-shared-stats-v1)$/.test(k)||/privacy|consent|analytics|tutorial|cookie|v2-seen-/i.test(k);
  const session=k=>/-session$/.test(k);
  proto.getItem=function(k){k=String(k);if(this!==localStorage)return get.call(this,k);if(replay&&!shared(k))return get.call(this,prefix+k);if(session(k))return get.call(this,'ckb-archive-session:'+game+':'+d+':'+k);return get.call(this,k)};
  proto.setItem=function(k,v){k=String(k);if(this!==localStorage)return set.call(this,k,v);if(k==='ckb-daily-streak-ledger-v2')return;if(replay&&!shared(k))return set.call(this,prefix+k,v);if(session(k))return set.call(this,'ckb-archive-session:'+game+':'+d+':'+k,v);return set.call(this,k,v)};

@@ -15,6 +15,129 @@ const nav=[['Games','/'],['Community insights','/insights'],['Personal records',
 const formatDate=d=>new Date(d+'T12:00Z').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});
 const valid=d=>/^\d{4}-\d\d-\d\d$/.test(d||'')&&Number.isFinite(Date.parse(d));
 let themeButton,settings,feedback,old;
+const recordingKey='ckb-recording-mode-v1';
+let recording=read(recordingKey)==='on',modeGroup,modeAnchor;
+let safeGuides=false,recordingMain,fitWatch,fitResize,fitFrame=0;
+let appliedRecording=null,normalScroll=null,layoutFrame=0;
+const fitProperties=['--ckb-capture-scale','--ckb-content-fit','--ckb-content-offset'];
+function contentFit(){
+ fitFrame=0;
+ if(!recording||!recordingMain)return;
+ const box=document.body,bodyRect=box.getBoundingClientRect(),mainRect=recordingMain.getBoundingClientRect();
+ const bodyScale=bodyRect.width/box.offsetWidth;
+ if(!Number.isFinite(bodyScale)||bodyScale<=0)return;
+ const cs=getComputedStyle(box);
+ const availableW=box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+ const availableH=(bodyRect.bottom-mainRect.top)/bodyScale-parseFloat(cs.paddingBottom);
+ // offset/scroll sizes are untransformed logical dimensions; the CSS transform
+ // scales only the game content, not the capture rectangle or reserved margins.
+ const contentW=Math.max(recordingMain.offsetWidth,recordingMain.scrollWidth);
+ const contentH=Math.max(recordingMain.offsetHeight,recordingMain.scrollHeight);
+ if(!(contentW>0&&contentH>0&&availableW>0&&availableH>0))return;
+ // Tiny layout rounding reserve prevents a last-pixel crop after browser zoom.
+ const scale=Math.min(1,(availableW-2)/contentW,(availableH-2)/contentH);
+ if(!(scale>0))return;
+ root.style.setProperty('--ckb-content-fit',String(scale));
+ root.style.setProperty('--ckb-content-offset',Math.max(0,(availableW-contentW*scale)/2)+'px');
+}
+function queueContentFit(){
+ if(recording&&recordingMain&&!fitFrame)fitFrame=requestAnimationFrame(contentFit);
+}
+const fitRecording=()=>{
+ if(!recording)return;
+ const scale=Math.max(.12,Math.min(1,(window.innerWidth-20)/1080,(window.innerHeight-20)/960));
+ root.style.setProperty('--ckb-capture-scale',String(scale));
+ queueContentFit();
+};
+function stopContentFit(){
+ // Cancel independently of observer existence: a resize or image load can
+ // have queued a frame even before observers were installed.
+ if(fitFrame){cancelAnimationFrame(fitFrame);fitFrame=0;}
+ fitWatch?.disconnect();fitWatch=null;
+ fitResize?.disconnect();fitResize=null;
+ recordingMain?.removeEventListener('load',queueContentFit,true);
+ recordingMain?.removeEventListener('transitionend',queueContentFit,true);
+}
+function syncFitObserver(){
+ if(!recording||!recordingMain)return;
+ if(!fitWatch){
+  // All dynamically added cards, revealed stats, results and image loads re-fit.
+  fitWatch=new MutationObserver(queueContentFit);
+  fitWatch.observe(recordingMain,{subtree:true,childList:true,attributes:true,characterData:true,attributeFilter:['hidden','class','style','src']});
+  if(typeof ResizeObserver!=='undefined'){
+   fitResize=new ResizeObserver(queueContentFit);
+   fitResize.observe(recordingMain);
+   fitResize.observe(document.body);
+  }
+  document.fonts?.ready.then(queueContentFit);
+  recordingMain.addEventListener('load',queueContentFit,true);
+  recordingMain.addEventListener('transitionend',queueContentFit,true);
+ }
+ queueContentFit();
+}
+function syncGuides(){
+ root.dataset.ckbSafeGuides=recording&&safeGuides?'on':'off';
+ // The root uses the same data attribute for CSS. Query only the actual
+ // Settings button, or the root would receive hidden and aria-pressed.
+ const guide=settings?.querySelector('button[data-ckb-safe-guides]');
+ if(guide){
+  guide.hidden=!recording;
+  guide.setAttribute('aria-pressed',String(safeGuides));
+  const value=guide.querySelector('strong');
+  if(value)value.textContent=safeGuides?'On':'Off';
+ }
+}
+function syncRecording(){
+ if(!isGame)return;
+ const changed=appliedRecording!==recording;
+ const leaving=appliedRecording===true&&!recording;
+ if(changed){
+  // Native dialog.close() restores focus in the current layout. Close it
+  // before changing zoom/overflow, not after the regular page is restored.
+  if(settings?.open)close(settings);
+  if(layoutFrame){cancelAnimationFrame(layoutFrame);layoutFrame=0;}
+  if(recording&&appliedRecording===false)normalScroll={left:window.scrollX||0,top:window.scrollY||0};
+  appliedRecording=recording;
+  if(!recording){
+   stopContentFit();
+   safeGuides=false;
+   for(const p of fitProperties)root.style.removeProperty(p);
+  }
+  root.dataset.ckbRecording=recording?'on':'off';
+  // Keep the original nodes, handlers and ordering. Don't reparent them
+  // again each time Settings is reopened.
+  if(recording&&modeGroup&&modeAnchor&&id('ckb-common-date')){
+   modeGroup.classList.add('ckb-recording-mode-control');
+   id('ckb-common-date').after(modeGroup);
+  }else if(!recording&&modeGroup&&modeAnchor){
+   if(modeAnchor.nextSibling!==modeGroup)modeAnchor.after(modeGroup);
+   modeGroup.classList.remove('ckb-recording-mode-control');
+  }
+  if(recording){fitRecording();syncFitObserver();}
+ }
+ syncGuides();
+ const b=q('[data-ckb-recording-toggle]');
+ if(b){b.setAttribute('aria-pressed',String(recording));b.querySelector('strong').textContent=recording?'On':'Off';}
+ if(leaving){
+  // Resolve the ordinary CSS now that capture zoom, transform and clipping
+  // no longer apply. Restore a normal scroll position without navigating or
+  // touching the live game state. A second toggle cancels this layout pass.
+  void root.offsetWidth;
+  window.scrollTo({left:normalScroll?.left||0,top:normalScroll?.top||0,behavior:'instant'});
+  normalScroll=null;
+  layoutFrame=requestAnimationFrame(()=>{
+   layoutFrame=0;
+   if(!recording)window.dispatchEvent(new Event('resize'));
+  });
+ }
+}
+function toggleRecording(){
+ // Dismiss the top-layer dialog while its old geometry is still valid.
+ close(settings);
+ recording=!recording;
+ try{localStorage.setItem(recordingKey,recording?'on':'off')}catch{}
+ syncRecording();
+}
 const light=()=>read('ckbGameTheme')==='light'||(!read('ckbGameTheme')&&(root.dataset.theme==='light'||root.classList.contains('light')));
 function syncTheme(){root.dataset.ckbDesignTheme=light()?'light':'dark';if(themeButton){themeButton.innerHTML=svg(light()?'moon':'sun');themeButton.setAttribute('aria-label',light()?'Switch to dark mode':'Switch to light mode');themeButton.title=themeButton.getAttribute('aria-label')};for(const b of document.querySelectorAll('button[data-ckb-design-theme]')){if(b!==themeButton){b.querySelector('strong')?.replaceChildren(light()?'Light':'Dark');b.setAttribute('aria-label',light()?'Switch to dark mode':'Switch to light mode')}}}
 function theme(){const native=old?.querySelector('[data-view="theme"]')||id('themeTop')||id('quickTheme')||id('theme')||id('themeToggle');if(native)native.click();syncTheme();setTimeout(syncTheme,30)}
@@ -29,10 +152,10 @@ function dialog(name){let d=document.createElement('dialog');d.className='ckb-un
 function head(name){return '<div class="ckb-unified-dialog-head"><div>'+brand+'<h2>'+name+'</h2></div><button type="button" class="ckb-unified-icon" data-ckb-dismiss aria-label="Close">'+svg('close')+'</button></div>'}
 function showSettings(){
  if(!settings){settings=dialog('Settings');const option=game.includes('stat-replica')?'Play '+(game.startsWith('nba')?'NFL':'NBA')+' Stat Replica':game==='stat-sniper'&&slug!=='stat-sniper-legacy'?'Unlimited settings':'Game options';
- settings.innerHTML=head('Settings')+'<div class="ckb-unified-settings"><h3>Game preferences</h3><button data-ckb-options>'+option+svg('chevron')+'</button><button data-ckb-unified-sound>Sound <strong>On</strong></button><button data-ckb-design-theme>Appearance <strong></strong></button><h3>CKBsports</h3>'+nav.map(([n,u])=>'<a href="'+u+'">'+n+svg('chevron')+'</a>').join('')+'<button data-ckb-feedback>Feedback'+svg('chevron')+'</button><button data-ckb-privacy-open>Privacy settings'+svg('chevron')+'</button></div>';
- settings.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-ckb-dismiss'))close(settings);else if(b.hasAttribute('data-ckb-options'))options();else if(b.hasAttribute('data-ckb-unified-sound'))lockSound(b);else if(b.hasAttribute('data-ckb-design-theme'))theme();else if(b.hasAttribute('data-ckb-feedback')){close(settings);openFeedback()}else if(b.hasAttribute('data-ckb-privacy-open')){close(settings);window.ckbOpenPrivacy?.()}});
+ settings.innerHTML=head('Settings')+'<div class="ckb-unified-settings"><h3>Game preferences</h3><button data-ckb-options>'+option+svg('chevron')+'</button><button data-ckb-unified-sound>Sound <strong>On</strong></button><button data-ckb-design-theme>Appearance <strong></strong></button><button data-ckb-recording-toggle aria-pressed="false"><span>Recording Mode<small class="ckb-recording-setting-hint">9:8 gameplay frame · fits the board and results without scrolling</small></span><strong>Off</strong></button><button data-ckb-safe-guides hidden aria-pressed="false"><span>Safe area guides<small class="ckb-recording-setting-hint">Preview reserved overlay space; turn off before recording</small></span><strong>Off</strong></button><h3>CKBsports</h3>'+nav.map(([n,u])=>'<a href="'+u+'">'+n+svg('chevron')+'</a>').join('')+'<button data-ckb-feedback>Feedback'+svg('chevron')+'</button><button data-ckb-privacy-open>Privacy settings'+svg('chevron')+'</button></div>';
+ settings.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-ckb-dismiss'))close(settings);else if(b.hasAttribute('data-ckb-options'))options();else if(b.hasAttribute('data-ckb-unified-sound'))lockSound(b);else if(b.hasAttribute('data-ckb-design-theme'))theme();else if(b.hasAttribute('data-ckb-recording-toggle'))toggleRecording();else if(b.hasAttribute('data-ckb-safe-guides')){safeGuides=!safeGuides;syncGuides();close(settings);}else if(b.hasAttribute('data-ckb-feedback')){close(settings);openFeedback()}else if(b.hasAttribute('data-ckb-privacy-open')){close(settings);window.ckbOpenPrivacy?.()}});
  }
- syncTheme();syncSound();settings.showModal();
+ syncTheme();syncSound();syncRecording();settings.showModal();
 }
 function openFeedback(){
  // One shared form on every page, with the existing feedback API and honeypot.
@@ -62,6 +185,15 @@ function init(){
   const selectors={'stat-replica':'.daily-line','nba-stat-replica':'.daily-line','top-10':'#dateLabel','nba-top-10':'#dateLabel','connections':'#date','name-rush':'.practice-label','salary-cap':'.previewline .eyebrow','stat-sniper':'#contextLabel'};
   if(selectors[game])q(selectors[game])?.classList.add('ckb-design-old-date');
   root.dataset.ckbDesignGame=game;
+  root.dataset.ckbDesignRoute=slug;
+  if(game==='one-has-to-go'||game==='nba-one-has-to-go'){
+   modeGroup=old.querySelector(game==='one-has-to-go'?'#sessionBar':'.mode-row');
+   if(modeGroup){modeAnchor=document.createComment('native mode control');modeGroup.before(modeAnchor);}
+  }
+  recordingMain=q('main');
+  syncRecording();
+  window.addEventListener('resize',fitRecording);
+  window.addEventListener('storage',e=>{if(e.key===recordingKey||e.key===null){recording=read(recordingKey)==='on';syncRecording();}});
   updateDate();
   // Mode/date changes can occur via game controls, archive selectors and daily reset.
   document.addEventListener('click',()=>setTimeout(updateDate,0));document.addEventListener('change',()=>setTimeout(updateDate,0));setInterval(updateDate,1000);
