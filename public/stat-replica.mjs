@@ -4,6 +4,7 @@ const today=()=>new Date(Date.now()-18000000).toISOString().slice(0,10);
 const slug=location.pathname.includes('nba-stat-replica')?'nba-stat-replica':'stat-replica';
 const prefix='ckb-'+slug+'-v1', archived=!!window.ckbArchiveDay;
 const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),num=(x,d)=>Number(x).toLocaleString('en-US',{maximumFractionDigits:d?.decimals||0,minimumFractionDigits:d?.decimals||0})+(d?.unit||''),pct=x=>x.toFixed(2)+'%',season=p=>p.sport==='NBA'?(p.season-1)+'–'+String(p.season).slice(-2):String(p.season);
+let activeChallengeId='',revisionNotice=false;
 let sport=slug.startsWith('nba')?'NBA':'NFL',mode='Daily',board,best,history=[],pi=null,si=null,locked=false,done=false,day=today(),seed='',targetIndex=0,saveOK=true;
 const store=(k,v)=>{try{localStorage.setItem(k,v)}catch{saveOK=false;showSaveWarning()}},read=k=>{try{return localStorage.getItem(k)}catch{saveOK=false;return null}};
 const saveKey=()=>prefix+'-daily-'+day+'-ALL';
@@ -19,7 +20,15 @@ function start(){
  }catch{}
  seed=day;
  targetIndex=offset;
- board=challenge(sport,seed,targetIndex);best=optimal(board);history=[];pi=null;si=null;locked=false;done=false;
+ const entry=CATALOG[slug][day];
+ const legacy=!!entry.legacyId&&v?.done===true&&Array.isArray(v.history)&&v.history.length===8&&(!v.challengeId||v.challengeId===entry.legacyId)&&v.seed===seed&&v.targetIndex===targetIndex;
+ activeChallengeId=legacy?entry.legacyId:entry.id;
+ revisionNotice=false;
+ if(entry.legacyId&&v&&!legacy&&v.challengeId!==activeChallengeId){
+  if(v.history?.length||v.pi!=null||v.si!=null){store(prefix+'-prior-board-'+day,JSON.stringify(v));revisionNotice=true;}
+  v=null;
+ }
+ board=challenge(sport,seed,targetIndex,legacy);best=optimal(board);history=[];pi=null;si=null;locked=false;done=false;
  if(v&&v.seed===seed&&v.targetIndex===targetIndex&&Array.isArray(v.history)&&v.history.length<=8){
   let seen=new Set(),mask=0;
   for(const h of v.history){let p=optionsForRound(board,history.length,mask)[h.pi],d=board.defs[h.si];if(!p||!d||p.id!==h.id||seen.has(p.id)||mask&(1<<h.si)||!eligible(p,d))break;seen.add(p.id);mask|=1<<h.si;history.push({pi:h.pi,si:h.si,id:p.id,accuracy:rate(p.stats[d.key],d)});}
@@ -31,10 +40,10 @@ function start(){
 let completionAt=null;
 function persist(){
  if(done&&!completionAt)completionAt=new Date().toISOString();
- store(saveKey(),JSON.stringify({seed,targetIndex,history,locked,pi,si,done,score:done?score():null,position:'ALL',mode:'ALL',at:completionAt}));
- if(done&&!window.ckbPracticeReplay){let h;try{h=JSON.parse(read(prefix+'-history'))||[]}catch{h=[]}if(!Array.isArray(h))h=[];if(!h.some(x=>x.date===day)){h.push({id:CATALOG[slug][day].id,date:day,at:completionAt,score:score(),mode:'ALL',kind:archived?'archive':'daily'});store(prefix+'-history',JSON.stringify(h));}}
+ store(saveKey(),JSON.stringify({seed,targetIndex,challengeId:activeChallengeId,history,locked,pi,si,done,score:done?score():null,position:'ALL',mode:'ALL',at:completionAt}));
+ if(done&&!window.ckbPracticeReplay){let h;try{h=JSON.parse(read(prefix+'-history'))||[]}catch{h=[]}if(!Array.isArray(h))h=[];if(!h.some(x=>x.date===day)){h.push({id:activeChallengeId,date:day,at:completionAt,score:score(),mode:'ALL',kind:archived?'archive':'daily'});store(prefix+'-history',JSON.stringify(h));}}
 }
-function observe(){window.ckbAnalytics?.observe(CATALOG[slug][day].id,archived?'archive':'daily','ALL',history.length,done,done?score():undefined,done?score()===100:undefined,{puzzle_date:day});}
+function observe(){window.ckbAnalytics?.observe(activeChallengeId,archived?'archive':'daily','ALL',history.length,done,done?score():undefined,done?score()===100:undefined,{puzzle_date:day});}
 
 function used(){return new Set(history.map(h=>h.id))}
 function chosen(r){return board.rounds[r].find(p=>p.id===history[r].id)}
@@ -55,7 +64,7 @@ function render(){
  if(done){results();return}
  $('banner').hidden=false;$('game').hidden=false;$('result').hidden=true;
  $('stats').innerHTML=defs.map((d,i)=>{let ix=history.findIndex(h=>h.si===i),h=history[ix],p=h&&chosen(ix),off=locked||!!h;return '<button class="stat '+(h?'filled':si===i?'chosen':'')+'" data-stat="'+i+'" aria-pressed="'+(si===i)+'" '+(off?'disabled':'')+'><span>'+esc(d.label)+'</span><b>'+num(d.target,d)+'</b>'+(h?'<small>'+esc(p.name)+' · '+num(p.stats[d.key],d)+' · '+pct(h.accuracy)+'</small>':(off&&!locked?'<small>Ineligible</small>':''))+'</button>'}).join('');
- $('roundTitle').textContent='Round '+(r+1)+' of 8';$('roundHint').textContent=locked?'Selection locked. Review your result.':'Select a player and any open statistic.';
+ $('roundTitle').textContent='Round '+(r+1)+' of 8';$('roundHint').textContent=locked?'Selection locked. Review your result.':revisionNotice&&!history.length?'Player choices were corrected. Your earlier unfinished attempt was saved separately. Select a player and any open statistic.':'Select a player and any open statistic.';
  $('candidates').innerHTML=opts.map((p,i)=>{let previous=usedIds.has(p.id)&&!(locked&&i===pi),off=locked||previous;return '<button class="candidate '+(pi===i?'chosen':'')+'" data-pick="'+i+'" aria-pressed="'+(pi===i)+'" '+(off?'disabled':'')+'>'+photo(p)+'<span class="candidate-info"><strong>'+esc(p.name)+'</strong><small class="candidate-season">'+season(p)+'</small><small class="candidate-team">'+esc(p.team)+'</small></span>'+(si!==null&&!eligible(p,defs[si])&&!locked?'<small class="candidate-eligibility">Choose another stat</small>':'')+'</button>'}).join('');
  $('stats').querySelectorAll('[data-stat]').forEach(b=>b.onclick=()=>{si=si===+b.dataset.stat?null:+b.dataset.stat;if(si!==null&&pi!==null&&!eligible(opts[pi],defs[si]))pi=null;selectRender('[data-stat="'+b.dataset.stat+'"]')});
  $('candidates').querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{pi=pi===+b.dataset.pick?null:+b.dataset.pick;if(pi!==null&&si!==null&&!eligible(opts[pi],defs[si]))si=null;selectRender('[data-pick="'+b.dataset.pick+'"]')});
@@ -90,7 +99,7 @@ function bandIndex(x){return scoreBands.findIndex(b=>x>=b.min&&x<b.max)}
 let communityRequest=0;
 function communityMessage(message){const p=$('communityStatus');if(p)p.textContent=message}
 async function loadCommunity(final){
- const token=++communityRequest,id=CATALOG[slug][day].id, params={game:slug,day,challenge:id};
+ const token=++communityRequest,id=activeChallengeId, params={game:slug,day,challenge:id};
  let note='';
  try{
   if(!archived&&!window.ckbPracticeReplay&&day===today()&&read('ckb-community-enabled-v1')==='on'){

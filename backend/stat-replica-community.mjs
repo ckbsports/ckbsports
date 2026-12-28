@@ -1,8 +1,8 @@
-import {VALIDATION} from './stat-replica-validation.mjs';
+import {VALIDATION,LEGACY_WR_VALIDATION} from './stat-replica-validation.mjs';
 const today=()=>new Date(Date.now()-18000000).toISOString().slice(0,10);
 const json=(v,status=200)=>Response.json(v,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 const uuid=/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i;
-function entry(p){if(!p||!['stat-replica','nba-stat-replica'].includes(p.game)||typeof p.day!=='string'||p.day>today())return null;const v=VALIDATION[p.game][p.day];return v?.id===p.challenge?v:null}
+function entry(p){if(!p||!['stat-replica','nba-stat-replica'].includes(p.game)||typeof p.day!=='string'||p.day>today())return null;const v=VALIDATION[p.game][p.day];if(v?.id===p.challenge)return v;const old=p.game==='stat-replica'?LEGACY_WR_VALIDATION[p.day]:null;return old?.id===p.challenge?old:null}
 export function verifiedScore(v,picks){
  if(!v||!Array.isArray(picks)||picks.length!==8)return null;
  let mask=0,raw=0,ids=new Set();
